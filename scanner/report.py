@@ -4,6 +4,7 @@ from typing import Any
 from logger import logger
 
 from scanner.detector import detect_sensitive_data
+from scanner.masking import mask_finding
 from scanner.readers import read_file
 from scanner.risk import calculate_risk
 from scanner.secret_detector import detect_high_entropy_strings
@@ -52,6 +53,7 @@ def scan_file(file_path: Path) -> dict[str, Any]:
     findings.extend(secret_findings)
 
     score, level = calculate_risk(findings)
+    masked_findings = [mask_finding(finding) for finding in findings]
 
     logger.info(
         "Completed scan for %s | Findings: %d | Score: %d",
@@ -64,7 +66,7 @@ def scan_file(file_path: Path) -> dict[str, Any]:
         "file_name": file_path.name,
         "file": file_path.name,
         "path": str(file_path),
-        "findings": findings,
+        "findings": masked_findings,
         "risk_score": score,
         "risk_level": level,
     }

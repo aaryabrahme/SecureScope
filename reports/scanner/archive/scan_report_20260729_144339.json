@@ -6,22 +6,22 @@
         "findings": [
             {
                 "type": "EMAIL",
-                "value": "rahul@gmail.com",
+                "value": "[REDACTED]",
                 "risk": "MEDIUM"
             },
             {
                 "type": "EMAIL",
-                "value": "priya@gmail.com",
+                "value": "[REDACTED]",
                 "risk": "MEDIUM"
             },
             {
                 "type": "PHONE",
-                "value": "9876543210",
+                "value": "[REDACTED]",
                 "risk": "MEDIUM"
             },
             {
                 "type": "PHONE",
-                "value": "8765432109",
+                "value": "[REDACTED]",
                 "risk": "MEDIUM"
             }
         ],
@@ -35,12 +35,12 @@
         "findings": [
             {
                 "type": "EMAIL",
-                "value": "aarya@example.com",
+                "value": "[REDACTED]",
                 "risk": "MEDIUM"
             },
             {
                 "type": "PASSWORD_EXPOSURE",
-                "value": "admin123",
+                "value": "[REDACTED]",
                 "risk": "CRITICAL",
                 "reason": "Plaintext password detected in file"
             }
@@ -63,7 +63,7 @@
         "findings": [
             {
                 "type": "EMAIL",
-                "value": "john@example.com",
+                "value": "[REDACTED]",
                 "risk": "MEDIUM"
             }
         ],
@@ -77,7 +77,7 @@
         "findings": [
             {
                 "type": "PASSWORD_EXPOSURE",
-                "value": "admin123",
+                "value": "[REDACTED]",
                 "risk": "CRITICAL",
                 "reason": "Plaintext password detected in file"
             }
@@ -92,7 +92,7 @@
         "findings": [
             {
                 "type": "EMAIL",
-                "value": "admin@gmail.com",
+                "value": "[REDACTED]",
                 "risk": "MEDIUM"
             }
         ],

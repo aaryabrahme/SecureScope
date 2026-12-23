@@ -4,6 +4,7 @@ from typing import Any
 
 from config import SCANNER_REPORTS_DIR
 from logger import logger
+from scanner.masking import mask_report_data
 
 LATEST_DIR = SCANNER_REPORTS_DIR / "latest"
 ARCHIVE_DIR = SCANNER_REPORTS_DIR / "archive"
@@ -27,6 +28,7 @@ def create_report_dirs():
 def export_json(reports: list[dict[str, Any]]):
 
     create_report_dirs()
+    sanitized_reports = mask_report_data(reports)
 
 
     timestamp = datetime.now().strftime(
@@ -53,7 +55,7 @@ def export_json(reports: list[dict[str, Any]]):
     ) as file:
 
         json.dump(
-            reports,
+            sanitized_reports,
             file,
             indent=4
         )
@@ -68,7 +70,7 @@ def export_json(reports: list[dict[str, Any]]):
     ) as file:
 
         json.dump(
-            reports,
+            sanitized_reports,
             file,
             indent=4
         )

@@ -13,6 +13,7 @@ from config import (
 )
 from core.schema import scanner_file_name
 from logger import logger
+from scanner.masking import mask_report_data
 
 
 def load_report(path: str | Path) -> list[dict[str, Any]]:
@@ -83,6 +84,6 @@ def create_security_report(
     destination = Path(output_path)
     destination.parent.mkdir(parents=True, exist_ok=True)
     with destination.open("w", encoding="utf-8") as report_file:
-        json.dump(report, report_file, indent=2)
+        json.dump(mask_report_data(report), report_file, indent=2)
     logger.info("Unified security report generated: %s", destination)
     return destination

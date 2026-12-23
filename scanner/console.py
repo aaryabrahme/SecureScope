@@ -1,5 +1,7 @@
 from typing import Any
 
+from scanner.masking import mask_value
+
 
 def print_banner() -> None:
     """Display the SecureScope banner."""
@@ -25,7 +27,7 @@ def print_report(report: dict[str, Any]) -> None:
     for finding in report["findings"]:
 
         print(f"[{finding['risk']}] {finding['type']}")
-        print(f"Value      : {finding['value']}")
+        print(f"Value      : {mask_value(finding.get('value'), finding.get('type'))}")
 
         if "entropy" in finding:
             print(f"Entropy    : {finding['entropy']}")
