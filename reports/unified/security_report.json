@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "SecureScope",
-  "generated_at": "2026-07-29 14:43:42",
+  "generated_at": "2026-12-23 11:23:32",
   "data_notice": "Scanner findings and anomaly results are local demo analysis outputs; anomaly status is not confirmation of malicious activity.",
   "summary": {
     "files_scanned": 6,
