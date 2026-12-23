@@ -11,6 +11,20 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+SEVERITY_LEVELS: tuple[str, ...] = ("CRITICAL", "HIGH", "MEDIUM", "LOW")
+RISK_SCORE_BIN_LABELS: tuple[str, ...] = (
+    "0-9",
+    "10-19",
+    "20-29",
+    "30-39",
+    "40-49",
+    "50-59",
+    "60-69",
+    "70-79",
+    "80-89",
+    "90-100",
+)
+
 
 def normalize_relative_path(value: str) -> str:
     """Normalize a file path key to POSIX relative form for matching."""

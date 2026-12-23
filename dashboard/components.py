@@ -23,11 +23,12 @@ def metric_card(
     tone: str = "neutral",
     icon: str = "",
 ):
+    del icon
     color = STATUS_COLORS.get(tone, STATUS_COLORS["neutral"])
 
     html = f"""
 <div class="metric-card">
-    <div class="metric-card-label">{icon} {label}</div>
+    <div class="metric-card-label">{label}</div>
     <div class="metric-card-value" style="color:{color}">{value}</div>
     <div class="metric-card-detail">{detail}</div>
 </div>

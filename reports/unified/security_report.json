@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "SecureScope",
-  "generated_at": "2026-12-23 11:56:24",
+  "generated_at": "2026-12-23 12:17:25",
   "data_notice": "Scanner findings and anomaly results are local demo analysis outputs; anomaly status is not confirmation of malicious activity.",
   "summary": {
     "files_scanned": 6,
@@ -499,7 +499,29 @@
           }
         ]
       }
-    ]
+    ],
+    "severity_counts": {
+      "CRITICAL": 27,
+      "HIGH": 20,
+      "MEDIUM": 34,
+      "LOW": 919
+    },
+    "risk_status_counts": {
+      "ANOMALY": 50,
+      "NORMAL": 950
+    },
+    "risk_score_bins": {
+      "0-9": 277,
+      "10-19": 29,
+      "20-29": 283,
+      "30-39": 330,
+      "40-49": 19,
+      "50-59": 15,
+      "60-69": 9,
+      "70-79": 11,
+      "80-89": 24,
+      "90-100": 3
+    }
   },
   "security_score": 75
 }

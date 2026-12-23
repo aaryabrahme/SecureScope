@@ -2,6 +2,8 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 
+from core.schema import RISK_SCORE_BIN_LABELS, SEVERITY_LEVELS
+
 
 BACKGROUND = "rgba(0,0,0,0)"
 TEXT = "#e5edf7"
@@ -46,14 +48,22 @@ def security_score_gauge(score: int) -> go.Figure:
             },
         )
     )
-    return apply_chart_theme(figure)
+    figure = apply_chart_theme(figure)
+    figure.update_layout(margin={"l": 40, "r": 48, "t": 60, "b": 20})
+    return figure
 
 
-def severity_chart(events: pd.DataFrame) -> go.Figure:
-    if events.empty or "severity" not in events:
+def severity_chart(severity_counts: dict[str, int]) -> go.Figure:
+    if not severity_counts or sum(severity_counts.values()) == 0:
         return go.Figure()
 
-    counts = events["severity"].value_counts().rename_axis("severity").reset_index(name="events")
+    ordered_keys = list(SEVERITY_LEVELS) + [k for k in severity_counts if k not in SEVERITY_LEVELS]
+    counts = pd.DataFrame(
+        {
+            "severity": ordered_keys,
+            "events": [int(severity_counts.get(key, 0)) for key in ordered_keys],
+        }
+    )
     figure = px.bar(
         counts,
         x="severity",
@@ -61,32 +71,75 @@ def severity_chart(events: pd.DataFrame) -> go.Figure:
         color="severity",
         text="events",
         color_discrete_map=SEVERITY_COLORS,
-        category_orders={"severity": ["CRITICAL", "HIGH", "MEDIUM", "LOW"]},
+        category_orders={"severity": ordered_keys},
+        title="Severity distribution (all correlated events)",
     )
-    figure.update_traces(textposition="outside")
-    return apply_chart_theme(figure)
+    figure.update_traces(textposition="outside", cliponaxis=False)
+    figure = apply_chart_theme(figure)
+    max_count = int(counts["events"].max())
+    figure.update_yaxes(range=[0, max_count * 1.18])
+    figure.update_layout(
+        xaxis_title="Severity",
+        yaxis_title="Events",
+        showlegend=False,
+        margin={"l": 12, "r": 12, "t": 64, "b": 12},
+    )
+    return figure
 
 
-def risk_distribution_chart(events: pd.DataFrame) -> go.Figure:
-    if events.empty or "risk_score" not in events:
+def risk_distribution_chart(risk_score_bins: dict[str, int]) -> go.Figure:
+    if not risk_score_bins or sum(risk_score_bins.values()) == 0:
         return go.Figure()
 
-    figure = px.histogram(
-        events,
-        x="risk_score",
-        nbins=10,
+    counts = pd.DataFrame(
+        {
+            "score_range": list(RISK_SCORE_BIN_LABELS),
+            "events": [int(risk_score_bins.get(label, 0)) for label in RISK_SCORE_BIN_LABELS],
+        }
+    )
+    figure = px.bar(
+        counts,
+        x="score_range",
+        y="events",
+        text="events",
         color_discrete_sequence=["#50b9c5"],
+        category_orders={"score_range": list(RISK_SCORE_BIN_LABELS)},
+        title="Risk score distribution (all correlated events)",
     )
-    figure.update_layout(xaxis_title="Risk score", yaxis_title="Priority events")
-    return apply_chart_theme(figure)
+    figure.update_traces(textposition="outside", cliponaxis=False)
+    figure = apply_chart_theme(figure)
+    max_count = int(counts["events"].max())
+    figure.update_yaxes(range=[0, max_count * 1.18])
+    figure.update_layout(
+        xaxis_title="Risk score range",
+        yaxis_title="Events",
+        margin={"l": 12, "r": 12, "t": 64, "b": 12},
+    )
+    return figure
 
 
-def anomaly_distribution_chart(events: pd.DataFrame) -> go.Figure:
-    if events.empty or "is_anomaly" not in events:
+def anomaly_distribution_chart(risk_status_counts: dict[str, int]) -> go.Figure:
+    if not risk_status_counts or sum(risk_status_counts.values()) == 0:
         return go.Figure()
 
-    labels = events["is_anomaly"].map({1: "Anomaly", 0: "Expected"}).fillna("Unknown")
-    counts = labels.value_counts().rename_axis("status").reset_index(name="events")
+    label_map = {"ANOMALY": "Anomaly", "NORMAL": "Expected"}
+    aggregated: dict[str, int] = {}
+    for status, count in risk_status_counts.items():
+        value = int(count)
+        if value <= 0:
+            continue
+        label = label_map.get(status, "Unknown")
+        aggregated[label] = aggregated.get(label, 0) + value
+
+    if not aggregated:
+        return go.Figure()
+
+    counts = pd.DataFrame(
+        {
+            "status": list(aggregated.keys()),
+            "events": list(aggregated.values()),
+        }
+    )
     figure = px.pie(
         counts,
         names="status",
@@ -94,9 +147,15 @@ def anomaly_distribution_chart(events: pd.DataFrame) -> go.Figure:
         hole=0.62,
         color="status",
         color_discrete_map={"Anomaly": "#ef6b73", "Expected": "#50c8a7", "Unknown": "#8fa9c6"},
+        title="Anomaly status (all correlated events)",
     )
     figure.update_traces(textinfo="percent")
-    return apply_chart_theme(figure)
+    figure = apply_chart_theme(figure)
+    figure.update_layout(
+        margin={"l": 12, "r": 12, "t": 64, "b": 36},
+        legend={"orientation": "h", "y": -0.08, "x": 0.5, "xanchor": "center"},
+    )
+    return figure
 
 
 def risk_trend_chart(trend: pd.DataFrame) -> go.Figure:

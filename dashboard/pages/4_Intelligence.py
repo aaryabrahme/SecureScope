@@ -17,7 +17,7 @@ def intelligence_summary(score: int, anomalies: int, high_risk_files: int, criti
     posture = "strong security posture" if score >= 70 else "elevated security risk" if score < 40 else "security posture requiring attention"
     message = f"SecureScope reports a {posture}. {anomalies} anomalous events and {high_risk_files} high-risk files were identified."
     if critical_users:
-        return f"{message} Immediate review is recommended for {critical_users} critical prioritized user event(s)."
+        return f"{message} Immediate review is recommended for {critical_users} unique user(s) with critical events."
     return f"{message} Continue validating the priority investigation queue against access policy."
 
 
@@ -73,7 +73,7 @@ with metrics[0]:
 with metrics[1]:
     metric_card("Anomalies detected", insider_risk["anomalies_detected"], "Across all analyzed activity", "danger")
 with metrics[2]:
-    metric_card("Critical users", insider_risk["critical_users"], "In the prioritized event queue", "danger")
+    metric_card("Critical users", insider_risk["critical_users"], "Unique employees with critical events", "danger")
 with metrics[3]:
     metric_card("Highest risk score", f"{insider_risk['highest_risk_score']}/100", "Within priority events", "warning")
 
