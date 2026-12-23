@@ -24,3 +24,8 @@ reports/*.csv
 
 # Logs
 *.log
+logs/
+models/
+reports/archive/
+reports/scanner/archive/
+.pytest_cache/
