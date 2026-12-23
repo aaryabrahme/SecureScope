@@ -118,9 +118,9 @@ MIN_SECRET_LENGTH = 20
 
 # Minimum Shannon entropy score
 
-MIN_SECRET_ENTROPY = 4.5
+MIN_SECRET_ENTROPY = 3.8
 
 
-# Backward compatibility
+# Finding label
 
-HIGH_ENTROPY_SECRET = MIN_SECRET_ENTROPY
+HIGH_ENTROPY_SECRET = "HIGH_ENTROPY_SECRET"

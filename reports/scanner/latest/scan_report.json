@@ -94,9 +94,16 @@
                 "type": "EMAIL",
                 "value": "[REDACTED]",
                 "risk": "MEDIUM"
+            },
+            {
+                "type": "HIGH_ENTROPY_SECRET",
+                "value": "[REDACTED]",
+                "entropy": 4.19,
+                "reason": "String contains high randomness and may represent a secret token",
+                "risk": "HIGH"
             }
         ],
-        "risk_score": 15,
-        "risk_level": "LOW"
+        "risk_score": 50,
+        "risk_level": "MEDIUM"
     }
 ]
