@@ -2,6 +2,7 @@
     {
         "file_name": "employees.csv",
         "file": "employees.csv",
+        "relative_path": "employees.csv",
         "path": "C:\\Aarya\\SecureScope\\sample_data\\employees.csv",
         "findings": [
             {
@@ -29,8 +30,9 @@
         "risk_level": "HIGH"
     },
     {
-        "file_name": "employee_offer.docx",
-        "file": "employee_offer.docx",
+        "file_name": "HR/employee_offer.docx",
+        "file": "HR/employee_offer.docx",
+        "relative_path": "HR/employee_offer.docx",
         "path": "C:\\Aarya\\SecureScope\\sample_data\\HR\\employee_offer.docx",
         "findings": [
             {
@@ -49,8 +51,9 @@
         "risk_level": "HIGH"
     },
     {
-        "file_name": "passwords.txt",
-        "file": "passwords.txt",
+        "file_name": "HR/passwords.txt",
+        "file": "HR/passwords.txt",
+        "relative_path": "HR/passwords.txt",
         "path": "C:\\Aarya\\SecureScope\\sample_data\\HR\\passwords.txt",
         "findings": [],
         "risk_score": 0,
@@ -59,6 +62,7 @@
     {
         "file_name": "report.pdf",
         "file": "report.pdf",
+        "relative_path": "report.pdf",
         "path": "C:\\Aarya\\SecureScope\\sample_data\\report.pdf",
         "findings": [
             {
@@ -73,6 +77,7 @@
     {
         "file_name": "salary.txt",
         "file": "salary.txt",
+        "relative_path": "salary.txt",
         "path": "C:\\Aarya\\SecureScope\\sample_data\\salary.txt",
         "findings": [
             {
@@ -88,6 +93,7 @@
     {
         "file_name": "secrets.txt",
         "file": "secrets.txt",
+        "relative_path": "secrets.txt",
         "path": "C:\\Aarya\\SecureScope\\sample_data\\secrets.txt",
         "findings": [
             {

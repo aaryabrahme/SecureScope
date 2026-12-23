@@ -2,9 +2,9 @@ import json
 from pathlib import Path
 from typing import Any
 
-from config import CORRELATED_EVENTS_PATH
+from config import CORRELATED_EVENTS_PATH, SAMPLE_DATA_DIR
 from core.risk_engine import create_risk_event
-from core.schema import normalize_reasons, scanner_file_name
+from core.schema import normalize_reasons, normalize_relative_path, scanner_relative_path
 from logger import logger
 from scanner.masking import mask_report_data
 
@@ -25,20 +25,21 @@ def load_json(path: str | Path) -> list[dict[str, Any]]:
 def correlate_reports(
     scanner_report_path: str | Path,
     anomaly_report_path: str | Path,
+    sample_data_dir: str | Path | None = SAMPLE_DATA_DIR,
 ) -> list[dict[str, Any]]:
-    """Enrich each anomaly event with matching scanner findings by file name."""
+    """Enrich each anomaly event with matching scanner findings by relative path."""
     logger.info("Starting risk correlation...")
     scanner_reports = load_json(scanner_report_path)
     anomaly_reports = load_json(anomaly_report_path)
     scans_by_file = {
-        scanner_file_name(scan): scan
+        scanner_relative_path(scan, sample_data_dir): scan
         for scan in scanner_reports
-        if scanner_file_name(scan)
+        if scanner_relative_path(scan, sample_data_dir)
     }
 
     final_events: list[dict[str, Any]] = []
     for anomaly in anomaly_reports:
-        file_name = str(anomaly.get("file_name") or "")
+        file_name = normalize_relative_path(str(anomaly.get("file_name") or ""))
         scanner_record = scans_by_file.get(file_name, {"risk_score": 0, "findings": []})
         event = create_risk_event(
             str(anomaly.get("employee_id") or "UNKNOWN"),

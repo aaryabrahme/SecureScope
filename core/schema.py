@@ -8,12 +8,40 @@ activity context. The unified report is the dashboard's single data source.
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
+
+
+def normalize_relative_path(value: str) -> str:
+    """Normalize a file path key to POSIX relative form for matching."""
+    normalized = value.strip().replace("\\", "/")
+    while normalized.startswith("./"):
+        normalized = normalized[2:]
+    return normalized
 
 
 def scanner_file_name(record: dict[str, Any]) -> str:
     """Return a scanner record's canonical file identifier."""
     return str(record.get("file_name") or record.get("file") or "")
+
+
+def scanner_relative_path(
+    record: dict[str, Any],
+    base_dir: str | Path | None = None,
+) -> str:
+    """Return a scanner record's normalized relative path key."""
+    explicit = record.get("relative_path")
+    if explicit:
+        return normalize_relative_path(str(explicit))
+
+    raw_path = record.get("path")
+    if raw_path and base_dir is not None:
+        try:
+            return Path(str(raw_path)).resolve().relative_to(Path(base_dir).resolve()).as_posix()
+        except ValueError:
+            pass
+
+    return normalize_relative_path(scanner_file_name(record))
 
 
 def normalize_reasons(value: Any) -> list[str]:

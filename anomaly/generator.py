@@ -3,6 +3,9 @@ from pathlib import Path
 
 import pandas as pd
 
+from config import ACCESS_LOG_PATH, SAMPLE_DATA_DIR
+from scanner.scanner import FileScanner
+
 
 # ==============================
 # Dataset Configuration
@@ -14,14 +17,33 @@ EMPLOYEES = [
 ]
 
 
-FILES = [
-    ("employee_handbook.pdf", "LOW"),
-    ("team_notes.docx", "LOW"),
-    ("project_plan.xlsx", "MEDIUM"),
-    ("finance_report.xlsx", "HIGH"),
-    ("salary.xlsx", "CRITICAL"),
-    ("payroll.xlsx", "CRITICAL"),
-]
+SAMPLE_FILE_SENSITIVITY = {
+    "salary.txt": "CRITICAL",
+    "secrets.txt": "CRITICAL",
+    "HR/passwords.txt": "CRITICAL",
+    "HR/employee_offer.docx": "HIGH",
+    "employees.csv": "HIGH",
+    "report.pdf": "LOW",
+}
+
+DEFAULT_FILE_SENSITIVITY = "MEDIUM"
+
+
+def discover_sample_files(sample_dir: Path = SAMPLE_DATA_DIR) -> list[tuple[str, str]]:
+    """Discover supported sample_data files as (relative_posix_path, sensitivity)."""
+    resolved_root = sample_dir.resolve()
+    discovered = FileScanner(resolved_root).discover_files()
+    if not discovered:
+        raise FileNotFoundError(
+            f"No supported files found under sample data directory: {sample_dir}"
+        )
+
+    files: list[tuple[str, str]] = []
+    for file_path in discovered:
+        rel_path = file_path.resolve().relative_to(resolved_root).as_posix()
+        sensitivity = SAMPLE_FILE_SENSITIVITY.get(rel_path, DEFAULT_FILE_SENSITIVITY)
+        files.append((rel_path, sensitivity))
+    return files
 
 
 ACTIONS = [
@@ -52,9 +74,12 @@ DEVICES = [
 # Normal Behaviour Generator
 # ==============================
 
-def generate_normal_event():
+def generate_normal_event(files=None):
 
-    file_name, sensitivity = random.choice(FILES)
+    if files is None:
+        files = discover_sample_files()
+
+    file_name, sensitivity = random.choice(files)
 
     return {
 
@@ -123,15 +148,15 @@ def generate_normal_event():
 # Anomalous Behaviour Generator
 # ==============================
 
-def generate_anomaly_event():
+def generate_anomaly_event(files=None):
 
-    file_name, sensitivity = random.choice(
-        [
-            ("salary.xlsx", "CRITICAL"),
-            ("payroll.xlsx", "CRITICAL"),
-            ("finance_report.xlsx", "HIGH"),
-        ]
-    )
+    if files is None:
+        files = discover_sample_files()
+
+    sensitive_files = [
+        item for item in files if item[1] in {"HIGH", "CRITICAL"}
+    ]
+    file_name, sensitivity = random.choice(sensitive_files or files)
 
 
     return {
@@ -210,11 +235,13 @@ def generate_anomaly_event():
 
 def generate_dataset(
     total_events=1000,
-    seed=42
+    seed=42,
+    sample_dir: Path = SAMPLE_DATA_DIR,
 ):
 
     random.seed(seed)
 
+    files = discover_sample_files(sample_dir)
 
     events = []
 
@@ -231,14 +258,14 @@ def generate_dataset(
     for _ in range(normal_events):
 
         events.append(
-            generate_normal_event()
+            generate_normal_event(files)
         )
 
 
     for _ in range(anomaly_events):
 
         events.append(
-            generate_anomaly_event()
+            generate_anomaly_event(files)
         )
 
 
@@ -253,20 +280,13 @@ def generate_dataset(
 # Dataset Export
 # ==============================
 
-def save_dataset(df):
+def save_dataset(df, output_path: Path = ACCESS_LOG_PATH):
 
-    output_dir = Path(
-        "datasets"
-    )
+    output_path = Path(output_path)
 
-    output_dir.mkdir(
+    output_path.parent.mkdir(
+        parents=True,
         exist_ok=True
-    )
-
-
-    output_path = (
-        output_dir /
-        "access_logs.csv"
     )
 
 
