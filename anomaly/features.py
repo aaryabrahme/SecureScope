@@ -1,5 +1,3 @@
-
-
 import pandas as pd
 
 from logger import logger
@@ -28,6 +26,9 @@ CATEGORICAL_FEATURES = [
 DROP_COLUMNS = [
     "employee_id",
     "file_name",
+    "timestamp",
+    "department",
+    "scenario",
     "is_anomaly",
 ]
 
@@ -42,7 +43,7 @@ def load_dataset() -> pd.DataFrame:
 
     logger.info(
         "Loading dataset from %s",
-        ACCESS_LOG_PATH
+        ACCESS_LOG_PATH,
     )
 
     if not ACCESS_LOG_PATH.exists():
@@ -75,7 +76,7 @@ def prepare_features(
     """
     Convert raw access logs into ML-ready features.
 
-    Removes identifiers and labels,
+    Removes identifiers, metadata, and labels,
     then applies one-hot encoding.
 
     Returns:
@@ -87,7 +88,8 @@ def prepare_features(
     features = df.copy()
 
     features = features.drop(
-        columns=DROP_COLUMNS
+        columns=DROP_COLUMNS,
+        errors="ignore",
     )
 
     features = pd.get_dummies(
