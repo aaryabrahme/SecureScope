@@ -9,7 +9,12 @@ from pathlib import Path
 
 import pandas as pd
 
-from config import ACCESS_LOG_PATH, SAMPLE_DATA_DIR
+from config import (
+    ACCESS_LOG_PATH,
+    SAMPLE_DATA_DIR,
+    TRAIN_SPLIT_RATIO,
+    VAL_SPLIT_RATIO,
+)
 from scanner.scanner import FileScanner
 
 
@@ -709,15 +714,32 @@ def _generate_anomaly_events(
     ] or non_it_profiles
 
     # Slow exfiltration: concentrated across 4-6 compromised employees over multi-day windows.
+    # Place campaigns across train, validation, and test periods with no campaign crossing a split boundary.
     slow_total = counts["slow_exfiltration"]
     if slow_total > 0:
+        train_end = int(math.floor(len(all_dates) * TRAIN_SPLIT_RATIO))
+        val_end = int(math.floor(len(all_dates) * (TRAIN_SPLIT_RATIO + VAL_SPLIT_RATIO)))
+        split_periods = [
+            period
+            for period in (
+                all_dates[:train_end],
+                all_dates[train_end:val_end],
+                all_dates[val_end:],
+            )
+            if period
+        ]
+        if not split_periods:
+            split_periods = [all_dates]
+
         num_culprits = min(len(sensitive_holders), max(1, min(6, round(slow_total / 14))))
         culprits = rng.sample(sensitive_holders, k=num_culprits)
         culprit_windows: list[tuple[EmployeeProfile, list[date]]] = []
-        for culprit in culprits:
-            window_len = min(len(all_dates), max(10, min(21, len(all_dates) // 4)))
-            start_idx = rng.randint(0, max(0, len(all_dates) - window_len))
-            culprit_windows.append((culprit, all_dates[start_idx : start_idx + window_len]))
+        target_window_len = max(10, min(21, len(all_dates) // 4))
+        for idx, culprit in enumerate(culprits):
+            period = split_periods[idx % len(split_periods)]
+            window_len = min(len(period), target_window_len)
+            start_idx = rng.randint(0, max(0, len(period) - window_len))
+            culprit_windows.append((culprit, period[start_idx : start_idx + window_len]))
         for idx in range(slow_total):
             culprit, window = culprit_windows[idx % len(culprit_windows)]
             events.append(

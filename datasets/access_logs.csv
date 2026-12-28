@@ -518,7 +518,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-02 14:50:22,EMP021,Sales,14,report.pdf,LOW,WRITE,Office,Managed,6,normal,0
 2026-10-02 14:53:24,EMP002,Sales,14,report.pdf,LOW,READ,Office,Managed,12,normal,0
 2026-10-02 14:54:34,EMP059,Engineering,14,secrets.txt,CRITICAL,WRITE,Remote,Managed,1,normal,0
-2026-10-02 14:58:53,EMP058,Operations,14,HR/employee_offer.docx,HIGH,READ,Office,Managed,13,out_of_department_access,1
+2026-10-02 14:58:53,EMP064,Operations,14,HR/employee_offer.docx,HIGH,READ,Remote,Managed,13,out_of_department_access,1
 2026-10-02 15:00:47,EMP032,Sales,15,report.pdf,LOW,READ,Remote,Managed,9,normal,0
 2026-10-02 15:03:01,EMP095,Sales,15,report.pdf,LOW,SHARE,Office,Managed,18,normal,0
 2026-10-02 15:03:40,EMP038,Operations,15,employees.csv,HIGH,SHARE,Office,Managed,12,normal,0
@@ -599,12 +599,11 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-02 21:28:41,EMP098,Engineering,21,report.pdf,LOW,READ,VPN,Managed,7,after_hours_oncall,0
 2026-10-03 04:06:20,EMP037,IT,4,secrets.txt,CRITICAL,EXPORT,VPN,Managed,183,admin_backup,0
 2026-10-03 05:23:36,EMP034,Operations,5,employees.csv,HIGH,READ,VPN,Managed,2,after_hours_oncall,0
-2026-10-03 09:21:36,EMP084,HR,9,HR/passwords.txt,CRITICAL,EXPORT,Office,Managed,9,out_of_department_access,1
+2026-10-03 11:44:05,EMP062,Engineering,11,employees.csv,HIGH,READ,Office,Managed,19,out_of_department_access,1
 2026-10-03 12:21:50,EMP050,Sales,12,report.pdf,LOW,READ,Remote,Managed,10,normal,0
 2026-10-03 14:36:40,EMP067,Finance,14,report.pdf,LOW,WRITE,VPN,Managed,9,normal,0
 2026-10-04 01:10:06,EMP086,Engineering,1,HR/employee_offer.docx,HIGH,DOWNLOAD,VPN,Personal,16,habit_shift_access,1
 2026-10-04 02:16:49,EMP024,IT,2,salary.txt,CRITICAL,READ,VPN,Managed,166,admin_backup,0
-2026-10-04 10:08:06,EMP011,Finance,10,HR/passwords.txt,CRITICAL,READ,Office,Managed,22,out_of_department_access,1
 2026-10-04 11:24:11,EMP072,IT,11,report.pdf,LOW,SHARE,Remote,Managed,10,normal,0
 2026-10-04 11:34:05,EMP068,Sales,11,report.pdf,LOW,EXPORT,Office,Managed,8,normal,0
 2026-10-04 11:42:47,EMP088,Finance,11,report.pdf,LOW,WRITE,Office,Managed,14,normal,0
@@ -711,7 +710,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-05 12:07:14,EMP096,Sales,12,report.pdf,LOW,READ,Remote,Managed,9,normal,0
 2026-10-05 12:08:19,EMP012,Engineering,12,report.pdf,LOW,WRITE,Office,Managed,18,normal,0
 2026-10-05 12:10:20,EMP046,Operations,12,employees.csv,HIGH,WRITE,Remote,Managed,8,normal,0
-2026-10-05 12:12:16,EMP058,Operations,12,secrets.txt,CRITICAL,READ,Office,Managed,23,out_of_department_access,1
 2026-10-05 12:12:39,EMP086,Engineering,12,report.pdf,LOW,SHARE,Office,Managed,15,normal,0
 2026-10-05 12:13:08,EMP024,IT,12,secrets.txt,CRITICAL,READ,VPN,Managed,13,normal,0
 2026-10-05 12:17:40,EMP064,Operations,12,employees.csv,HIGH,READ,Office,Managed,6,normal,0
@@ -961,7 +959,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-06 11:22:40,EMP041,Sales,11,report.pdf,LOW,READ,Office,Managed,11,normal,0
 2026-10-06 11:23:01,EMP062,Engineering,11,secrets.txt,CRITICAL,WRITE,Remote,Managed,13,normal,0
 2026-10-06 11:24:55,EMP012,Engineering,11,report.pdf,LOW,READ,Office,Managed,14,normal,0
-2026-10-06 11:25:38,EMP049,Engineering,11,employees.csv,HIGH,READ,VPN,Managed,12,out_of_department_access,1
 2026-10-06 11:26:23,EMP028,Engineering,11,report.pdf,LOW,WRITE,Office,Managed,18,normal,0
 2026-10-06 11:29:17,EMP094,Engineering,11,secrets.txt,CRITICAL,WRITE,Remote,Managed,1,normal,0
 2026-10-06 11:29:36,EMP068,Sales,11,report.pdf,LOW,DOWNLOAD,Office,Managed,16,normal,0
@@ -1055,6 +1052,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-06 13:22:22,EMP091,HR,13,report.pdf,LOW,UPLOAD,Office,Managed,7,normal,0
 2026-10-06 13:22:28,EMP029,HR,13,salary.txt,CRITICAL,SHARE,Office,Managed,4,normal,0
 2026-10-06 13:23:06,EMP097,IT,13,secrets.txt,CRITICAL,WRITE,VPN,Personal,9,normal,0
+2026-10-06 13:26:01,EMP042,Engineering,13,HR/employee_offer.docx,HIGH,READ,Remote,Managed,25,out_of_department_access,1
 2026-10-06 13:27:17,EMP080,Finance,13,salary.txt,CRITICAL,READ,Office,Managed,16,normal,0
 2026-10-06 13:27:25,EMP002,Sales,13,report.pdf,LOW,READ,Office,Managed,17,normal,0
 2026-10-06 13:30:38,EMP045,Engineering,13,report.pdf,LOW,WRITE,Office,Managed,7,normal,0
@@ -1168,6 +1166,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-06 16:50:20,EMP036,Sales,16,report.pdf,LOW,READ,Remote,Managed,12,normal,0
 2026-10-06 16:51:15,EMP088,Finance,16,salary.txt,CRITICAL,READ,Remote,Managed,11,normal,0
 2026-10-06 16:54:12,EMP087,Operations,16,report.pdf,LOW,READ,VPN,Managed,1,normal,0
+2026-10-06 16:55:19,EMP027,HR,16,secrets.txt,CRITICAL,DOWNLOAD,Office,Managed,5,out_of_department_access,1
 2026-10-06 16:56:23,EMP040,Engineering,16,report.pdf,LOW,UPLOAD,Office,Managed,14,normal,0
 2026-10-06 17:01:31,EMP018,IT,17,secrets.txt,CRITICAL,WRITE,VPN,Managed,16,normal,0
 2026-10-06 17:02:22,EMP022,Engineering,17,report.pdf,LOW,WRITE,Office,Personal,8,normal,0
@@ -1494,6 +1493,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-07 19:22:42,EMP063,Engineering,19,secrets.txt,CRITICAL,READ,Office,Managed,17,normal,0
 2026-10-07 19:30:11,EMP063,Engineering,19,secrets.txt,CRITICAL,WRITE,Office,Personal,5,normal,0
 2026-10-08 01:44:32,EMP018,IT,1,HR/employee_offer.docx,HIGH,EXPORT,VPN,Managed,262,admin_backup,0
+2026-10-08 06:09:02,EMP084,HR,6,employees.csv,HIGH,EXPORT,Remote,Managed,25,slow_exfiltration,1
 2026-10-08 06:45:36,EMP077,Engineering,6,secrets.txt,CRITICAL,WRITE,VPN,Managed,1,after_hours_oncall,0
 2026-10-08 07:23:01,EMP073,Operations,7,report.pdf,LOW,WRITE,Remote,Managed,14,normal,0
 2026-10-08 07:24:09,EMP007,Engineering,7,secrets.txt,CRITICAL,WRITE,Remote,Managed,13,normal,0
@@ -1549,7 +1549,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-08 11:01:36,EMP059,Engineering,11,report.pdf,LOW,WRITE,Office,Managed,16,normal,0
 2026-10-08 11:02:26,EMP048,Operations,11,employees.csv,HIGH,READ,Remote,Managed,8,normal,0
 2026-10-08 11:03:52,EMP042,Engineering,11,secrets.txt,CRITICAL,READ,Remote,Managed,16,normal,0
-2026-10-08 11:05:46,EMP084,HR,11,secrets.txt,CRITICAL,EXPORT,Remote,Managed,17,out_of_department_access,1
 2026-10-08 11:08:12,EMP061,Engineering,11,secrets.txt,CRITICAL,WRITE,Remote,Managed,8,normal,0
 2026-10-08 11:10:33,EMP067,Finance,11,salary.txt,CRITICAL,UPLOAD,Remote,Managed,21,normal,0
 2026-10-08 11:10:52,EMP064,Operations,11,report.pdf,LOW,DOWNLOAD,Remote,Managed,9,normal,0
@@ -1635,7 +1634,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-08 13:38:08,EMP096,Sales,13,report.pdf,LOW,READ,Office,Personal,9,normal,0
 2026-10-08 13:40:33,EMP074,IT,13,secrets.txt,CRITICAL,DOWNLOAD,Remote,Managed,21,normal,0
 2026-10-08 13:41:23,EMP032,Sales,13,report.pdf,LOW,WRITE,Remote,Managed,9,normal,0
-2026-10-08 13:42:34,EMP020,Sales,13,HR/passwords.txt,CRITICAL,READ,Office,Managed,9,out_of_department_access,1
 2026-10-08 13:43:47,EMP064,Operations,13,employees.csv,HIGH,READ,Remote,Managed,6,normal,0
 2026-10-08 13:45:16,EMP067,Finance,13,salary.txt,CRITICAL,SHARE,Remote,Managed,7,normal,0
 2026-10-08 13:48:07,EMP048,Operations,13,report.pdf,LOW,UPLOAD,Office,Managed,7,normal,0
@@ -1788,6 +1786,8 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-08 21:17:49,EMP071,Engineering,21,report.pdf,LOW,READ,VPN,Managed,10,after_hours_oncall,0
 2026-10-09 01:13:03,EMP037,IT,1,secrets.txt,CRITICAL,READ,VPN,Managed,282,admin_backup,0
 2026-10-09 02:08:45,EMP072,IT,2,secrets.txt,CRITICAL,READ,VPN,Managed,153,admin_backup,0
+2026-10-09 06:02:03,EMP084,HR,6,HR/employee_offer.docx,HIGH,SHARE,Office,Personal,44,slow_exfiltration,1
+2026-10-09 06:47:27,EMP084,HR,6,salary.txt,CRITICAL,DOWNLOAD,Remote,Managed,29,slow_exfiltration,1
 2026-10-09 07:54:28,EMP007,Engineering,7,report.pdf,LOW,EXPORT,Remote,Managed,10,normal,0
 2026-10-09 08:02:50,EMP039,HR,8,HR/employee_offer.docx,HIGH,WRITE,Remote,Managed,20,normal,0
 2026-10-09 08:02:51,EMP004,Engineering,8,secrets.txt,CRITICAL,READ,VPN,Managed,9,normal,0
@@ -1802,7 +1802,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-09 09:01:41,EMP049,Engineering,9,report.pdf,LOW,WRITE,Office,Managed,12,normal,0
 2026-10-09 09:04:23,EMP084,HR,9,salary.txt,CRITICAL,WRITE,Remote,Managed,10,normal,0
 2026-10-09 09:05:00,EMP099,Engineering,9,secrets.txt,CRITICAL,UPLOAD,Office,Managed,8,normal,0
-2026-10-09 09:09:05,EMP019,Finance,9,salary.txt,CRITICAL,EXPORT,Remote,Personal,51,slow_exfiltration,1
 2026-10-09 09:11:30,EMP056,Sales,9,report.pdf,LOW,DOWNLOAD,Remote,Managed,12,normal,0
 2026-10-09 09:12:07,EMP011,Finance,9,employees.csv,HIGH,READ,VPN,Managed,14,normal,0
 2026-10-09 09:19:15,EMP077,Engineering,9,secrets.txt,CRITICAL,READ,Remote,Managed,4,normal,0
@@ -1844,7 +1843,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-09 10:54:14,EMP041,Sales,10,report.pdf,LOW,DOWNLOAD,Office,Managed,14,normal,0
 2026-10-09 10:54:16,EMP024,IT,10,HR/passwords.txt,CRITICAL,READ,VPN,Managed,13,normal,0
 2026-10-09 10:56:07,EMP065,HR,10,report.pdf,LOW,READ,Remote,Managed,7,normal,0
-2026-10-09 10:57:55,EMP053,Engineering,10,salary.txt,CRITICAL,DOWNLOAD,Office,Personal,25,out_of_department_access,1
 2026-10-09 10:57:58,EMP020,Sales,10,report.pdf,LOW,SHARE,Remote,Managed,20,normal,0
 2026-10-09 10:58:15,EMP067,Finance,10,salary.txt,CRITICAL,DOWNLOAD,Office,Personal,12,normal,0
 2026-10-09 10:58:56,EMP040,Engineering,10,report.pdf,LOW,READ,Office,Managed,13,normal,0
@@ -1957,6 +1955,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-09 13:19:38,EMP002,Sales,13,report.pdf,LOW,SHARE,Office,Managed,14,normal,0
 2026-10-09 13:22:11,EMP032,Sales,13,report.pdf,LOW,WRITE,Remote,Managed,9,normal,0
 2026-10-09 13:26:05,EMP036,Sales,13,report.pdf,LOW,READ,Office,Managed,10,normal,0
+2026-10-09 13:31:19,EMP081,Operations,13,HR/employee_offer.docx,HIGH,DOWNLOAD,Office,Personal,13,out_of_department_access,1
 2026-10-09 13:31:49,EMP096,Sales,13,report.pdf,LOW,WRITE,VPN,Managed,5,normal,0
 2026-10-09 13:33:27,EMP092,Engineering,13,secrets.txt,CRITICAL,WRITE,Office,Managed,11,normal,0
 2026-10-09 13:34:10,EMP089,Engineering,13,secrets.txt,CRITICAL,EXPORT,Office,Managed,13,normal,0
@@ -2047,6 +2046,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-09 15:58:14,EMP030,Sales,15,report.pdf,LOW,READ,Office,Managed,12,normal,0
 2026-10-09 15:59:01,EMP069,HR,15,salary.txt,CRITICAL,WRITE,Remote,Managed,11,normal,0
 2026-10-09 16:06:32,EMP057,Operations,16,report.pdf,LOW,READ,Remote,Managed,6,normal,0
+2026-10-09 16:08:08,EMP084,HR,16,salary.txt,CRITICAL,SHARE,VPN,Personal,42,slow_exfiltration,1
 2026-10-09 16:11:25,EMP089,Engineering,16,secrets.txt,CRITICAL,WRITE,Office,Managed,6,normal,0
 2026-10-09 16:16:03,EMP031,Engineering,16,report.pdf,LOW,UPLOAD,Remote,Managed,14,normal,0
 2026-10-09 16:19:32,EMP034,Operations,16,report.pdf,LOW,READ,Remote,Managed,9,normal,0
@@ -2104,31 +2104,35 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-09 19:47:48,EMP090,Operations,19,employees.csv,HIGH,READ,Office,Managed,7,normal,0
 2026-10-09 20:58:48,EMP087,Operations,20,employees.csv,HIGH,WRITE,VPN,Managed,12,after_hours_oncall,0
 2026-10-10 04:29:07,EMP024,IT,4,employees.csv,HIGH,READ,VPN,Managed,248,admin_backup,0
-2026-10-10 07:25:31,EMP019,Finance,7,salary.txt,CRITICAL,EXPORT,Office,Managed,32,slow_exfiltration,1
 2026-10-10 07:54:20,EMP013,Operations,7,employees.csv,HIGH,WRITE,Remote,Managed,9,after_hours_oncall,0
-2026-10-10 11:20:12,EMP020,Sales,11,HR/passwords.txt,CRITICAL,DOWNLOAD,Remote,Managed,24,out_of_department_access,1
+2026-10-10 11:21:33,EMP064,Operations,11,HR/employee_offer.docx,HIGH,READ,Remote,Managed,3,out_of_department_access,1
 2026-10-10 13:54:28,EMP063,Engineering,13,secrets.txt,CRITICAL,WRITE,VPN,Managed,9,normal,0
-2026-10-10 16:42:17,EMP013,Operations,16,HR/employee_offer.docx,HIGH,EXPORT,Office,Managed,19,out_of_department_access,1
 2026-10-10 20:38:56,EMP066,Engineering,20,report.pdf,LOW,READ,Remote,Managed,9,after_hours_oncall,0
 2026-10-10 21:25:36,EMP097,IT,21,report.pdf,LOW,READ,VPN,Managed,9,after_hours_oncall,0
 2026-10-11 01:11:01,EMP085,IT,1,salary.txt,CRITICAL,READ,VPN,Managed,165,admin_backup,0
+2026-10-11 06:56:20,EMP064,Operations,6,employees.csv,HIGH,DOWNLOAD,Remote,Personal,35,slow_exfiltration,1
+2026-10-11 10:07:46,EMP064,Operations,10,secrets.txt,CRITICAL,DOWNLOAD,Office,Personal,3,out_of_department_access,1
 2026-10-11 10:12:15,EMP067,Finance,10,employees.csv,HIGH,WRITE,Office,Managed,11,normal,0
 2026-10-11 10:39:12,EMP078,Finance,10,employees.csv,HIGH,DELETE,Office,Managed,2,normal,0
 2026-10-11 11:56:21,EMP010,Finance,11,salary.txt,CRITICAL,EXPORT,Office,Managed,15,normal,0
+2026-10-11 12:19:47,EMP038,Operations,12,HR/passwords.txt,CRITICAL,READ,Office,Managed,3,out_of_department_access,1
 2026-10-11 12:54:55,EMP058,Operations,12,employees.csv,HIGH,WRITE,VPN,Managed,7,normal,0
 2026-10-11 14:01:55,EMP006,Operations,14,employees.csv,HIGH,READ,Office,Managed,14,normal,0
-2026-10-11 14:50:07,EMP013,Operations,14,secrets.txt,CRITICAL,READ,Office,Managed,12,out_of_department_access,1
 2026-10-11 14:50:17,EMP088,Finance,14,report.pdf,LOW,WRITE,Office,Managed,4,normal,0
+2026-10-11 15:42:26,EMP076,HR,15,secrets.txt,CRITICAL,EXPORT,Office,Personal,21,out_of_department_access,1
+2026-10-11 15:44:57,EMP093,Engineering,15,HR/passwords.txt,CRITICAL,DOWNLOAD,Remote,Managed,23,out_of_department_access,1
 2026-10-11 15:52:10,EMP047,Operations,15,employees.csv,HIGH,WRITE,Office,Managed,17,normal,0
 2026-10-11 16:21:22,EMP069,HR,16,employees.csv,HIGH,READ,Office,Managed,11,normal,0
 2026-10-11 22:03:10,EMP028,Engineering,22,secrets.txt,CRITICAL,READ,Remote,Managed,5,after_hours_oncall,0
 2026-10-11 22:38:02,EMP059,Engineering,22,secrets.txt,CRITICAL,WRITE,VPN,Managed,3,after_hours_oncall,0
 2026-10-12 02:19:37,EMP097,IT,2,report.pdf,LOW,READ,VPN,Managed,237,admin_backup,0
 2026-10-12 03:18:34,EMP073,Operations,3,HR/passwords.txt,CRITICAL,DOWNLOAD,VPN,Personal,235,bulk_exfiltration,1
+2026-10-12 06:39:40,EMP084,HR,6,salary.txt,CRITICAL,DOWNLOAD,Remote,Managed,49,slow_exfiltration,1
 2026-10-12 07:10:37,EMP007,Engineering,7,report.pdf,LOW,READ,Office,Managed,8,normal,0
 2026-10-12 08:29:58,EMP084,HR,8,salary.txt,CRITICAL,READ,Office,Managed,9,normal,0
 2026-10-12 08:33:21,EMP008,Finance,8,employees.csv,HIGH,READ,Office,Personal,7,normal,0
 2026-10-12 08:34:10,EMP008,Finance,8,report.pdf,LOW,DOWNLOAD,Office,Managed,7,normal,0
+2026-10-12 08:44:39,EMP084,HR,8,employees.csv,HIGH,EXPORT,VPN,Managed,42,slow_exfiltration,1
 2026-10-12 08:46:07,EMP084,HR,8,employees.csv,HIGH,DOWNLOAD,Remote,Managed,14,normal,0
 2026-10-12 08:46:49,EMP004,Engineering,8,report.pdf,LOW,WRITE,Remote,Managed,1,normal,0
 2026-10-12 08:50:42,EMP037,IT,8,report.pdf,LOW,UPLOAD,Remote,Managed,10,normal,0
@@ -2411,6 +2415,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-13 10:07:50,EMP007,Engineering,10,secrets.txt,CRITICAL,WRITE,Office,Managed,10,normal,0
 2026-10-13 10:09:35,EMP010,Finance,10,report.pdf,LOW,EXPORT,Remote,Managed,15,normal,0
 2026-10-13 10:12:03,EMP067,Finance,10,employees.csv,HIGH,WRITE,Remote,Managed,17,normal,0
+2026-10-13 10:12:16,EMP064,Operations,10,HR/passwords.txt,CRITICAL,READ,Office,Managed,23,out_of_department_access,1
 2026-10-13 10:13:00,EMP039,HR,10,salary.txt,CRITICAL,READ,Remote,Managed,14,normal,0
 2026-10-13 10:13:27,EMP056,Sales,10,report.pdf,LOW,WRITE,Remote,Managed,7,normal,0
 2026-10-13 10:14:40,EMP049,Engineering,10,secrets.txt,CRITICAL,DOWNLOAD,Office,Managed,10,normal,0
@@ -2460,6 +2465,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-13 11:45:38,EMP074,IT,11,secrets.txt,CRITICAL,READ,VPN,Managed,8,normal,0
 2026-10-13 11:46:55,EMP050,Sales,11,report.pdf,LOW,READ,Remote,Managed,8,normal,0
 2026-10-13 11:48:26,EMP024,IT,11,HR/passwords.txt,CRITICAL,READ,VPN,Managed,12,normal,0
+2026-10-13 11:48:58,EMP064,Operations,11,employees.csv,HIGH,SHARE,VPN,Managed,35,slow_exfiltration,1
 2026-10-13 11:49:21,EMP047,Operations,11,employees.csv,HIGH,READ,Office,Personal,10,normal,0
 2026-10-13 11:49:30,EMP067,Finance,11,employees.csv,HIGH,READ,Office,Managed,13,normal,0
 2026-10-13 11:51:07,EMP011,Finance,11,salary.txt,CRITICAL,DOWNLOAD,Office,Managed,15,normal,0
@@ -2684,7 +2690,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-14 07:16:29,EMP007,Engineering,7,report.pdf,LOW,READ,Remote,Managed,11,normal,0
 2026-10-14 07:17:39,EMP084,HR,7,HR/employee_offer.docx,HIGH,WRITE,Remote,Managed,11,normal,0
 2026-10-14 07:46:03,EMP010,Finance,7,employees.csv,HIGH,READ,VPN,Managed,15,normal,0
-2026-10-14 08:05:27,EMP019,Finance,8,salary.txt,CRITICAL,SHARE,VPN,Personal,40,slow_exfiltration,1
 2026-10-14 08:14:27,EMP065,HR,8,salary.txt,CRITICAL,DELETE,Remote,Personal,13,normal,0
 2026-10-14 08:34:45,EMP019,Finance,8,report.pdf,LOW,EXPORT,Remote,Managed,16,normal,0
 2026-10-14 08:39:22,EMP048,Operations,8,employees.csv,HIGH,WRITE,Remote,Personal,4,normal,0
@@ -2698,6 +2703,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-14 09:28:27,EMP004,Engineering,9,report.pdf,LOW,WRITE,Remote,Managed,4,normal,0
 2026-10-14 09:31:09,EMP037,IT,9,HR/passwords.txt,CRITICAL,READ,Remote,Managed,7,normal,0
 2026-10-14 09:31:15,EMP064,Operations,9,employees.csv,HIGH,WRITE,Office,Managed,13,normal,0
+2026-10-14 09:31:58,EMP084,HR,9,employees.csv,HIGH,EXPORT,Remote,Managed,53,slow_exfiltration,1
 2026-10-14 09:41:26,EMP074,IT,9,secrets.txt,CRITICAL,READ,Remote,Managed,14,normal,0
 2026-10-14 09:52:51,EMP050,Sales,9,report.pdf,LOW,READ,VPN,Managed,8,normal,0
 2026-10-14 09:56:40,EMP091,HR,9,employees.csv,HIGH,READ,VPN,Personal,3,normal,0
@@ -2796,6 +2802,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-14 12:30:36,EMP042,Engineering,12,secrets.txt,CRITICAL,READ,VPN,Managed,19,normal,0
 2026-10-14 12:33:14,EMP099,Engineering,12,secrets.txt,CRITICAL,READ,Office,Managed,15,normal,0
 2026-10-14 12:33:17,EMP021,Sales,12,report.pdf,LOW,READ,VPN,Personal,4,normal,0
+2026-10-14 12:37:29,EMP064,Operations,12,employees.csv,HIGH,SHARE,Office,Personal,33,slow_exfiltration,1
 2026-10-14 12:38:23,EMP036,Sales,12,report.pdf,LOW,READ,Office,Managed,13,normal,0
 2026-10-14 12:40:27,EMP032,Sales,12,report.pdf,LOW,WRITE,Remote,Managed,5,normal,0
 2026-10-14 12:40:41,EMP088,Finance,12,report.pdf,LOW,READ,VPN,Managed,8,normal,0
@@ -2848,7 +2855,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-14 13:42:03,EMP074,IT,13,secrets.txt,CRITICAL,DOWNLOAD,Office,Managed,14,normal,0
 2026-10-14 13:42:24,EMP068,Sales,13,report.pdf,LOW,READ,Office,Managed,10,normal,0
 2026-10-14 13:44:34,EMP099,Engineering,13,secrets.txt,CRITICAL,READ,Office,Managed,15,normal,0
-2026-10-14 13:44:53,EMP089,Engineering,13,HR/employee_offer.docx,HIGH,DOWNLOAD,VPN,Managed,8,out_of_department_access,1
 2026-10-14 13:46:03,EMP060,Operations,13,employees.csv,HIGH,DELETE,VPN,Managed,11,normal,0
 2026-10-14 13:46:28,EMP045,Engineering,13,secrets.txt,CRITICAL,WRITE,Office,Managed,8,normal,0
 2026-10-14 13:47:14,EMP067,Finance,13,salary.txt,CRITICAL,EXPORT,VPN,Managed,8,normal,0
@@ -3011,7 +3017,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-15 08:22:36,EMP004,Engineering,8,report.pdf,LOW,UPLOAD,Office,Managed,4,normal,0
 2026-10-15 08:23:46,EMP007,Engineering,8,report.pdf,LOW,WRITE,Remote,Managed,7,normal,0
 2026-10-15 08:30:15,EMP007,Engineering,8,report.pdf,LOW,UPLOAD,Remote,Managed,10,normal,0
-2026-10-15 08:30:20,EMP019,Finance,8,salary.txt,CRITICAL,EXPORT,Office,Managed,43,slow_exfiltration,1
 2026-10-15 08:43:52,EMP015,Finance,8,salary.txt,CRITICAL,READ,Remote,Personal,11,normal,0
 2026-10-15 08:51:35,EMP008,Finance,8,employees.csv,HIGH,EXPORT,Office,Managed,8,normal,0
 2026-10-15 08:54:35,EMP035,Finance,8,employees.csv,HIGH,READ,VPN,Managed,12,normal,0
@@ -3052,7 +3057,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-15 10:40:05,EMP042,Engineering,10,report.pdf,LOW,WRITE,Remote,Managed,19,normal,0
 2026-10-15 10:40:29,EMP094,Engineering,10,report.pdf,LOW,UPLOAD,VPN,Managed,7,normal,0
 2026-10-15 10:41:19,EMP083,Engineering,10,secrets.txt,CRITICAL,WRITE,Office,Managed,14,normal,0
-2026-10-15 10:42:07,EMP084,HR,10,employees.csv,HIGH,EXPORT,Remote,Managed,34,slow_exfiltration,1
 2026-10-15 10:42:49,EMP073,Operations,10,report.pdf,LOW,UPLOAD,Remote,Managed,14,normal,0
 2026-10-15 10:43:14,EMP039,HR,10,salary.txt,CRITICAL,READ,Remote,Managed,16,normal,0
 2026-10-15 10:43:40,EMP059,Engineering,10,secrets.txt,CRITICAL,UPLOAD,VPN,Managed,6,normal,0
@@ -3248,7 +3252,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-15 15:40:35,EMP077,Engineering,15,secrets.txt,CRITICAL,UPLOAD,Remote,Managed,6,normal,0
 2026-10-15 15:41:40,EMP070,Engineering,15,secrets.txt,CRITICAL,WRITE,Remote,Managed,16,normal,0
 2026-10-15 15:46:35,EMP032,Sales,15,report.pdf,LOW,READ,Remote,Managed,11,normal,0
-2026-10-15 15:47:27,EMP094,Engineering,15,secrets.txt,CRITICAL,DOWNLOAD,Remote,Personal,29,slow_exfiltration,1
 2026-10-15 15:47:37,EMP029,HR,15,report.pdf,LOW,DOWNLOAD,Remote,Managed,8,normal,0
 2026-10-15 15:53:58,EMP089,Engineering,15,report.pdf,LOW,WRITE,Remote,Managed,10,normal,0
 2026-10-15 15:54:12,EMP090,Operations,15,employees.csv,HIGH,WRITE,Remote,Managed,14,normal,0
@@ -3316,7 +3319,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-16 03:07:19,EMP097,IT,3,employees.csv,HIGH,EXPORT,VPN,Managed,295,admin_backup,0
 2026-10-16 03:24:17,EMP087,Operations,3,employees.csv,HIGH,READ,VPN,Personal,32,habit_shift_access,1
 2026-10-16 04:46:54,EMP051,IT,4,report.pdf,LOW,READ,VPN,Managed,240,admin_backup,0
-2026-10-16 07:28:32,EMP019,Finance,7,employees.csv,HIGH,DOWNLOAD,VPN,Managed,18,slow_exfiltration,1
 2026-10-16 07:37:38,EMP007,Engineering,7,secrets.txt,CRITICAL,WRITE,Remote,Managed,12,normal,0
 2026-10-16 07:58:14,EMP035,Finance,7,report.pdf,LOW,EXPORT,Office,Managed,9,normal,0
 2026-10-16 08:11:48,EMP008,Finance,8,employees.csv,HIGH,WRITE,Office,Personal,9,normal,0
@@ -3370,6 +3372,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-16 10:42:14,EMP008,Finance,10,report.pdf,LOW,WRITE,Remote,Managed,6,normal,0
 2026-10-16 10:43:21,EMP042,Engineering,10,secrets.txt,CRITICAL,DOWNLOAD,Remote,Managed,16,normal,0
 2026-10-16 10:47:30,EMP035,Finance,10,salary.txt,CRITICAL,DELETE,Office,Managed,6,normal,0
+2026-10-16 10:48:23,EMP064,Operations,10,employees.csv,HIGH,SHARE,VPN,Managed,25,slow_exfiltration,1
 2026-10-16 10:48:39,EMP081,Operations,10,report.pdf,LOW,WRITE,VPN,Personal,7,normal,0
 2026-10-16 10:49:00,EMP018,IT,10,secrets.txt,CRITICAL,WRITE,Remote,Managed,15,normal,0
 2026-10-16 10:50:48,EMP084,HR,10,employees.csv,HIGH,READ,Office,Managed,12,normal,0
@@ -3426,7 +3429,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-16 12:22:11,EMP091,HR,12,report.pdf,LOW,DOWNLOAD,Remote,Managed,9,normal,0
 2026-10-16 12:23:07,EMP018,IT,12,HR/passwords.txt,CRITICAL,WRITE,VPN,Managed,11,normal,0
 2026-10-16 12:23:15,EMP050,Sales,12,report.pdf,LOW,READ,Remote,Managed,11,normal,0
-2026-10-16 12:25:43,EMP089,Engineering,12,HR/employee_offer.docx,HIGH,EXPORT,VPN,Managed,20,out_of_department_access,1
 2026-10-16 12:25:53,EMP086,Engineering,12,report.pdf,LOW,WRITE,Remote,Managed,2,normal,0
 2026-10-16 12:26:18,EMP056,Sales,12,report.pdf,LOW,READ,Office,Managed,15,normal,0
 2026-10-16 12:26:45,EMP037,IT,12,secrets.txt,CRITICAL,WRITE,VPN,Managed,7,normal,0
@@ -3468,7 +3470,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-16 13:15:55,EMP030,Sales,13,report.pdf,LOW,READ,VPN,Managed,10,normal,0
 2026-10-16 13:16:41,EMP003,HR,13,report.pdf,LOW,READ,Remote,Personal,11,normal,0
 2026-10-16 13:19:13,EMP054,Operations,13,employees.csv,HIGH,WRITE,Remote,Managed,5,normal,0
-2026-10-16 13:19:18,EMP053,Engineering,13,salary.txt,CRITICAL,READ,Office,Managed,15,out_of_department_access,1
 2026-10-16 13:19:19,EMP077,Engineering,13,secrets.txt,CRITICAL,WRITE,Office,Managed,13,normal,0
 2026-10-16 13:26:49,EMP032,Sales,13,report.pdf,LOW,EXPORT,Remote,Managed,11,normal,0
 2026-10-16 13:27:06,EMP038,Operations,13,report.pdf,LOW,READ,Office,Managed,11,normal,0
@@ -3532,6 +3533,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-16 14:39:45,EMP033,Operations,14,employees.csv,HIGH,DOWNLOAD,Office,Managed,6,normal,0
 2026-10-16 14:40:16,EMP097,IT,14,HR/passwords.txt,CRITICAL,READ,Office,Managed,9,normal,0
 2026-10-16 14:40:52,EMP044,Sales,14,report.pdf,LOW,DOWNLOAD,Remote,Managed,10,normal,0
+2026-10-16 14:44:03,EMP002,Sales,14,secrets.txt,CRITICAL,READ,Office,Managed,15,out_of_department_access,1
 2026-10-16 14:44:55,EMP043,Sales,14,report.pdf,LOW,DOWNLOAD,Remote,Managed,9,normal,0
 2026-10-16 14:45:03,EMP029,HR,14,HR/employee_offer.docx,HIGH,WRITE,Office,Managed,11,normal,0
 2026-10-16 14:48:44,EMP021,Sales,14,report.pdf,LOW,WRITE,Remote,Managed,8,normal,0
@@ -3568,7 +3570,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-16 16:00:06,EMP055,Engineering,16,report.pdf,LOW,READ,Remote,Managed,8,normal,0
 2026-10-16 16:03:30,EMP098,Engineering,16,secrets.txt,CRITICAL,READ,Remote,Managed,15,normal,0
 2026-10-16 16:06:40,EMP088,Finance,16,salary.txt,CRITICAL,READ,Office,Managed,5,normal,0
-2026-10-16 16:08:08,EMP084,HR,16,salary.txt,CRITICAL,SHARE,VPN,Personal,42,slow_exfiltration,1
 2026-10-16 16:12:11,EMP077,Engineering,16,report.pdf,LOW,WRITE,Office,Managed,10,normal,0
 2026-10-16 16:13:38,EMP079,HR,16,salary.txt,CRITICAL,READ,Remote,Managed,9,normal,0
 2026-10-16 16:18:23,EMP027,HR,16,employees.csv,HIGH,EXPORT,Remote,Managed,10,normal,0
@@ -3578,6 +3579,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-16 16:20:54,EMP080,Finance,16,employees.csv,HIGH,READ,VPN,Managed,15,normal,0
 2026-10-16 16:27:02,EMP016,Sales,16,report.pdf,LOW,UPLOAD,Office,Managed,12,normal,0
 2026-10-16 16:27:33,EMP005,Operations,16,report.pdf,LOW,READ,Office,Managed,12,normal,0
+2026-10-16 16:27:55,EMP093,Engineering,16,salary.txt,CRITICAL,DOWNLOAD,VPN,Managed,12,out_of_department_access,1
 2026-10-16 16:28:13,EMP022,Engineering,16,secrets.txt,CRITICAL,EXPORT,Office,Managed,14,normal,0
 2026-10-16 16:28:55,EMP017,Sales,16,report.pdf,LOW,READ,Office,Managed,11,normal,0
 2026-10-16 16:30:50,EMP097,IT,16,report.pdf,LOW,WRITE,VPN,Managed,8,normal,0
@@ -3626,27 +3628,20 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-16 22:21:23,EMP077,Engineering,22,secrets.txt,CRITICAL,READ,VPN,Managed,4,after_hours_oncall,0
 2026-10-16 23:51:59,EMP007,Engineering,23,secrets.txt,CRITICAL,WRITE,Remote,Managed,2,after_hours_oncall,0
 2026-10-17 03:44:16,EMP072,IT,3,secrets.txt,CRITICAL,DOWNLOAD,VPN,Managed,294,admin_backup,0
-2026-10-17 08:17:15,EMP084,HR,8,HR/passwords.txt,CRITICAL,SHARE,Office,Managed,19,out_of_department_access,1
-2026-10-17 10:37:48,EMP083,Engineering,10,secrets.txt,CRITICAL,DOWNLOAD,Office,Personal,31,slow_exfiltration,1
 2026-10-17 10:42:38,EMP046,Operations,10,employees.csv,HIGH,READ,Remote,Managed,10,normal,0
-2026-10-17 11:06:25,EMP083,Engineering,11,secrets.txt,CRITICAL,EXPORT,Remote,Personal,20,slow_exfiltration,1
-2026-10-17 11:07:58,EMP011,Finance,11,HR/employee_offer.docx,HIGH,DOWNLOAD,Office,Managed,10,out_of_department_access,1
 2026-10-17 12:14:09,EMP077,Engineering,12,report.pdf,LOW,WRITE,Remote,Managed,9,normal,0
 2026-10-17 12:38:02,EMP082,Engineering,12,secrets.txt,CRITICAL,WRITE,Remote,Managed,11,normal,0
 2026-10-17 12:53:28,EMP053,Engineering,12,report.pdf,LOW,READ,Office,Managed,13,normal,0
-2026-10-17 13:27:00,EMP013,Operations,13,HR/employee_offer.docx,HIGH,READ,VPN,Managed,3,out_of_department_access,1
 2026-10-17 14:53:17,EMP096,Sales,14,report.pdf,LOW,READ,Office,Managed,7,normal,0
 2026-10-17 15:27:46,EMP087,Operations,15,report.pdf,LOW,WRITE,Office,Managed,2,normal,0
+2026-10-17 17:50:28,EMP027,HR,17,secrets.txt,CRITICAL,DOWNLOAD,Office,Managed,11,out_of_department_access,1
 2026-10-18 04:12:24,EMP024,IT,4,secrets.txt,CRITICAL,DOWNLOAD,VPN,Managed,192,admin_backup,0
 2026-10-18 04:29:27,EMP097,IT,4,employees.csv,HIGH,READ,VPN,Managed,299,admin_backup,0
-2026-10-18 09:52:33,EMP084,HR,9,salary.txt,CRITICAL,EXPORT,VPN,Managed,47,slow_exfiltration,1
+2026-10-18 06:12:49,EMP064,Operations,6,employees.csv,HIGH,SHARE,Remote,Personal,31,slow_exfiltration,1
 2026-10-18 10:16:43,EMP015,Finance,10,salary.txt,CRITICAL,READ,Office,Managed,5,normal,0
-2026-10-18 10:48:03,EMP083,Engineering,10,secrets.txt,CRITICAL,DOWNLOAD,VPN,Managed,43,slow_exfiltration,1
+2026-10-18 10:22:35,EMP084,HR,10,employees.csv,HIGH,DOWNLOAD,Remote,Personal,31,slow_exfiltration,1
 2026-10-18 14:11:04,EMP057,Operations,14,employees.csv,HIGH,READ,Office,Managed,7,normal,0
 2026-10-18 16:53:52,EMP034,Operations,16,employees.csv,HIGH,READ,Office,Managed,5,normal,0
-2026-10-18 17:31:04,EMP019,Finance,17,employees.csv,HIGH,DOWNLOAD,Remote,Managed,54,slow_exfiltration,1
-2026-10-18 18:47:34,EMP094,Engineering,18,secrets.txt,CRITICAL,EXPORT,VPN,Managed,35,slow_exfiltration,1
-2026-10-18 18:56:47,EMP089,Engineering,18,employees.csv,HIGH,EXPORT,Remote,Managed,3,out_of_department_access,1
 2026-10-18 21:52:47,EMP040,Engineering,21,secrets.txt,CRITICAL,READ,VPN,Managed,11,after_hours_oncall,0
 2026-10-18 21:57:05,EMP087,Operations,21,report.pdf,LOW,WRITE,VPN,Managed,1,after_hours_oncall,0
 2026-10-18 22:38:52,EMP070,Engineering,22,report.pdf,LOW,READ,Remote,Managed,3,after_hours_oncall,0
@@ -3655,18 +3650,17 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-19 03:31:06,EMP012,Engineering,3,employees.csv,HIGH,DOWNLOAD,VPN,Personal,17,habit_shift_access,1
 2026-10-19 07:06:03,EMP010,Finance,7,report.pdf,LOW,READ,Remote,Managed,16,normal,0
 2026-10-19 07:11:29,EMP007,Engineering,7,secrets.txt,CRITICAL,WRITE,Remote,Managed,9,normal,0
+2026-10-19 07:22:55,EMP084,HR,7,HR/employee_offer.docx,HIGH,EXPORT,VPN,Personal,25,slow_exfiltration,1
 2026-10-19 07:25:04,EMP007,Engineering,7,report.pdf,LOW,WRITE,Office,Managed,11,normal,0
 2026-10-19 07:34:39,EMP007,Engineering,7,secrets.txt,CRITICAL,WRITE,Office,Managed,9,normal,0
 2026-10-19 07:43:34,EMP004,Engineering,7,secrets.txt,CRITICAL,DOWNLOAD,Remote,Managed,6,normal,0
 2026-10-19 08:12:15,EMP094,Engineering,8,report.pdf,LOW,WRITE,Remote,Personal,14,normal,0
 2026-10-19 08:35:11,EMP019,Finance,8,employees.csv,HIGH,WRITE,Office,Personal,7,normal,0
 2026-10-19 08:43:22,EMP004,Engineering,8,report.pdf,LOW,WRITE,Remote,Managed,10,normal,0
-2026-10-19 08:44:39,EMP084,HR,8,employees.csv,HIGH,EXPORT,VPN,Managed,42,slow_exfiltration,1
 2026-10-19 08:55:52,EMP084,HR,8,report.pdf,LOW,READ,Office,Managed,11,normal,0
 2026-10-19 08:57:43,EMP007,Engineering,8,report.pdf,LOW,UPLOAD,Office,Managed,11,normal,0
 2026-10-19 08:59:08,EMP007,Engineering,8,secrets.txt,CRITICAL,WRITE,Remote,Managed,10,normal,0
 2026-10-19 09:06:36,EMP091,HR,9,salary.txt,CRITICAL,DOWNLOAD,Remote,Managed,14,normal,0
-2026-10-19 09:20:05,EMP084,HR,9,employees.csv,HIGH,DOWNLOAD,Office,Managed,31,slow_exfiltration,1
 2026-10-19 09:20:49,EMP049,Engineering,9,report.pdf,LOW,WRITE,Office,Managed,11,normal,0
 2026-10-19 09:21:28,EMP084,HR,9,employees.csv,HIGH,READ,Office,Managed,15,normal,0
 2026-10-19 09:25:04,EMP065,HR,9,employees.csv,HIGH,READ,Office,Managed,12,normal,0
@@ -3691,7 +3685,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-19 10:36:24,EMP081,Operations,10,report.pdf,LOW,READ,Remote,Managed,6,normal,0
 2026-10-19 10:36:28,EMP082,Engineering,10,secrets.txt,CRITICAL,WRITE,Office,Managed,12,normal,0
 2026-10-19 10:36:40,EMP015,Finance,10,report.pdf,LOW,READ,Remote,Personal,15,normal,0
-2026-10-19 10:38:59,EMP083,Engineering,10,secrets.txt,CRITICAL,SHARE,Office,Managed,25,slow_exfiltration,1
 2026-10-19 10:39:22,EMP020,Sales,10,report.pdf,LOW,WRITE,Office,Managed,9,normal,0
 2026-10-19 10:44:54,EMP061,Engineering,10,secrets.txt,CRITICAL,READ,Remote,Managed,10,normal,0
 2026-10-19 10:45:19,EMP039,HR,10,salary.txt,CRITICAL,WRITE,Office,Managed,15,normal,0
@@ -3705,7 +3698,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-19 10:55:43,EMP083,Engineering,10,secrets.txt,CRITICAL,DOWNLOAD,Office,Managed,15,normal,0
 2026-10-19 10:56:08,EMP037,IT,10,secrets.txt,CRITICAL,READ,Office,Managed,12,normal,0
 2026-10-19 10:58:04,EMP064,Operations,10,report.pdf,LOW,READ,Remote,Managed,16,normal,0
-2026-10-19 10:58:22,EMP019,Finance,10,salary.txt,CRITICAL,EXPORT,Office,Personal,30,slow_exfiltration,1
 2026-10-19 10:58:31,EMP041,Sales,10,report.pdf,LOW,READ,Remote,Personal,10,normal,0
 2026-10-19 10:59:06,EMP007,Engineering,10,report.pdf,LOW,EXPORT,Office,Managed,12,normal,0
 2026-10-19 10:59:34,EMP002,Sales,10,report.pdf,LOW,WRITE,Office,Managed,17,normal,0
@@ -3876,6 +3868,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-19 16:10:44,EMP034,Operations,16,report.pdf,LOW,WRITE,Remote,Managed,11,normal,0
 2026-10-19 16:10:45,EMP090,Operations,16,report.pdf,LOW,WRITE,Office,Managed,13,normal,0
 2026-10-19 16:11:02,EMP009,Engineering,16,report.pdf,LOW,DOWNLOAD,Office,Managed,10,normal,0
+2026-10-19 16:11:27,EMP038,Operations,16,HR/employee_offer.docx,HIGH,READ,Office,Managed,16,out_of_department_access,1
 2026-10-19 16:16:01,EMP029,HR,16,employees.csv,HIGH,READ,Office,Managed,8,normal,0
 2026-10-19 16:17:31,EMP080,Finance,16,salary.txt,CRITICAL,READ,Remote,Managed,12,normal,0
 2026-10-19 16:20:25,EMP020,Sales,16,report.pdf,LOW,READ,Office,Managed,5,normal,0
@@ -3910,6 +3903,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-19 17:11:48,EMP089,Engineering,17,secrets.txt,CRITICAL,READ,Remote,Managed,9,normal,0
 2026-10-19 17:14:50,EMP014,Operations,17,employees.csv,HIGH,WRITE,Remote,Managed,15,normal,0
 2026-10-19 17:17:53,EMP009,Engineering,17,report.pdf,LOW,READ,Office,Personal,7,normal,0
+2026-10-19 17:19:13,EMP064,Operations,17,employees.csv,HIGH,DOWNLOAD,Remote,Managed,48,slow_exfiltration,1
 2026-10-19 17:19:33,EMP021,Sales,17,report.pdf,LOW,DELETE,Office,Managed,1,normal,0
 2026-10-19 17:20:51,EMP085,IT,17,secrets.txt,CRITICAL,READ,VPN,Managed,8,normal,0
 2026-10-19 17:24:55,EMP017,Sales,17,report.pdf,LOW,DOWNLOAD,Office,Managed,10,normal,0
@@ -3929,7 +3923,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-19 19:34:43,EMP031,Engineering,19,report.pdf,LOW,WRITE,Office,Managed,6,normal,0
 2026-10-19 19:40:08,EMP090,Operations,19,employees.csv,HIGH,DOWNLOAD,Office,Managed,16,normal,0
 2026-10-20 01:48:10,EMP072,IT,1,HR/employee_offer.docx,HIGH,READ,VPN,Managed,296,admin_backup,0
-2026-10-20 06:44:48,EMP019,Finance,6,salary.txt,CRITICAL,SHARE,Office,Personal,47,slow_exfiltration,1
 2026-10-20 07:07:29,EMP035,Finance,7,salary.txt,CRITICAL,READ,Office,Managed,5,normal,0
 2026-10-20 07:18:35,EMP004,Engineering,7,report.pdf,LOW,READ,VPN,Managed,7,normal,0
 2026-10-20 07:20:55,EMP084,HR,7,HR/employee_offer.docx,HIGH,DELETE,Office,Managed,12,normal,0
@@ -3977,7 +3970,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-20 10:28:17,EMP047,Operations,10,employees.csv,HIGH,EXPORT,Office,Managed,16,normal,0
 2026-10-20 10:29:53,EMP039,HR,10,HR/employee_offer.docx,HIGH,WRITE,Remote,Managed,13,normal,0
 2026-10-20 10:35:56,EMP047,Operations,10,report.pdf,LOW,READ,Office,Managed,11,normal,0
-2026-10-20 10:37:29,EMP083,Engineering,10,secrets.txt,CRITICAL,SHARE,Office,Personal,33,slow_exfiltration,1
 2026-10-20 10:37:45,EMP042,Engineering,10,report.pdf,LOW,READ,Remote,Managed,16,normal,0
 2026-10-20 10:39:30,EMP075,Operations,10,report.pdf,LOW,UPLOAD,Office,Managed,14,normal,0
 2026-10-20 10:40:37,EMP065,HR,10,employees.csv,HIGH,WRITE,VPN,Managed,3,normal,0
@@ -4020,9 +4012,9 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-20 11:44:23,EMP068,Sales,11,report.pdf,LOW,READ,Office,Managed,5,normal,0
 2026-10-20 11:44:51,EMP011,Finance,11,report.pdf,LOW,WRITE,Office,Managed,13,normal,0
 2026-10-20 11:47:17,EMP078,Finance,11,employees.csv,HIGH,DELETE,Office,Managed,6,normal,0
-2026-10-20 11:49:44,EMP083,Engineering,11,secrets.txt,CRITICAL,DOWNLOAD,Remote,Personal,27,slow_exfiltration,1
 2026-10-20 11:51:58,EMP092,Engineering,11,secrets.txt,CRITICAL,READ,VPN,Managed,5,normal,0
 2026-10-20 11:51:59,EMP098,Engineering,11,secrets.txt,CRITICAL,DELETE,VPN,Managed,11,normal,0
+2026-10-20 11:53:01,EMP064,Operations,11,employees.csv,HIGH,DOWNLOAD,VPN,Personal,25,slow_exfiltration,1
 2026-10-20 11:55:36,EMP024,IT,11,HR/passwords.txt,CRITICAL,READ,Office,Managed,15,normal,0
 2026-10-20 11:55:43,EMP083,Engineering,11,secrets.txt,CRITICAL,READ,Office,Managed,15,normal,0
 2026-10-20 11:57:46,EMP063,Engineering,11,secrets.txt,CRITICAL,WRITE,Office,Managed,3,normal,0
@@ -4237,6 +4229,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-20 17:18:23,EMP026,Sales,17,report.pdf,LOW,DOWNLOAD,Office,Managed,2,normal,0
 2026-10-20 17:21:42,EMP017,Sales,17,report.pdf,LOW,READ,Office,Managed,10,normal,0
 2026-10-20 17:25:34,EMP016,Sales,17,report.pdf,LOW,READ,VPN,Personal,13,normal,0
+2026-10-20 17:26:54,EMP064,Operations,17,employees.csv,HIGH,EXPORT,Remote,Managed,46,slow_exfiltration,1
 2026-10-20 17:28:41,EMP031,Engineering,17,report.pdf,LOW,WRITE,Remote,Managed,3,normal,0
 2026-10-20 17:28:44,EMP017,Sales,17,report.pdf,LOW,DOWNLOAD,VPN,Managed,12,normal,0
 2026-10-20 17:38:31,EMP009,Engineering,17,secrets.txt,CRITICAL,SHARE,Office,Managed,12,normal,0
@@ -4501,10 +4494,10 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-21 15:33:55,EMP050,Sales,15,report.pdf,LOW,READ,Office,Managed,8,normal,0
 2026-10-21 15:41:39,EMP005,Operations,15,report.pdf,LOW,DOWNLOAD,Office,Managed,12,normal,0
 2026-10-21 15:43:12,EMP069,HR,15,report.pdf,LOW,UPLOAD,Office,Managed,4,normal,0
-2026-10-21 15:43:32,EMP046,Operations,15,HR/passwords.txt,CRITICAL,READ,Office,Managed,6,out_of_department_access,1
 2026-10-21 15:45:59,EMP047,Operations,15,report.pdf,LOW,READ,Office,Managed,21,normal,0
 2026-10-21 15:47:22,EMP082,Engineering,15,report.pdf,LOW,WRITE,Remote,Managed,15,normal,0
 2026-10-21 15:50:24,EMP014,Operations,15,employees.csv,HIGH,WRITE,Remote,Managed,18,normal,0
+2026-10-21 15:54:54,EMP093,Engineering,15,HR/employee_offer.docx,HIGH,READ,Office,Managed,7,out_of_department_access,1
 2026-10-21 15:59:09,EMP030,Sales,15,report.pdf,LOW,SHARE,Office,Managed,10,normal,0
 2026-10-21 16:02:24,EMP030,Sales,16,report.pdf,LOW,DOWNLOAD,VPN,Managed,7,normal,0
 2026-10-21 16:03:20,EMP031,Engineering,16,report.pdf,LOW,SHARE,Office,Managed,12,normal,0
@@ -4549,6 +4542,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-21 18:14:06,EMP090,Operations,18,report.pdf,LOW,DELETE,Office,Managed,11,normal,0
 2026-10-21 18:38:30,EMP018,IT,18,report.pdf,LOW,WRITE,Remote,Managed,15,normal,0
 2026-10-21 18:42:32,EMP014,Operations,18,employees.csv,HIGH,READ,Office,Managed,18,normal,0
+2026-10-21 18:43:32,EMP027,HR,18,HR/passwords.txt,CRITICAL,READ,Office,Managed,6,out_of_department_access,1
 2026-10-21 18:55:29,EMP090,Operations,18,report.pdf,LOW,DOWNLOAD,Office,Managed,13,normal,0
 2026-10-21 18:57:13,EMP063,Engineering,18,secrets.txt,CRITICAL,READ,Office,Personal,3,normal,0
 2026-10-21 19:10:54,EMP031,Engineering,19,secrets.txt,CRITICAL,READ,Office,Managed,12,normal,0
@@ -4590,7 +4584,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-22 10:05:23,EMP050,Sales,10,report.pdf,LOW,READ,Remote,Personal,10,normal,0
 2026-10-22 10:05:28,EMP024,IT,10,secrets.txt,CRITICAL,DOWNLOAD,Office,Managed,18,normal,0
 2026-10-22 10:07:04,EMP039,HR,10,HR/employee_offer.docx,HIGH,WRITE,Remote,Managed,14,normal,0
-2026-10-22 10:10:02,EMP008,Finance,10,HR/employee_offer.docx,HIGH,SHARE,Office,Managed,4,out_of_department_access,1
 2026-10-22 10:11:37,EMP089,Engineering,10,secrets.txt,CRITICAL,READ,VPN,Managed,2,normal,0
 2026-10-22 10:12:15,EMP024,IT,10,secrets.txt,CRITICAL,DELETE,Office,Personal,15,normal,0
 2026-10-22 10:12:17,EMP083,Engineering,10,report.pdf,LOW,READ,Office,Managed,8,normal,0
@@ -4727,6 +4720,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-22 13:54:42,EMP041,Sales,13,report.pdf,LOW,READ,Office,Managed,16,normal,0
 2026-10-22 13:55:46,EMP006,Operations,13,report.pdf,LOW,READ,Office,Managed,14,normal,0
 2026-10-22 13:58:30,EMP093,Engineering,13,report.pdf,LOW,WRITE,VPN,Managed,10,normal,0
+2026-10-22 14:00:08,EMP081,Operations,14,secrets.txt,CRITICAL,SHARE,VPN,Managed,12,out_of_department_access,1
 2026-10-22 14:02:34,EMP044,Sales,14,report.pdf,LOW,UPLOAD,Office,Managed,11,normal,0
 2026-10-22 14:02:38,EMP097,IT,14,HR/passwords.txt,CRITICAL,UPLOAD,Remote,Managed,10,normal,0
 2026-10-22 14:03:38,EMP029,HR,14,employees.csv,HIGH,DOWNLOAD,Remote,Managed,8,normal,0
@@ -4763,7 +4757,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-22 14:51:37,EMP026,Sales,14,report.pdf,LOW,SHARE,VPN,Managed,9,normal,0
 2026-10-22 14:51:38,EMP030,Sales,14,report.pdf,LOW,WRITE,Remote,Managed,9,normal,0
 2026-10-22 14:53:47,EMP041,Sales,14,report.pdf,LOW,READ,Remote,Managed,17,normal,0
-2026-10-22 15:00:08,EMP089,Engineering,15,salary.txt,CRITICAL,SHARE,VPN,Managed,12,out_of_department_access,1
 2026-10-22 15:01:42,EMP034,Operations,15,employees.csv,HIGH,READ,Office,Managed,4,normal,0
 2026-10-22 15:04:03,EMP099,Engineering,15,secrets.txt,CRITICAL,READ,Remote,Personal,16,normal,0
 2026-10-22 15:04:09,EMP095,Sales,15,report.pdf,LOW,READ,Office,Managed,10,normal,0
@@ -4830,7 +4823,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-22 17:05:50,EMP031,Engineering,17,report.pdf,LOW,READ,Office,Managed,10,normal,0
 2026-10-22 17:12:02,EMP013,Operations,17,report.pdf,LOW,READ,Remote,Managed,13,normal,0
 2026-10-22 17:13:40,EMP034,Operations,17,employees.csv,HIGH,DOWNLOAD,Office,Managed,9,normal,0
-2026-10-22 17:15:09,EMP084,HR,17,HR/employee_offer.docx,HIGH,SHARE,Remote,Managed,42,slow_exfiltration,1
 2026-10-22 17:16:57,EMP014,Operations,17,employees.csv,HIGH,READ,Office,Managed,14,normal,0
 2026-10-22 17:17:01,EMP009,Engineering,17,report.pdf,LOW,UPLOAD,Office,Managed,11,normal,0
 2026-10-22 17:24:45,EMP041,Sales,17,report.pdf,LOW,READ,Office,Managed,18,normal,0
@@ -4883,9 +4875,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-23 09:29:30,EMP084,HR,9,employees.csv,HIGH,READ,Office,Managed,11,normal,0
 2026-10-23 09:35:46,EMP100,Finance,9,report.pdf,LOW,WRITE,Remote,Managed,1,normal,0
 2026-10-23 09:38:54,EMP004,Engineering,9,report.pdf,LOW,READ,VPN,Managed,9,normal,0
-2026-10-23 09:40:36,EMP019,Finance,9,employees.csv,HIGH,EXPORT,Office,Managed,28,slow_exfiltration,1
 2026-10-23 09:57:17,EMP039,HR,9,report.pdf,LOW,READ,Remote,Personal,14,normal,0
-2026-10-23 09:57:45,EMP094,Engineering,9,secrets.txt,CRITICAL,EXPORT,Remote,Personal,31,slow_exfiltration,1
 2026-10-23 10:02:10,EMP074,IT,10,secrets.txt,CRITICAL,DELETE,Office,Managed,13,normal,0
 2026-10-23 10:04:24,EMP083,Engineering,10,secrets.txt,CRITICAL,UPLOAD,Office,Managed,16,normal,0
 2026-10-23 10:09:30,EMP065,HR,10,HR/employee_offer.docx,HIGH,READ,Remote,Managed,9,normal,0
@@ -5099,6 +5089,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-23 16:05:17,EMP051,IT,16,HR/passwords.txt,CRITICAL,READ,Remote,Managed,3,normal,0
 2026-10-23 16:08:03,EMP096,Sales,16,report.pdf,LOW,WRITE,Office,Managed,12,normal,0
 2026-10-23 16:12:38,EMP093,Engineering,16,report.pdf,LOW,WRITE,Remote,Managed,1,normal,0
+2026-10-23 16:12:47,EMP027,HR,16,secrets.txt,CRITICAL,DOWNLOAD,Remote,Managed,13,out_of_department_access,1
 2026-10-23 16:14:24,EMP018,IT,16,HR/passwords.txt,CRITICAL,READ,VPN,Managed,22,normal,0
 2026-10-23 16:21:33,EMP070,Engineering,16,secrets.txt,CRITICAL,DOWNLOAD,Remote,Managed,14,normal,0
 2026-10-23 16:23:37,EMP055,Engineering,16,report.pdf,LOW,UPLOAD,VPN,Managed,8,normal,0
@@ -5144,35 +5135,30 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-23 19:50:26,EMP070,Engineering,19,secrets.txt,CRITICAL,WRITE,Remote,Managed,17,normal,0
 2026-10-23 23:00:38,EMP013,Operations,23,report.pdf,LOW,READ,Remote,Managed,7,after_hours_oncall,0
 2026-10-24 01:34:51,EMP024,IT,1,secrets.txt,CRITICAL,EXPORT,VPN,Managed,126,admin_backup,0
-2026-10-24 08:06:07,EMP084,HR,8,salary.txt,CRITICAL,EXPORT,Remote,Managed,46,slow_exfiltration,1
-2026-10-24 10:35:31,EMP094,Engineering,10,secrets.txt,CRITICAL,EXPORT,VPN,Personal,41,slow_exfiltration,1
-2026-10-24 10:51:15,EMP094,Engineering,10,secrets.txt,CRITICAL,EXPORT,Office,Personal,43,slow_exfiltration,1
 2026-10-24 12:29:00,EMP067,Finance,12,employees.csv,HIGH,DOWNLOAD,Remote,Managed,14,normal,0
+2026-10-24 13:02:27,EMP002,Sales,13,HR/passwords.txt,CRITICAL,DOWNLOAD,Office,Managed,16,out_of_department_access,1
 2026-10-24 13:15:39,EMP032,Sales,13,report.pdf,LOW,READ,Remote,Managed,9,normal,0
 2026-10-24 13:15:50,EMP010,Finance,13,report.pdf,LOW,DOWNLOAD,Office,Managed,19,normal,0
 2026-10-24 13:32:48,EMP082,Engineering,13,secrets.txt,CRITICAL,DOWNLOAD,Remote,Managed,13,normal,0
-2026-10-24 14:02:35,EMP020,Sales,14,HR/employee_offer.docx,HIGH,READ,Office,Managed,21,out_of_department_access,1
+2026-10-24 14:02:35,EMP027,HR,14,secrets.txt,CRITICAL,READ,Remote,Managed,21,out_of_department_access,1
 2026-10-24 14:20:52,EMP038,Operations,14,employees.csv,HIGH,READ,Office,Managed,11,normal,0
 2026-10-24 16:30:40,EMP026,Sales,16,report.pdf,LOW,SHARE,Office,Managed,13,normal,0
-2026-10-24 17:05:59,EMP094,Engineering,17,secrets.txt,CRITICAL,DOWNLOAD,VPN,Personal,55,slow_exfiltration,1
-2026-10-24 17:15:52,EMP019,Finance,17,employees.csv,HIGH,SHARE,Office,Personal,18,slow_exfiltration,1
-2026-10-24 17:55:36,EMP094,Engineering,17,secrets.txt,CRITICAL,DOWNLOAD,VPN,Managed,54,slow_exfiltration,1
+2026-10-24 17:28:03,EMP064,Operations,17,employees.csv,HIGH,SHARE,Remote,Personal,37,slow_exfiltration,1
 2026-10-25 01:22:06,EMP051,IT,1,secrets.txt,CRITICAL,EXPORT,VPN,Managed,160,admin_backup,0
 2026-10-25 02:53:14,EMP025,Finance,2,secrets.txt,CRITICAL,DOWNLOAD,VPN,Personal,446,bulk_exfiltration,1
 2026-10-25 04:39:39,EMP097,IT,4,report.pdf,LOW,EXPORT,VPN,Managed,256,admin_backup,0
-2026-10-25 08:25:59,EMP084,HR,8,secrets.txt,CRITICAL,READ,Office,Managed,12,out_of_department_access,1
-2026-10-25 10:44:02,EMP064,Operations,10,employees.csv,HIGH,DOWNLOAD,VPN,Managed,27,slow_exfiltration,1
+2026-10-25 12:25:59,EMP038,Operations,12,secrets.txt,CRITICAL,READ,Office,Managed,12,out_of_department_access,1
 2026-10-25 12:34:03,EMP061,Engineering,12,report.pdf,LOW,WRITE,Remote,Managed,18,normal,0
-2026-10-25 13:52:21,EMP089,Engineering,13,salary.txt,CRITICAL,DOWNLOAD,Remote,Managed,10,out_of_department_access,1
-2026-10-25 14:15:23,EMP013,Operations,14,salary.txt,CRITICAL,DOWNLOAD,Office,Managed,14,out_of_department_access,1
+2026-10-25 12:52:21,EMP081,Operations,12,secrets.txt,CRITICAL,DOWNLOAD,Remote,Managed,10,out_of_department_access,1
+2026-10-25 13:15:23,EMP093,Engineering,13,HR/passwords.txt,CRITICAL,DOWNLOAD,Office,Managed,14,out_of_department_access,1
+2026-10-25 13:55:10,EMP076,HR,13,HR/passwords.txt,CRITICAL,DOWNLOAD,VPN,Managed,15,out_of_department_access,1
 2026-10-25 15:31:24,EMP079,HR,15,salary.txt,CRITICAL,SHARE,VPN,Managed,20,normal,0
 2026-10-25 16:49:52,EMP077,Engineering,16,secrets.txt,CRITICAL,READ,Office,Managed,9,normal,0
-2026-10-25 17:29:51,EMP064,Operations,17,employees.csv,HIGH,DOWNLOAD,VPN,Personal,23,slow_exfiltration,1
+2026-10-25 16:53:42,EMP084,HR,16,salary.txt,CRITICAL,EXPORT,Remote,Personal,48,slow_exfiltration,1
 2026-10-25 23:29:38,EMP048,Operations,23,employees.csv,HIGH,READ,Remote,Managed,7,after_hours_oncall,0
 2026-10-26 01:14:22,EMP072,IT,1,salary.txt,CRITICAL,EXPORT,VPN,Managed,208,admin_backup,0
 2026-10-26 05:29:39,EMP024,IT,5,HR/passwords.txt,CRITICAL,READ,VPN,Managed,11,after_hours_oncall,0
 2026-10-26 05:40:47,EMP084,HR,5,salary.txt,CRITICAL,DOWNLOAD,VPN,Personal,332,bulk_exfiltration,1
-2026-10-26 06:24:27,EMP019,Finance,6,employees.csv,HIGH,EXPORT,VPN,Managed,26,slow_exfiltration,1
 2026-10-26 07:36:55,EMP004,Engineering,7,secrets.txt,CRITICAL,WRITE,Remote,Managed,4,normal,0
 2026-10-26 07:55:21,EMP007,Engineering,7,report.pdf,LOW,READ,Office,Managed,12,normal,0
 2026-10-26 08:03:15,EMP082,Engineering,8,report.pdf,LOW,WRITE,Remote,Managed,6,normal,0
@@ -5213,6 +5199,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-26 10:20:17,EMP091,HR,10,HR/employee_offer.docx,HIGH,EXPORT,Office,Personal,20,normal,0
 2026-10-26 10:21:55,EMP080,Finance,10,employees.csv,HIGH,READ,VPN,Managed,12,normal,0
 2026-10-26 10:22:10,EMP046,Operations,10,report.pdf,LOW,WRITE,Remote,Personal,13,normal,0
+2026-10-26 10:22:15,EMP084,HR,10,employees.csv,HIGH,DOWNLOAD,Remote,Personal,29,slow_exfiltration,1
 2026-10-26 10:23:33,EMP081,Operations,10,report.pdf,LOW,UPLOAD,Remote,Managed,10,normal,0
 2026-10-26 10:23:34,EMP003,HR,10,employees.csv,HIGH,SHARE,Remote,Managed,13,normal,0
 2026-10-26 10:25:19,EMP073,Operations,10,report.pdf,LOW,READ,Office,Managed,14,normal,0
@@ -5412,7 +5399,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-26 15:00:07,EMP080,Finance,15,employees.csv,HIGH,UPLOAD,Office,Managed,15,normal,0
 2026-10-26 15:04:34,EMP030,Sales,15,report.pdf,LOW,DOWNLOAD,Office,Managed,11,normal,0
 2026-10-26 15:06:09,EMP006,Operations,15,employees.csv,HIGH,READ,Office,Managed,15,normal,0
-2026-10-26 15:07:09,EMP094,Engineering,15,secrets.txt,CRITICAL,DOWNLOAD,Remote,Personal,55,slow_exfiltration,1
 2026-10-26 15:07:42,EMP036,Sales,15,report.pdf,LOW,READ,VPN,Managed,8,normal,0
 2026-10-26 15:10:23,EMP018,IT,15,report.pdf,LOW,READ,Office,Managed,5,normal,0
 2026-10-26 15:12:26,EMP046,Operations,15,report.pdf,LOW,READ,Remote,Managed,13,normal,0
@@ -5497,11 +5483,11 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-26 23:11:18,EMP013,Operations,23,report.pdf,LOW,READ,VPN,Managed,2,after_hours_oncall,0
 2026-10-27 01:39:54,EMP085,IT,1,HR/passwords.txt,CRITICAL,EXPORT,VPN,Managed,275,admin_backup,0
 2026-10-27 03:07:58,EMP074,IT,3,employees.csv,HIGH,EXPORT,VPN,Managed,182,admin_backup,0
+2026-10-27 07:01:15,EMP084,HR,7,employees.csv,HIGH,DOWNLOAD,Office,Personal,38,slow_exfiltration,1
 2026-10-27 07:02:43,EMP035,Finance,7,employees.csv,HIGH,READ,Office,Managed,9,normal,0
 2026-10-27 07:07:31,EMP007,Engineering,7,secrets.txt,CRITICAL,READ,Office,Managed,9,normal,0
 2026-10-27 07:15:42,EMP007,Engineering,7,report.pdf,LOW,DOWNLOAD,Office,Managed,10,normal,0
 2026-10-27 07:21:13,EMP007,Engineering,7,report.pdf,LOW,READ,VPN,Managed,11,normal,0
-2026-10-27 07:23:46,EMP064,Operations,7,employees.csv,HIGH,EXPORT,Remote,Managed,43,slow_exfiltration,1
 2026-10-27 07:25:46,EMP007,Engineering,7,secrets.txt,CRITICAL,UPLOAD,Office,Managed,14,normal,0
 2026-10-27 07:47:17,EMP007,Engineering,7,report.pdf,LOW,UPLOAD,Office,Managed,11,normal,0
 2026-10-27 08:02:43,EMP008,Finance,8,salary.txt,CRITICAL,DOWNLOAD,Remote,Personal,3,normal,0
@@ -5519,11 +5505,11 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-27 08:56:36,EMP039,HR,8,report.pdf,LOW,WRITE,VPN,Managed,17,normal,0
 2026-10-27 08:58:30,EMP005,Operations,8,report.pdf,LOW,READ,Office,Managed,17,normal,0
 2026-10-27 09:01:10,EMP004,Engineering,9,secrets.txt,CRITICAL,UPLOAD,Office,Managed,7,normal,0
-2026-10-27 09:13:54,EMP019,Finance,9,salary.txt,CRITICAL,SHARE,Remote,Managed,36,slow_exfiltration,1
 2026-10-27 09:16:39,EMP056,Sales,9,report.pdf,LOW,READ,Office,Managed,11,normal,0
 2026-10-27 09:25:26,EMP007,Engineering,9,secrets.txt,CRITICAL,READ,Remote,Managed,13,normal,0
 2026-10-27 09:28:27,EMP094,Engineering,9,report.pdf,LOW,READ,Remote,Managed,8,normal,0
 2026-10-27 09:40:36,EMP004,Engineering,9,report.pdf,LOW,DELETE,VPN,Managed,7,normal,0
+2026-10-27 09:43:43,EMP084,HR,9,employees.csv,HIGH,EXPORT,VPN,Managed,30,slow_exfiltration,1
 2026-10-27 09:50:24,EMP004,Engineering,9,report.pdf,LOW,READ,Remote,Managed,8,normal,0
 2026-10-27 09:58:29,EMP082,Engineering,9,report.pdf,LOW,WRITE,VPN,Managed,17,normal,0
 2026-10-27 09:59:26,EMP019,Finance,9,salary.txt,CRITICAL,EXPORT,Remote,Managed,9,normal,0
@@ -5576,6 +5562,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-27 11:12:44,EMP076,HR,11,employees.csv,HIGH,READ,Office,Managed,15,normal,0
 2026-10-27 11:13:21,EMP006,Operations,11,employees.csv,HIGH,WRITE,Office,Personal,13,normal,0
 2026-10-27 11:13:23,EMP002,Sales,11,report.pdf,LOW,WRITE,Office,Managed,12,normal,0
+2026-10-27 11:18:32,EMP084,HR,11,salary.txt,CRITICAL,DOWNLOAD,VPN,Managed,46,slow_exfiltration,1
 2026-10-27 11:18:34,EMP015,Finance,11,salary.txt,CRITICAL,READ,Office,Managed,11,normal,0
 2026-10-27 11:19:18,EMP003,HR,11,report.pdf,LOW,DOWNLOAD,Remote,Personal,12,normal,0
 2026-10-27 11:21:10,EMP060,Operations,11,employees.csv,HIGH,READ,Office,Managed,8,normal,0
@@ -5792,6 +5779,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-27 16:57:33,EMP098,Engineering,16,secrets.txt,CRITICAL,WRITE,Remote,Managed,7,normal,0
 2026-10-27 16:58:55,EMP093,Engineering,16,report.pdf,LOW,READ,Office,Managed,7,normal,0
 2026-10-27 17:13:53,EMP017,Sales,17,report.pdf,LOW,READ,Office,Managed,15,normal,0
+2026-10-27 17:17:50,EMP029,HR,17,secrets.txt,CRITICAL,SHARE,Remote,Managed,3,out_of_department_access,1
 2026-10-27 17:26:50,EMP089,Engineering,17,secrets.txt,CRITICAL,UPLOAD,Remote,Managed,7,normal,0
 2026-10-27 17:31:32,EMP090,Operations,17,employees.csv,HIGH,DOWNLOAD,Office,Managed,8,normal,0
 2026-10-27 17:31:46,EMP069,HR,17,HR/employee_offer.docx,HIGH,READ,Office,Managed,20,normal,0
@@ -5815,13 +5803,10 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-27 19:01:51,EMP090,Operations,19,report.pdf,LOW,READ,Office,Managed,14,normal,0
 2026-10-27 19:54:07,EMP070,Engineering,19,secrets.txt,CRITICAL,READ,Remote,Managed,17,normal,0
 2026-10-28 03:32:17,EMP024,IT,3,HR/employee_offer.docx,HIGH,EXPORT,VPN,Managed,229,admin_backup,0
-2026-10-28 07:28:23,EMP019,Finance,7,salary.txt,CRITICAL,DOWNLOAD,Remote,Personal,42,slow_exfiltration,1
 2026-10-28 07:44:18,EMP035,Finance,7,salary.txt,CRITICAL,READ,Office,Managed,9,normal,0
 2026-10-28 08:06:59,EMP065,HR,8,HR/employee_offer.docx,HIGH,READ,Remote,Managed,9,normal,0
 2026-10-28 08:13:12,EMP004,Engineering,8,secrets.txt,CRITICAL,WRITE,Office,Managed,8,normal,0
 2026-10-28 08:41:47,EMP010,Finance,8,salary.txt,CRITICAL,READ,Remote,Managed,20,normal,0
-2026-10-28 09:04:06,EMP094,Engineering,9,secrets.txt,CRITICAL,EXPORT,VPN,Personal,32,slow_exfiltration,1
-2026-10-28 09:09:57,EMP084,HR,9,salary.txt,CRITICAL,SHARE,VPN,Personal,35,slow_exfiltration,1
 2026-10-28 09:10:31,EMP049,Engineering,9,secrets.txt,CRITICAL,WRITE,Office,Managed,11,normal,0
 2026-10-28 09:14:42,EMP074,IT,9,report.pdf,LOW,READ,Office,Managed,16,normal,0
 2026-10-28 09:15:25,EMP004,Engineering,9,report.pdf,LOW,WRITE,Office,Managed,6,normal,0
@@ -5864,7 +5849,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-28 11:07:09,EMP053,Engineering,11,secrets.txt,CRITICAL,READ,Office,Managed,15,normal,0
 2026-10-28 11:08:17,EMP039,HR,11,employees.csv,HIGH,READ,Office,Managed,13,normal,0
 2026-10-28 11:08:21,EMP049,Engineering,11,report.pdf,LOW,SHARE,Office,Managed,14,normal,0
-2026-10-28 11:13:22,EMP094,Engineering,11,secrets.txt,CRITICAL,SHARE,Office,Managed,37,slow_exfiltration,1
 2026-10-28 11:13:49,EMP039,HR,11,HR/employee_offer.docx,HIGH,DOWNLOAD,Remote,Managed,15,normal,0
 2026-10-28 11:14:34,EMP002,Sales,11,report.pdf,LOW,READ,Office,Managed,16,normal,0
 2026-10-28 11:15:39,EMP056,Sales,11,report.pdf,LOW,DOWNLOAD,Office,Managed,12,normal,0
@@ -5903,6 +5887,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-28 12:02:56,EMP045,Engineering,12,report.pdf,LOW,UPLOAD,Office,Managed,1,normal,0
 2026-10-28 12:04:02,EMP017,Sales,12,report.pdf,LOW,WRITE,VPN,Personal,11,normal,0
 2026-10-28 12:06:25,EMP078,Finance,12,employees.csv,HIGH,READ,Office,Managed,10,normal,0
+2026-10-28 12:08:39,EMP064,Operations,12,employees.csv,HIGH,EXPORT,Remote,Personal,47,slow_exfiltration,1
 2026-10-28 12:12:48,EMP086,Engineering,12,secrets.txt,CRITICAL,WRITE,Office,Managed,9,normal,0
 2026-10-28 12:13:36,EMP023,Sales,12,report.pdf,LOW,READ,Remote,Managed,20,normal,0
 2026-10-28 12:13:46,EMP021,Sales,12,report.pdf,LOW,WRITE,Office,Managed,8,normal,0
@@ -5940,7 +5925,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-28 12:50:30,EMP012,Engineering,12,report.pdf,LOW,SHARE,Office,Managed,15,normal,0
 2026-10-28 12:53:15,EMP012,Engineering,12,report.pdf,LOW,READ,Office,Personal,17,normal,0
 2026-10-28 12:53:17,EMP003,HR,12,HR/employee_offer.docx,HIGH,READ,Remote,Personal,11,normal,0
-2026-10-28 12:53:51,EMP083,Engineering,12,secrets.txt,CRITICAL,DOWNLOAD,Office,Managed,22,slow_exfiltration,1
 2026-10-28 12:54:58,EMP047,Operations,12,employees.csv,HIGH,DOWNLOAD,Office,Managed,13,normal,0
 2026-10-28 13:01:15,EMP071,Engineering,13,secrets.txt,CRITICAL,READ,Remote,Managed,22,normal,0
 2026-10-28 13:02:25,EMP086,Engineering,13,report.pdf,LOW,UPLOAD,Office,Managed,10,normal,0
@@ -5981,6 +5965,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-28 13:48:14,EMP075,Operations,13,report.pdf,LOW,READ,VPN,Managed,13,normal,0
 2026-10-28 13:49:36,EMP067,Finance,13,employees.csv,HIGH,WRITE,Office,Personal,20,normal,0
 2026-10-28 13:50:32,EMP100,Finance,13,employees.csv,HIGH,WRITE,Office,Managed,9,normal,0
+2026-10-28 13:51:07,EMP064,Operations,13,employees.csv,HIGH,EXPORT,VPN,Personal,21,slow_exfiltration,1
 2026-10-28 13:58:57,EMP012,Engineering,13,secrets.txt,CRITICAL,WRITE,Office,Personal,12,normal,0
 2026-10-28 13:59:03,EMP089,Engineering,13,secrets.txt,CRITICAL,READ,Remote,Managed,8,normal,0
 2026-10-28 13:59:16,EMP030,Sales,13,report.pdf,LOW,DOWNLOAD,Remote,Personal,4,normal,0
@@ -6082,9 +6067,9 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-28 16:19:31,EMP092,Engineering,16,secrets.txt,CRITICAL,READ,Office,Managed,16,normal,0
 2026-10-28 16:21:21,EMP013,Operations,16,employees.csv,HIGH,WRITE,Remote,Managed,13,normal,0
 2026-10-28 16:27:20,EMP075,Operations,16,employees.csv,HIGH,READ,Remote,Managed,8,normal,0
-2026-10-28 16:28:21,EMP064,Operations,16,employees.csv,HIGH,SHARE,Office,Managed,31,slow_exfiltration,1
 2026-10-28 16:28:23,EMP036,Sales,16,report.pdf,LOW,DOWNLOAD,Office,Managed,17,normal,0
 2026-10-28 16:28:36,EMP030,Sales,16,report.pdf,LOW,READ,Remote,Managed,9,normal,0
+2026-10-28 16:32:11,EMP064,Operations,16,employees.csv,HIGH,DOWNLOAD,VPN,Personal,46,slow_exfiltration,1
 2026-10-28 16:32:40,EMP058,Operations,16,report.pdf,LOW,READ,Office,Managed,5,normal,0
 2026-10-28 16:34:00,EMP038,Operations,16,report.pdf,LOW,READ,Office,Managed,10,normal,0
 2026-10-28 16:39:03,EMP069,HR,16,salary.txt,CRITICAL,READ,Remote,Managed,1,normal,0
@@ -6156,7 +6141,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-28 22:47:41,EMP054,Operations,22,employees.csv,HIGH,DOWNLOAD,VPN,Managed,54,month_end_rush,0
 2026-10-29 04:50:34,EMP051,IT,4,HR/employee_offer.docx,HIGH,EXPORT,VPN,Managed,183,admin_backup,0
 2026-10-29 05:12:42,EMP012,Engineering,5,HR/employee_offer.docx,HIGH,EXPORT,VPN,Personal,304,bulk_exfiltration,1
-2026-10-29 06:12:49,EMP064,Operations,6,employees.csv,HIGH,SHARE,Remote,Personal,31,slow_exfiltration,1
 2026-10-29 07:10:27,EMP007,Engineering,7,secrets.txt,CRITICAL,READ,Office,Managed,14,normal,0
 2026-10-29 07:24:14,EMP019,Finance,7,salary.txt,CRITICAL,UPLOAD,Remote,Managed,12,normal,0
 2026-10-29 07:39:38,EMP004,Engineering,7,report.pdf,LOW,WRITE,Office,Managed,6,normal,0
@@ -6177,7 +6161,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-29 09:45:10,EMP049,Engineering,9,report.pdf,LOW,WRITE,VPN,Managed,14,normal,0
 2026-10-29 09:45:43,EMP004,Engineering,9,secrets.txt,CRITICAL,WRITE,Remote,Managed,3,normal,0
 2026-10-29 09:51:25,EMP060,Operations,9,report.pdf,LOW,WRITE,Remote,Managed,12,normal,0
-2026-10-29 09:59:10,EMP084,HR,9,salary.txt,CRITICAL,EXPORT,Remote,Personal,20,slow_exfiltration,1
 2026-10-29 10:05:14,EMP082,Engineering,10,secrets.txt,CRITICAL,READ,Office,Managed,8,normal,0
 2026-10-29 10:06:36,EMP043,Sales,10,report.pdf,LOW,READ,Remote,Managed,8,normal,0
 2026-10-29 10:12:04,EMP065,HR,10,employees.csv,HIGH,READ,VPN,Managed,14,normal,0
@@ -6521,7 +6504,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-30 09:52:04,EMP074,IT,9,report.pdf,LOW,EXPORT,Office,Managed,14,normal,0
 2026-10-30 09:53:14,EMP003,HR,9,salary.txt,CRITICAL,READ,Office,Managed,10,normal,0
 2026-10-30 09:56:52,EMP015,Finance,9,salary.txt,CRITICAL,READ,Office,Managed,8,normal,0
-2026-10-30 09:56:57,EMP083,Engineering,9,secrets.txt,CRITICAL,EXPORT,VPN,Managed,37,slow_exfiltration,1
 2026-10-30 09:59:29,EMP037,IT,9,HR/passwords.txt,CRITICAL,READ,VPN,Managed,16,normal,0
 2026-10-30 10:01:38,EMP049,Engineering,10,report.pdf,LOW,WRITE,Office,Managed,7,normal,0
 2026-10-30 10:07:52,EMP041,Sales,10,report.pdf,LOW,DOWNLOAD,Remote,Managed,13,normal,0
@@ -6529,7 +6511,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-30 10:13:54,EMP003,HR,10,salary.txt,CRITICAL,UPLOAD,Remote,Managed,11,normal,0
 2026-10-30 10:16:03,EMP008,Finance,10,employees.csv,HIGH,WRITE,Office,Managed,13,normal,0
 2026-10-30 10:16:58,EMP048,Operations,10,employees.csv,HIGH,READ,Office,Managed,5,normal,0
-2026-10-30 10:17:08,EMP084,HR,10,HR/employee_offer.docx,HIGH,SHARE,Remote,Managed,35,slow_exfiltration,1
 2026-10-30 10:17:23,EMP058,Operations,10,report.pdf,LOW,READ,Remote,Personal,4,normal,0
 2026-10-30 10:18:08,EMP081,Operations,10,employees.csv,HIGH,READ,VPN,Managed,6,normal,0
 2026-10-30 10:20:46,EMP015,Finance,10,salary.txt,CRITICAL,READ,Remote,Personal,10,normal,0
@@ -6585,7 +6566,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-30 12:00:34,EMP058,Operations,12,report.pdf,LOW,WRITE,Office,Managed,11,normal,0
 2026-10-30 12:00:59,EMP045,Engineering,12,secrets.txt,CRITICAL,WRITE,Office,Managed,8,normal,0
 2026-10-30 12:01:56,EMP002,Sales,12,report.pdf,LOW,SHARE,VPN,Managed,13,normal,0
-2026-10-30 12:03:02,EMP064,Operations,12,employees.csv,HIGH,EXPORT,VPN,Personal,22,slow_exfiltration,1
 2026-10-30 12:03:07,EMP081,Operations,12,report.pdf,LOW,READ,Remote,Managed,6,normal,0
 2026-10-30 12:06:22,EMP052,Sales,12,report.pdf,LOW,READ,Remote,Managed,15,normal,0
 2026-10-30 12:07:06,EMP078,Finance,12,report.pdf,LOW,READ,Office,Personal,1,normal,0
@@ -6647,7 +6627,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-30 13:22:38,EMP039,HR,13,report.pdf,LOW,READ,Remote,Managed,15,normal,0
 2026-10-30 13:23:55,EMP013,Operations,13,employees.csv,HIGH,READ,Remote,Managed,14,normal,0
 2026-10-30 13:27:25,EMP020,Sales,13,report.pdf,LOW,READ,Office,Managed,17,normal,0
-2026-10-30 13:30:48,EMP094,Engineering,13,secrets.txt,CRITICAL,DOWNLOAD,Remote,Managed,55,slow_exfiltration,1
 2026-10-30 13:32:02,EMP030,Sales,13,report.pdf,LOW,READ,Remote,Personal,9,normal,0
 2026-10-30 13:35:17,EMP027,HR,13,report.pdf,LOW,READ,Remote,Managed,3,normal,0
 2026-10-30 13:36:21,EMP063,Engineering,13,secrets.txt,CRITICAL,EXPORT,Office,Managed,4,normal,0
@@ -6771,7 +6750,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-30 17:10:25,EMP081,Operations,17,report.pdf,LOW,DOWNLOAD,Office,Managed,65,month_end_rush,0
 2026-10-30 17:13:27,EMP014,Operations,17,report.pdf,LOW,WRITE,Office,Personal,12,normal,0
 2026-10-30 17:14:40,EMP090,Operations,17,employees.csv,HIGH,READ,Office,Managed,10,normal,0
-2026-10-30 17:19:13,EMP064,Operations,17,employees.csv,HIGH,DOWNLOAD,Remote,Managed,48,slow_exfiltration,1
 2026-10-30 17:22:21,EMP014,Operations,17,employees.csv,HIGH,READ,VPN,Managed,13,normal,0
 2026-10-30 17:25:32,EMP016,Sales,17,report.pdf,LOW,WRITE,Remote,Managed,12,normal,0
 2026-10-30 17:30:16,EMP009,Engineering,17,report.pdf,LOW,READ,Office,Managed,10,normal,0
@@ -6827,22 +6805,14 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-10-30 22:37:22,EMP005,Operations,22,employees.csv,HIGH,DOWNLOAD,Office,Managed,68,month_end_rush,0
 2026-10-30 22:49:18,EMP080,Finance,22,report.pdf,LOW,EXPORT,Office,Managed,95,month_end_rush,0
 2026-10-31 01:58:49,EMP051,IT,1,employees.csv,HIGH,DOWNLOAD,VPN,Managed,165,admin_backup,0
-2026-10-31 06:35:10,EMP084,HR,6,employees.csv,HIGH,EXPORT,Office,Managed,32,slow_exfiltration,1
-2026-10-31 08:24:06,EMP084,HR,8,HR/employee_offer.docx,HIGH,DOWNLOAD,Office,Personal,39,slow_exfiltration,1
 2026-10-31 10:39:52,EMP008,Finance,10,salary.txt,CRITICAL,WRITE,Office,Managed,8,normal,0
 2026-10-31 10:53:06,EMP028,Engineering,10,report.pdf,LOW,READ,Remote,Managed,16,normal,0
+2026-10-31 11:48:03,EMP064,Operations,11,employees.csv,HIGH,EXPORT,Office,Personal,43,slow_exfiltration,1
 2026-10-31 13:05:22,EMP083,Engineering,13,report.pdf,LOW,READ,Office,Managed,9,normal,0
-2026-10-31 16:20:36,EMP084,HR,16,employees.csv,HIGH,SHARE,Remote,Personal,21,slow_exfiltration,1
 2026-10-31 23:28:34,EMP051,IT,23,HR/passwords.txt,CRITICAL,READ,VPN,Managed,5,after_hours_oncall,0
 2026-11-01 03:16:44,EMP085,IT,3,HR/employee_offer.docx,HIGH,EXPORT,VPN,Managed,237,admin_backup,0
 2026-11-01 09:30:34,EMP035,Finance,9,report.pdf,LOW,READ,VPN,Personal,11,normal,0
-2026-11-01 09:59:44,EMP083,Engineering,9,secrets.txt,CRITICAL,SHARE,VPN,Managed,32,slow_exfiltration,1
-2026-11-01 10:14:24,EMP089,Engineering,10,HR/employee_offer.docx,HIGH,DOWNLOAD,VPN,Personal,17,out_of_department_access,1
-2026-11-01 10:33:14,EMP011,Finance,10,HR/employee_offer.docx,HIGH,READ,Office,Personal,23,out_of_department_access,1
 2026-11-01 11:03:27,EMP011,Finance,11,salary.txt,CRITICAL,WRITE,Office,Personal,17,normal,0
-2026-11-01 11:24:12,EMP094,Engineering,11,secrets.txt,CRITICAL,DOWNLOAD,VPN,Personal,25,slow_exfiltration,1
-2026-11-01 12:14:14,EMP064,Operations,12,employees.csv,HIGH,EXPORT,Remote,Personal,33,slow_exfiltration,1
-2026-11-01 12:22:14,EMP083,Engineering,12,secrets.txt,CRITICAL,SHARE,Office,Personal,24,slow_exfiltration,1
 2026-11-01 14:23:45,EMP085,IT,14,secrets.txt,CRITICAL,READ,VPN,Personal,9,normal,0
 2026-11-01 18:54:24,EMP063,Engineering,18,report.pdf,LOW,READ,Office,Personal,1,normal,0
 2026-11-01 20:40:07,EMP087,Operations,20,employees.csv,HIGH,READ,Remote,Managed,8,after_hours_oncall,0
@@ -7011,7 +6981,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-02 14:08:35,EMP032,Sales,14,report.pdf,LOW,READ,Remote,Managed,9,normal,0
 2026-11-02 14:08:52,EMP044,Sales,14,report.pdf,LOW,DOWNLOAD,Office,Managed,8,normal,0
 2026-11-02 14:10:53,EMP006,Operations,14,employees.csv,HIGH,READ,Office,Managed,12,normal,0
-2026-11-02 14:18:32,EMP094,Engineering,14,secrets.txt,CRITICAL,EXPORT,Remote,Personal,46,slow_exfiltration,1
 2026-11-02 14:20:08,EMP006,Operations,14,employees.csv,HIGH,READ,Office,Managed,9,normal,0
 2026-11-02 14:21:43,EMP031,Engineering,14,report.pdf,LOW,UPLOAD,Office,Managed,14,normal,0
 2026-11-02 14:21:58,EMP001,Sales,14,report.pdf,LOW,READ,Remote,Managed,19,normal,0
@@ -7029,6 +6998,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-02 14:46:54,EMP040,Engineering,14,report.pdf,LOW,WRITE,Office,Personal,12,normal,0
 2026-11-02 14:49:02,EMP086,Engineering,14,report.pdf,LOW,SHARE,Remote,Managed,14,normal,0
 2026-11-02 14:56:10,EMP041,Sales,14,report.pdf,LOW,READ,Office,Managed,10,normal,0
+2026-11-02 15:00:02,EMP002,Sales,15,HR/passwords.txt,CRITICAL,READ,Office,Managed,24,out_of_department_access,1
 2026-11-02 15:01:32,EMP036,Sales,15,report.pdf,LOW,SHARE,Office,Managed,12,normal,0
 2026-11-02 15:02:09,EMP009,Engineering,15,secrets.txt,CRITICAL,READ,Office,Managed,10,normal,0
 2026-11-02 15:04:10,EMP069,HR,15,salary.txt,CRITICAL,READ,Office,Managed,6,normal,0
@@ -7065,6 +7035,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-02 16:01:55,EMP016,Sales,16,report.pdf,LOW,DOWNLOAD,Remote,Personal,11,normal,0
 2026-11-02 16:07:24,EMP022,Engineering,16,report.pdf,LOW,UPLOAD,Office,Managed,16,normal,0
 2026-11-02 16:10:04,EMP014,Operations,16,report.pdf,LOW,READ,Remote,Managed,11,normal,0
+2026-11-02 16:16:02,EMP093,Engineering,16,HR/passwords.txt,CRITICAL,READ,Office,Managed,14,out_of_department_access,1
 2026-11-02 16:19:52,EMP066,Engineering,16,report.pdf,LOW,READ,Remote,Managed,12,normal,0
 2026-11-02 16:21:18,EMP016,Sales,16,report.pdf,LOW,WRITE,Remote,Managed,13,normal,0
 2026-11-02 16:25:09,EMP022,Engineering,16,secrets.txt,CRITICAL,SHARE,Office,Managed,17,normal,0
@@ -7110,11 +7081,9 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-02 19:30:27,EMP014,Operations,19,report.pdf,LOW,SHARE,Office,Managed,13,normal,0
 2026-11-02 19:33:25,EMP017,Sales,19,report.pdf,LOW,READ,VPN,Managed,13,normal,0
 2026-11-02 19:49:59,EMP017,Sales,19,report.pdf,LOW,READ,Office,Managed,10,normal,0
-2026-11-02 20:18:59,EMP083,Engineering,20,secrets.txt,CRITICAL,EXPORT,Remote,Managed,32,slow_exfiltration,1
 2026-11-02 23:28:26,EMP094,Engineering,23,report.pdf,LOW,READ,VPN,Managed,8,after_hours_oncall,0
 2026-11-03 01:03:58,EMP018,IT,1,HR/employee_offer.docx,HIGH,READ,VPN,Managed,171,admin_backup,0
 2026-11-03 07:00:16,EMP010,Finance,7,employees.csv,HIGH,WRITE,Remote,Managed,16,normal,0
-2026-11-03 07:01:15,EMP084,HR,7,employees.csv,HIGH,DOWNLOAD,Office,Personal,38,slow_exfiltration,1
 2026-11-03 07:12:11,EMP007,Engineering,7,secrets.txt,CRITICAL,READ,Office,Managed,14,normal,0
 2026-11-03 07:52:37,EMP007,Engineering,7,secrets.txt,CRITICAL,WRITE,Office,Managed,13,normal,0
 2026-11-03 08:27:31,EMP046,Operations,8,employees.csv,HIGH,READ,Office,Managed,13,normal,0
@@ -7296,7 +7265,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-03 13:51:48,EMP002,Sales,13,report.pdf,LOW,READ,Office,Managed,12,normal,0
 2026-11-03 13:51:58,EMP086,Engineering,13,secrets.txt,CRITICAL,READ,Office,Personal,7,normal,0
 2026-11-03 13:52:34,EMP002,Sales,13,report.pdf,LOW,READ,Office,Managed,13,normal,0
-2026-11-03 13:53:24,EMP058,Operations,13,secrets.txt,CRITICAL,READ,Office,Managed,3,out_of_department_access,1
 2026-11-03 13:57:52,EMP036,Sales,13,report.pdf,LOW,WRITE,Office,Managed,6,normal,0
 2026-11-03 13:58:01,EMP030,Sales,13,report.pdf,LOW,READ,VPN,Managed,3,normal,0
 2026-11-03 13:59:39,EMP010,Finance,13,salary.txt,CRITICAL,WRITE,Office,Managed,15,normal,0
@@ -7401,7 +7369,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-03 17:23:40,EMP014,Operations,17,employees.csv,HIGH,READ,Remote,Managed,16,normal,0
 2026-11-03 17:25:40,EMP017,Sales,17,report.pdf,LOW,READ,VPN,Managed,14,normal,0
 2026-11-03 17:37:39,EMP085,IT,17,report.pdf,LOW,EXPORT,VPN,Managed,9,normal,0
-2026-11-03 17:41:17,EMP064,Operations,17,employees.csv,HIGH,SHARE,VPN,Personal,31,slow_exfiltration,1
 2026-11-03 17:43:53,EMP022,Engineering,17,secrets.txt,CRITICAL,READ,Office,Managed,15,normal,0
 2026-11-03 17:46:13,EMP055,Engineering,17,report.pdf,LOW,UPLOAD,VPN,Managed,9,normal,0
 2026-11-03 17:58:33,EMP070,Engineering,17,secrets.txt,CRITICAL,WRITE,Office,Managed,15,normal,0
@@ -7422,7 +7389,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-03 19:33:29,EMP090,Operations,19,employees.csv,HIGH,READ,Office,Managed,13,normal,0
 2026-11-03 19:37:58,EMP063,Engineering,19,secrets.txt,CRITICAL,DOWNLOAD,Office,Managed,3,normal,0
 2026-11-03 19:40:01,EMP066,Engineering,19,report.pdf,LOW,WRITE,Office,Managed,12,normal,0
-2026-11-03 20:26:18,EMP083,Engineering,20,secrets.txt,CRITICAL,DOWNLOAD,Office,Managed,52,slow_exfiltration,1
 2026-11-03 21:29:14,EMP092,Engineering,21,secrets.txt,CRITICAL,READ,VPN,Managed,11,after_hours_oncall,0
 2026-11-03 22:58:26,EMP006,Operations,22,report.pdf,LOW,WRITE,Remote,Managed,2,after_hours_oncall,0
 2026-11-04 02:05:07,EMP074,IT,2,HR/employee_offer.docx,HIGH,EXPORT,VPN,Managed,279,admin_backup,0
@@ -7676,7 +7642,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-04 17:12:18,EMP090,Operations,17,employees.csv,HIGH,READ,Office,Managed,14,normal,0
 2026-11-04 17:20:42,EMP087,Operations,17,employees.csv,HIGH,READ,Remote,Managed,1,normal,0
 2026-11-04 17:26:51,EMP066,Engineering,17,secrets.txt,CRITICAL,READ,Remote,Personal,8,normal,0
-2026-11-04 17:28:03,EMP064,Operations,17,employees.csv,HIGH,SHARE,Remote,Personal,37,slow_exfiltration,1
 2026-11-04 17:28:17,EMP038,Operations,17,employees.csv,HIGH,DOWNLOAD,Office,Managed,8,normal,0
 2026-11-04 17:30:19,EMP014,Operations,17,report.pdf,LOW,READ,VPN,Personal,13,normal,0
 2026-11-04 17:33:27,EMP017,Sales,17,report.pdf,LOW,READ,Remote,Personal,7,normal,0
@@ -7824,7 +7789,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-05 12:31:29,EMP041,Sales,12,report.pdf,LOW,WRITE,Office,Managed,15,normal,0
 2026-11-05 12:32:06,EMP064,Operations,12,report.pdf,LOW,READ,Office,Managed,13,normal,0
 2026-11-05 12:32:24,EMP061,Engineering,12,secrets.txt,CRITICAL,WRITE,Remote,Managed,11,normal,0
-2026-11-05 12:32:38,EMP064,Operations,12,employees.csv,HIGH,DOWNLOAD,Office,Personal,20,slow_exfiltration,1
 2026-11-05 12:35:41,EMP089,Engineering,12,secrets.txt,CRITICAL,DOWNLOAD,Remote,Managed,13,normal,0
 2026-11-05 12:37:24,EMP091,HR,12,salary.txt,CRITICAL,DOWNLOAD,Remote,Managed,17,normal,0
 2026-11-05 12:38:50,EMP083,Engineering,12,secrets.txt,CRITICAL,READ,Office,Managed,13,normal,0
@@ -7900,7 +7864,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-05 14:09:52,EMP003,HR,14,report.pdf,LOW,WRITE,Remote,Managed,13,normal,0
 2026-11-05 14:10:41,EMP056,Sales,14,report.pdf,LOW,READ,Office,Managed,17,normal,0
 2026-11-05 14:11:17,EMP097,IT,14,HR/passwords.txt,CRITICAL,EXPORT,VPN,Personal,5,normal,0
-2026-11-05 14:15:09,EMP013,Operations,14,salary.txt,CRITICAL,DOWNLOAD,Remote,Managed,17,out_of_department_access,1
+2026-11-05 14:15:09,EMP093,Engineering,14,HR/passwords.txt,CRITICAL,DOWNLOAD,Remote,Managed,17,out_of_department_access,1
 2026-11-05 14:16:03,EMP061,Engineering,14,report.pdf,LOW,READ,Remote,Managed,5,normal,0
 2026-11-05 14:17:58,EMP030,Sales,14,report.pdf,LOW,DOWNLOAD,Office,Managed,6,normal,0
 2026-11-05 14:18:00,EMP040,Engineering,14,report.pdf,LOW,READ,Office,Managed,7,normal,0
@@ -7955,6 +7919,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-05 15:54:27,EMP095,Sales,15,report.pdf,LOW,SHARE,Office,Managed,12,normal,0
 2026-11-05 15:54:43,EMP055,Engineering,15,secrets.txt,CRITICAL,EXPORT,Office,Managed,6,normal,0
 2026-11-05 16:07:23,EMP036,Sales,16,report.pdf,LOW,READ,Remote,Managed,10,normal,0
+2026-11-05 16:08:04,EMP029,HR,16,secrets.txt,CRITICAL,DOWNLOAD,Remote,Personal,8,out_of_department_access,1
 2026-11-05 16:10:19,EMP070,Engineering,16,secrets.txt,CRITICAL,READ,Office,Managed,14,normal,0
 2026-11-05 16:13:19,EMP051,IT,16,report.pdf,LOW,WRITE,Office,Managed,5,normal,0
 2026-11-05 16:17:15,EMP088,Finance,16,salary.txt,CRITICAL,READ,Remote,Managed,8,normal,0
@@ -8094,7 +8059,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-06 11:58:05,EMP053,Engineering,11,secrets.txt,CRITICAL,READ,Office,Managed,11,normal,0
 2026-11-06 12:00:02,EMP094,Engineering,12,secrets.txt,CRITICAL,WRITE,Remote,Managed,4,normal,0
 2026-11-06 12:03:00,EMP099,Engineering,12,secrets.txt,CRITICAL,WRITE,Office,Managed,5,normal,0
-2026-11-06 12:03:51,EMP083,Engineering,12,secrets.txt,CRITICAL,EXPORT,Remote,Managed,28,slow_exfiltration,1
 2026-11-06 12:04:16,EMP045,Engineering,12,secrets.txt,CRITICAL,DELETE,Office,Managed,9,normal,0
 2026-11-06 12:05:45,EMP023,Sales,12,report.pdf,LOW,READ,VPN,Managed,15,normal,0
 2026-11-06 12:07:40,EMP045,Engineering,12,report.pdf,LOW,READ,Remote,Managed,1,normal,0
@@ -8163,7 +8127,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-06 13:50:00,EMP034,Operations,13,report.pdf,LOW,READ,Office,Managed,2,normal,0
 2026-11-06 13:50:39,EMP039,HR,13,salary.txt,CRITICAL,WRITE,Remote,Managed,11,normal,0
 2026-11-06 13:51:25,EMP089,Engineering,13,secrets.txt,CRITICAL,DOWNLOAD,Remote,Personal,11,normal,0
-2026-11-06 13:51:46,EMP058,Operations,13,secrets.txt,CRITICAL,DOWNLOAD,Office,Managed,4,out_of_department_access,1
 2026-11-06 13:52:10,EMP030,Sales,13,report.pdf,LOW,READ,Remote,Managed,6,normal,0
 2026-11-06 13:54:53,EMP022,Engineering,13,report.pdf,LOW,WRITE,Office,Personal,15,normal,0
 2026-11-06 13:55:05,EMP071,Engineering,13,secrets.txt,CRITICAL,READ,Remote,Managed,11,normal,0
@@ -8300,16 +8263,15 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-07 04:07:57,EMP018,IT,4,HR/employee_offer.docx,HIGH,EXPORT,VPN,Managed,205,admin_backup,0
 2026-11-07 06:04:27,EMP051,IT,6,HR/passwords.txt,CRITICAL,WRITE,VPN,Managed,1,after_hours_oncall,0
 2026-11-07 07:23:17,EMP059,Engineering,7,secrets.txt,CRITICAL,READ,Remote,Managed,1,after_hours_oncall,0
-2026-11-07 10:45:30,EMP011,Finance,10,HR/passwords.txt,CRITICAL,READ,Office,Managed,7,out_of_department_access,1
-2026-11-07 12:09:25,EMP053,Engineering,12,HR/passwords.txt,CRITICAL,DOWNLOAD,Office,Managed,7,out_of_department_access,1
-2026-11-07 15:21:39,EMP013,Operations,15,HR/employee_offer.docx,HIGH,SHARE,Remote,Managed,9,out_of_department_access,1
+2026-11-07 13:09:25,EMP042,Engineering,13,HR/passwords.txt,CRITICAL,DOWNLOAD,Office,Managed,7,out_of_department_access,1
+2026-11-07 13:45:30,EMP002,Sales,13,HR/passwords.txt,CRITICAL,READ,Office,Managed,7,out_of_department_access,1
 2026-11-07 22:09:35,EMP081,Operations,22,report.pdf,LOW,READ,Remote,Managed,8,after_hours_oncall,0
 2026-11-07 23:15:37,EMP027,HR,23,secrets.txt,CRITICAL,READ,VPN,Personal,22,habit_shift_access,1
 2026-11-08 01:17:49,EMP072,IT,1,secrets.txt,CRITICAL,READ,VPN,Managed,201,admin_backup,0
 2026-11-08 02:56:19,EMP074,IT,2,salary.txt,CRITICAL,READ,VPN,Managed,212,admin_backup,0
 2026-11-08 05:39:25,EMP010,Finance,5,HR/employee_offer.docx,HIGH,EXPORT,VPN,Personal,31,habit_shift_access,1
 2026-11-08 09:38:32,EMP008,Finance,9,employees.csv,HIGH,SHARE,Office,Managed,10,normal,0
-2026-11-08 14:02:16,EMP020,Sales,14,secrets.txt,CRITICAL,DOWNLOAD,Office,Managed,16,out_of_department_access,1
+2026-11-08 10:28:35,EMP081,Operations,10,HR/employee_offer.docx,HIGH,READ,VPN,Managed,23,out_of_department_access,1
 2026-11-08 14:53:26,EMP006,Operations,14,employees.csv,HIGH,WRITE,Remote,Managed,1,normal,0
 2026-11-08 18:55:53,EMP090,Operations,18,employees.csv,HIGH,WRITE,Office,Managed,13,normal,0
 2026-11-08 20:22:19,EMP081,Operations,20,report.pdf,LOW,READ,VPN,Managed,3,after_hours_oncall,0
@@ -8426,6 +8388,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-09 12:18:46,EMP020,Sales,12,report.pdf,LOW,READ,Office,Managed,16,normal,0
 2026-11-09 12:20:09,EMP048,Operations,12,report.pdf,LOW,READ,VPN,Managed,9,normal,0
 2026-11-09 12:21:42,EMP071,Engineering,12,report.pdf,LOW,WRITE,Office,Managed,12,normal,0
+2026-11-09 12:22:15,EMP081,Operations,12,HR/passwords.txt,CRITICAL,READ,Office,Personal,12,out_of_department_access,1
 2026-11-09 12:22:42,EMP059,Engineering,12,report.pdf,LOW,READ,Office,Managed,6,normal,0
 2026-11-09 12:23:37,EMP089,Engineering,12,report.pdf,LOW,READ,Remote,Personal,10,normal,0
 2026-11-09 12:24:46,EMP017,Sales,12,report.pdf,LOW,WRITE,Remote,Managed,9,normal,0
@@ -8617,7 +8580,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-10 01:23:15,EMP039,HR,1,salary.txt,CRITICAL,DOWNLOAD,VPN,Personal,263,bulk_exfiltration,1
 2026-11-10 03:36:08,EMP048,Operations,3,HR/passwords.txt,CRITICAL,DOWNLOAD,VPN,Personal,45,habit_shift_access,1
 2026-11-10 04:44:19,EMP037,IT,4,secrets.txt,CRITICAL,READ,VPN,Managed,305,admin_backup,0
-2026-11-10 06:38:47,EMP064,Operations,6,employees.csv,HIGH,EXPORT,Office,Managed,38,slow_exfiltration,1
 2026-11-10 07:09:47,EMP004,Engineering,7,report.pdf,LOW,EXPORT,Remote,Managed,5,normal,0
 2026-11-10 07:17:45,EMP007,Engineering,7,report.pdf,LOW,UPLOAD,Office,Personal,11,normal,0
 2026-11-10 07:47:39,EMP084,HR,7,employees.csv,HIGH,EXPORT,Remote,Personal,8,normal,0
@@ -8650,7 +8612,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-10 10:02:39,EMP078,Finance,10,report.pdf,LOW,READ,Office,Managed,3,normal,0
 2026-11-10 10:04:22,EMP056,Sales,10,report.pdf,LOW,WRITE,Remote,Managed,11,normal,0
 2026-11-10 10:04:59,EMP020,Sales,10,report.pdf,LOW,UPLOAD,Office,Managed,12,normal,0
-2026-11-10 10:10:30,EMP064,Operations,10,employees.csv,HIGH,EXPORT,VPN,Personal,18,slow_exfiltration,1
 2026-11-10 10:11:07,EMP047,Operations,10,report.pdf,LOW,DOWNLOAD,Remote,Managed,15,normal,0
 2026-11-10 10:12:09,EMP082,Engineering,10,secrets.txt,CRITICAL,WRITE,Remote,Managed,12,normal,0
 2026-11-10 10:14:42,EMP092,Engineering,10,report.pdf,LOW,READ,VPN,Managed,10,normal,0
@@ -9404,7 +9365,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-12 13:40:11,EMP087,Operations,13,report.pdf,LOW,WRITE,VPN,Managed,2,normal,0
 2026-11-12 13:40:33,EMP025,Finance,13,employees.csv,HIGH,DOWNLOAD,Remote,Managed,11,normal,0
 2026-11-12 13:44:38,EMP038,Operations,13,employees.csv,HIGH,UPLOAD,Office,Managed,8,normal,0
-2026-11-12 13:45:31,EMP046,Operations,13,secrets.txt,CRITICAL,READ,Remote,Managed,25,out_of_department_access,1
 2026-11-12 13:46:27,EMP051,IT,13,HR/passwords.txt,CRITICAL,SHARE,Remote,Managed,4,normal,0
 2026-11-12 13:46:55,EMP042,Engineering,13,report.pdf,LOW,EXPORT,Remote,Managed,14,normal,0
 2026-11-12 13:49:48,EMP075,Operations,13,employees.csv,HIGH,WRITE,Remote,Managed,8,normal,0
@@ -9507,6 +9467,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-12 17:33:32,EMP022,Engineering,17,report.pdf,LOW,UPLOAD,Office,Managed,17,normal,0
 2026-11-12 17:44:02,EMP055,Engineering,17,report.pdf,LOW,DOWNLOAD,Remote,Managed,5,normal,0
 2026-11-12 17:44:12,EMP017,Sales,17,report.pdf,LOW,READ,Remote,Managed,7,normal,0
+2026-11-12 17:45:31,EMP027,HR,17,secrets.txt,CRITICAL,READ,Office,Managed,25,out_of_department_access,1
 2026-11-12 17:46:53,EMP029,HR,17,salary.txt,CRITICAL,READ,VPN,Personal,6,normal,0
 2026-11-12 17:51:36,EMP029,HR,17,salary.txt,CRITICAL,UPLOAD,Remote,Managed,5,normal,0
 2026-11-12 17:55:49,EMP031,Engineering,17,report.pdf,LOW,READ,Office,Managed,15,normal,0
@@ -9548,7 +9509,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-13 09:58:17,EMP035,Finance,9,employees.csv,HIGH,READ,Office,Managed,7,normal,0
 2026-11-13 10:01:07,EMP024,IT,10,report.pdf,LOW,READ,Office,Managed,16,normal,0
 2026-11-13 10:02:19,EMP042,Engineering,10,secrets.txt,CRITICAL,EXPORT,Remote,Managed,13,normal,0
-2026-11-13 10:02:31,EMP058,Operations,10,secrets.txt,CRITICAL,SHARE,Office,Personal,13,out_of_department_access,1
 2026-11-13 10:03:11,EMP020,Sales,10,report.pdf,LOW,DOWNLOAD,Office,Managed,2,normal,0
 2026-11-13 10:04:07,EMP067,Finance,10,salary.txt,CRITICAL,DELETE,Remote,Managed,15,normal,0
 2026-11-13 10:10:18,EMP043,Sales,10,report.pdf,LOW,READ,Remote,Managed,11,normal,0
@@ -9749,6 +9709,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-13 15:53:59,EMP091,HR,15,salary.txt,CRITICAL,WRITE,VPN,Managed,7,normal,0
 2026-11-13 16:08:24,EMP013,Operations,16,employees.csv,HIGH,READ,Remote,Personal,12,normal,0
 2026-11-13 16:11:40,EMP034,Operations,16,employees.csv,HIGH,WRITE,Office,Managed,10,normal,0
+2026-11-13 16:12:42,EMP027,HR,16,HR/passwords.txt,CRITICAL,SHARE,Remote,Managed,7,out_of_department_access,1
 2026-11-13 16:16:08,EMP045,Engineering,16,secrets.txt,CRITICAL,WRITE,Office,Managed,3,normal,0
 2026-11-13 16:16:30,EMP026,Sales,16,report.pdf,LOW,WRITE,Office,Managed,1,normal,0
 2026-11-13 16:16:46,EMP079,HR,16,employees.csv,HIGH,READ,Remote,Managed,13,normal,0
@@ -9804,7 +9765,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-14 04:50:39,EMP024,IT,4,secrets.txt,CRITICAL,DOWNLOAD,VPN,Personal,214,bulk_exfiltration,1
 2026-11-14 09:35:59,EMP007,Engineering,9,report.pdf,LOW,READ,Office,Managed,10,normal,0
 2026-11-14 10:20:52,EMP015,Finance,10,report.pdf,LOW,WRITE,Office,Managed,11,normal,0
-2026-11-14 10:24:24,EMP020,Sales,10,HR/employee_offer.docx,HIGH,DOWNLOAD,Remote,Personal,16,out_of_department_access,1
 2026-11-14 12:48:17,EMP080,Finance,12,employees.csv,HIGH,EXPORT,Office,Managed,14,normal,0
 2026-11-14 14:09:04,EMP096,Sales,14,report.pdf,LOW,DOWNLOAD,Remote,Managed,8,normal,0
 2026-11-14 14:59:53,EMP093,Engineering,14,report.pdf,LOW,WRITE,Office,Managed,6,normal,0
@@ -9813,9 +9773,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-14 17:50:40,EMP028,Engineering,17,report.pdf,LOW,WRITE,Remote,Managed,7,normal,0
 2026-11-15 03:36:26,EMP097,IT,3,secrets.txt,CRITICAL,EXPORT,VPN,Managed,213,admin_backup,0
 2026-11-15 04:17:30,EMP018,IT,4,salary.txt,CRITICAL,DOWNLOAD,VPN,Managed,203,bulk_exfiltration,1
-2026-11-15 10:26:39,EMP053,Engineering,10,salary.txt,CRITICAL,READ,Office,Managed,13,out_of_department_access,1
 2026-11-15 12:09:34,EMP012,Engineering,12,report.pdf,LOW,WRITE,Remote,Managed,12,normal,0
-2026-11-15 12:19:52,EMP011,Finance,12,secrets.txt,CRITICAL,DOWNLOAD,Office,Managed,18,out_of_department_access,1
 2026-11-15 15:01:28,EMP057,Operations,15,report.pdf,LOW,READ,VPN,Managed,9,normal,0
 2026-11-15 16:17:19,EMP044,Sales,16,report.pdf,LOW,READ,Office,Managed,8,normal,0
 2026-11-16 02:17:49,EMP024,IT,2,report.pdf,LOW,DOWNLOAD,VPN,Managed,248,admin_backup,0
@@ -9853,7 +9811,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-16 10:22:54,EMP024,IT,10,HR/passwords.txt,CRITICAL,READ,Office,Managed,15,normal,0
 2026-11-16 10:23:24,EMP010,Finance,10,salary.txt,CRITICAL,READ,Remote,Managed,14,normal,0
 2026-11-16 10:25:09,EMP050,Sales,10,report.pdf,LOW,DOWNLOAD,Office,Personal,11,normal,0
-2026-11-16 10:26:43,EMP099,Engineering,10,secrets.txt,CRITICAL,DOWNLOAD,Remote,Personal,41,slow_exfiltration,1
 2026-11-16 10:29:30,EMP083,Engineering,10,secrets.txt,CRITICAL,READ,Office,Personal,11,normal,0
 2026-11-16 10:36:05,EMP082,Engineering,10,secrets.txt,CRITICAL,DOWNLOAD,Remote,Personal,15,normal,0
 2026-11-16 10:37:21,EMP094,Engineering,10,report.pdf,LOW,WRITE,Remote,Managed,1,normal,0
@@ -9923,6 +9880,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-16 12:11:46,EMP067,Finance,12,employees.csv,HIGH,WRITE,Remote,Managed,22,normal,0
 2026-11-16 12:12:07,EMP087,Operations,12,report.pdf,LOW,READ,Remote,Managed,5,normal,0
 2026-11-16 12:13:06,EMP046,Operations,12,employees.csv,HIGH,UPLOAD,Remote,Personal,13,normal,0
+2026-11-16 12:13:18,EMP038,Operations,12,secrets.txt,CRITICAL,DOWNLOAD,Office,Personal,21,out_of_department_access,1
 2026-11-16 12:13:22,EMP098,Engineering,12,secrets.txt,CRITICAL,READ,Remote,Managed,9,normal,0
 2026-11-16 12:16:50,EMP038,Operations,12,report.pdf,LOW,READ,Office,Managed,7,normal,0
 2026-11-16 12:16:51,EMP052,Sales,12,report.pdf,LOW,SHARE,Remote,Managed,16,normal,0
@@ -10215,7 +10173,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-17 11:11:47,EMP020,Sales,11,report.pdf,LOW,SHARE,Office,Managed,13,normal,0
 2026-11-17 11:12:14,EMP094,Engineering,11,report.pdf,LOW,WRITE,Remote,Managed,13,normal,0
 2026-11-17 11:12:36,EMP024,IT,11,secrets.txt,CRITICAL,READ,VPN,Managed,11,normal,0
-2026-11-17 11:13:14,EMP099,Engineering,11,secrets.txt,CRITICAL,EXPORT,VPN,Managed,33,slow_exfiltration,1
 2026-11-17 11:13:56,EMP048,Operations,11,employees.csv,HIGH,READ,Office,Managed,6,normal,0
 2026-11-17 11:15:01,EMP100,Finance,11,salary.txt,CRITICAL,READ,Remote,Managed,1,normal,0
 2026-11-17 11:17:01,EMP052,Sales,11,report.pdf,LOW,READ,Remote,Managed,11,normal,0
@@ -10392,7 +10349,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-17 16:01:35,EMP001,Sales,16,report.pdf,LOW,READ,Remote,Personal,11,normal,0
 2026-11-17 16:03:05,EMP080,Finance,16,salary.txt,CRITICAL,UPLOAD,Office,Managed,16,normal,0
 2026-11-17 16:03:59,EMP022,Engineering,16,report.pdf,LOW,READ,Office,Managed,16,normal,0
-2026-11-17 16:09:39,EMP099,Engineering,16,secrets.txt,CRITICAL,EXPORT,Office,Managed,42,slow_exfiltration,1
 2026-11-17 16:13:01,EMP098,Engineering,16,secrets.txt,CRITICAL,UPLOAD,Remote,Personal,13,normal,0
 2026-11-17 16:14:40,EMP085,IT,16,report.pdf,LOW,UPLOAD,VPN,Personal,9,normal,0
 2026-11-17 16:17:05,EMP063,Engineering,16,report.pdf,LOW,READ,Office,Managed,6,normal,0
@@ -10403,7 +10359,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-17 16:22:18,EMP036,Sales,16,report.pdf,LOW,SHARE,Office,Managed,6,normal,0
 2026-11-17 16:22:44,EMP009,Engineering,16,secrets.txt,CRITICAL,WRITE,Office,Personal,15,normal,0
 2026-11-17 16:29:53,EMP051,IT,16,HR/passwords.txt,CRITICAL,WRITE,VPN,Managed,4,normal,0
-2026-11-17 16:33:50,EMP099,Engineering,16,secrets.txt,CRITICAL,SHARE,Remote,Personal,55,slow_exfiltration,1
 2026-11-17 16:37:20,EMP009,Engineering,16,report.pdf,LOW,READ,Office,Personal,11,normal,0
 2026-11-17 16:38:28,EMP014,Operations,16,report.pdf,LOW,READ,VPN,Managed,19,normal,0
 2026-11-17 16:39:16,EMP055,Engineering,16,report.pdf,LOW,WRITE,VPN,Managed,6,normal,0
@@ -10905,6 +10860,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-19 13:16:42,EMP096,Sales,13,report.pdf,LOW,WRITE,Office,Managed,8,normal,0
 2026-11-19 13:17:35,EMP068,Sales,13,report.pdf,LOW,READ,Office,Managed,13,normal,0
 2026-11-19 13:21:15,EMP086,Engineering,13,report.pdf,LOW,READ,Office,Managed,10,normal,0
+2026-11-19 13:21:39,EMP064,Operations,13,salary.txt,CRITICAL,SHARE,Remote,Managed,9,out_of_department_access,1
 2026-11-19 13:23:32,EMP095,Sales,13,report.pdf,LOW,READ,Remote,Managed,14,normal,0
 2026-11-19 13:23:40,EMP072,IT,13,secrets.txt,CRITICAL,READ,VPN,Managed,6,normal,0
 2026-11-19 13:25:31,EMP006,Operations,13,employees.csv,HIGH,WRITE,Office,Managed,13,normal,0
@@ -11009,7 +10965,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-19 16:17:42,EMP080,Finance,16,employees.csv,HIGH,READ,Office,Managed,11,normal,0
 2026-11-19 16:18:23,EMP031,Engineering,16,secrets.txt,CRITICAL,UPLOAD,Office,Managed,8,normal,0
 2026-11-19 16:22:13,EMP055,Engineering,16,secrets.txt,CRITICAL,DOWNLOAD,Office,Managed,9,normal,0
-2026-11-19 16:23:39,EMP099,Engineering,16,secrets.txt,CRITICAL,EXPORT,VPN,Personal,51,slow_exfiltration,1
 2026-11-19 16:25:00,EMP057,Operations,16,report.pdf,LOW,WRITE,Remote,Managed,6,normal,0
 2026-11-19 16:27:47,EMP021,Sales,16,report.pdf,LOW,UPLOAD,Office,Managed,7,normal,0
 2026-11-19 16:29:35,EMP038,Operations,16,report.pdf,LOW,SHARE,Office,Managed,9,normal,0
@@ -11166,6 +11121,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-20 12:08:50,EMP082,Engineering,12,report.pdf,LOW,READ,Remote,Personal,20,normal,0
 2026-11-20 12:09:28,EMP073,Operations,12,employees.csv,HIGH,READ,VPN,Managed,13,normal,0
 2026-11-20 12:10:12,EMP062,Engineering,12,secrets.txt,CRITICAL,READ,VPN,Managed,11,normal,0
+2026-11-20 12:10:29,EMP093,Engineering,12,HR/employee_offer.docx,HIGH,EXPORT,Office,Managed,18,out_of_department_access,1
 2026-11-20 12:13:09,EMP061,Engineering,12,report.pdf,LOW,WRITE,Remote,Personal,6,normal,0
 2026-11-20 12:13:42,EMP033,Operations,12,employees.csv,HIGH,READ,Office,Managed,4,normal,0
 2026-11-20 12:15:33,EMP067,Finance,12,report.pdf,LOW,DOWNLOAD,Office,Managed,15,normal,0
@@ -11228,6 +11184,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-20 13:24:18,EMP060,Operations,13,employees.csv,HIGH,READ,Office,Managed,7,normal,0
 2026-11-20 13:25:45,EMP080,Finance,13,salary.txt,CRITICAL,READ,Office,Managed,18,normal,0
 2026-11-20 13:26:41,EMP098,Engineering,13,secrets.txt,CRITICAL,WRITE,Remote,Managed,16,normal,0
+2026-11-20 13:27:16,EMP042,Engineering,13,HR/passwords.txt,CRITICAL,EXPORT,VPN,Managed,9,out_of_department_access,1
 2026-11-20 13:27:41,EMP006,Operations,13,employees.csv,HIGH,READ,Office,Managed,11,normal,0
 2026-11-20 13:27:41,EMP030,Sales,13,report.pdf,LOW,READ,Office,Managed,8,normal,0
 2026-11-20 13:28:14,EMP042,Engineering,13,report.pdf,LOW,READ,Remote,Managed,12,normal,0
@@ -11309,7 +11266,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-20 16:06:44,EMP069,HR,16,HR/employee_offer.docx,HIGH,UPLOAD,Remote,Managed,9,normal,0
 2026-11-20 16:14:32,EMP020,Sales,16,report.pdf,LOW,EXPORT,Office,Managed,19,normal,0
 2026-11-20 16:15:04,EMP044,Sales,16,report.pdf,LOW,SHARE,Office,Managed,16,normal,0
-2026-11-20 16:16:17,EMP099,Engineering,16,secrets.txt,CRITICAL,EXPORT,VPN,Personal,48,slow_exfiltration,1
 2026-11-20 16:16:45,EMP017,Sales,16,report.pdf,LOW,WRITE,Remote,Managed,11,normal,0
 2026-11-20 16:25:10,EMP055,Engineering,16,secrets.txt,CRITICAL,UPLOAD,Office,Managed,7,normal,0
 2026-11-20 16:26:27,EMP076,HR,16,salary.txt,CRITICAL,SHARE,Office,Managed,10,normal,0
@@ -11332,7 +11288,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-20 17:09:01,EMP098,Engineering,17,report.pdf,LOW,SHARE,Remote,Managed,8,normal,0
 2026-11-20 17:09:34,EMP014,Operations,17,report.pdf,LOW,READ,Remote,Managed,15,normal,0
 2026-11-20 17:16:10,EMP017,Sales,17,report.pdf,LOW,READ,Remote,Personal,14,normal,0
-2026-11-20 17:31:02,EMP099,Engineering,17,secrets.txt,CRITICAL,DOWNLOAD,Remote,Managed,41,slow_exfiltration,1
 2026-11-20 17:34:24,EMP016,Sales,17,report.pdf,LOW,UPLOAD,Office,Managed,14,normal,0
 2026-11-20 17:34:45,EMP033,Operations,17,report.pdf,LOW,READ,VPN,Managed,8,normal,0
 2026-11-20 17:35:18,EMP022,Engineering,17,secrets.txt,CRITICAL,DELETE,Office,Managed,11,normal,0
@@ -11369,12 +11324,15 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-20 20:08:04,EMP033,Operations,20,report.pdf,LOW,DOWNLOAD,Remote,Managed,5,after_hours_oncall,0
 2026-11-21 01:33:30,EMP038,Operations,1,employees.csv,HIGH,EXPORT,Remote,Personal,383,bulk_exfiltration,1
 2026-11-21 01:51:39,EMP018,IT,1,salary.txt,CRITICAL,READ,VPN,Managed,300,admin_backup,0
-2026-11-21 10:39:40,EMP008,Finance,10,HR/passwords.txt,CRITICAL,READ,Office,Personal,13,out_of_department_access,1
 2026-11-21 11:58:59,EMP024,IT,11,secrets.txt,CRITICAL,READ,Office,Managed,15,normal,0
+2026-11-21 13:41:53,EMP076,HR,13,HR/passwords.txt,CRITICAL,DOWNLOAD,Office,Managed,13,out_of_department_access,1
+2026-11-21 14:35:00,EMP076,HR,14,secrets.txt,CRITICAL,SHARE,Office,Personal,3,out_of_department_access,1
+2026-11-21 14:39:40,EMP029,HR,14,secrets.txt,CRITICAL,READ,Remote,Personal,13,out_of_department_access,1
 2026-11-22 02:12:54,EMP097,IT,2,employees.csv,HIGH,EXPORT,VPN,Managed,299,admin_backup,0
 2026-11-22 10:00:43,EMP015,Finance,10,salary.txt,CRITICAL,WRITE,Office,Managed,10,normal,0
 2026-11-22 11:42:15,EMP008,Finance,11,report.pdf,LOW,READ,Remote,Managed,10,normal,0
-2026-11-22 12:26:32,EMP020,Sales,12,secrets.txt,CRITICAL,SHARE,Remote,Managed,11,out_of_department_access,1
+2026-11-22 13:17:22,EMP002,Sales,13,HR/employee_offer.docx,HIGH,DOWNLOAD,Office,Managed,5,out_of_department_access,1
+2026-11-22 14:35:07,EMP062,Engineering,14,HR/passwords.txt,CRITICAL,SHARE,Office,Managed,19,out_of_department_access,1
 2026-11-22 17:39:46,EMP066,Engineering,17,secrets.txt,CRITICAL,DOWNLOAD,Remote,Managed,16,normal,0
 2026-11-22 19:10:43,EMP055,Engineering,19,report.pdf,LOW,WRITE,Office,Managed,6,normal,0
 2026-11-22 23:29:09,EMP075,Operations,23,report.pdf,LOW,READ,VPN,Managed,8,after_hours_oncall,0
@@ -11633,7 +11591,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-23 17:03:00,EMP031,Engineering,17,secrets.txt,CRITICAL,READ,Office,Managed,9,normal,0
 2026-11-23 17:08:04,EMP016,Sales,17,report.pdf,LOW,READ,Remote,Managed,14,normal,0
 2026-11-23 17:11:19,EMP009,Engineering,17,report.pdf,LOW,WRITE,Office,Managed,10,normal,0
-2026-11-23 17:15:51,EMP099,Engineering,17,secrets.txt,CRITICAL,DOWNLOAD,Office,Managed,21,slow_exfiltration,1
 2026-11-23 17:17:38,EMP036,Sales,17,report.pdf,LOW,READ,Office,Managed,11,normal,0
 2026-11-23 17:23:19,EMP063,Engineering,17,report.pdf,LOW,READ,Office,Managed,17,normal,0
 2026-11-23 17:23:58,EMP034,Operations,17,report.pdf,LOW,READ,VPN,Managed,9,normal,0
@@ -11663,7 +11620,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-24 08:24:23,EMP047,Operations,8,report.pdf,LOW,READ,Office,Managed,9,normal,0
 2026-11-24 08:27:48,EMP007,Engineering,8,secrets.txt,CRITICAL,WRITE,Office,Managed,11,normal,0
 2026-11-24 08:45:05,EMP065,HR,8,HR/employee_offer.docx,HIGH,READ,Remote,Personal,10,normal,0
-2026-11-24 08:54:37,EMP008,Finance,8,HR/passwords.txt,CRITICAL,DOWNLOAD,Office,Managed,22,out_of_department_access,1
 2026-11-24 08:55:55,EMP084,HR,8,salary.txt,CRITICAL,READ,Office,Managed,7,normal,0
 2026-11-24 09:03:23,EMP035,Finance,9,report.pdf,LOW,DOWNLOAD,Office,Managed,7,normal,0
 2026-11-24 09:07:08,EMP075,Operations,9,employees.csv,HIGH,READ,Office,Managed,14,normal,0
@@ -11744,7 +11700,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-24 12:05:27,EMP091,HR,12,employees.csv,HIGH,READ,Remote,Managed,17,normal,0
 2026-11-24 12:07:33,EMP025,Finance,12,salary.txt,CRITICAL,WRITE,VPN,Managed,11,normal,0
 2026-11-24 12:07:37,EMP094,Engineering,12,report.pdf,LOW,WRITE,Remote,Managed,2,normal,0
-2026-11-24 12:08:59,EMP099,Engineering,12,secrets.txt,CRITICAL,DOWNLOAD,VPN,Managed,40,slow_exfiltration,1
 2026-11-24 12:09:00,EMP099,Engineering,12,report.pdf,LOW,READ,Office,Managed,14,normal,0
 2026-11-24 12:14:06,EMP001,Sales,12,report.pdf,LOW,EXPORT,VPN,Managed,17,normal,0
 2026-11-24 12:14:21,EMP083,Engineering,12,secrets.txt,CRITICAL,READ,Office,Managed,16,normal,0
@@ -11954,8 +11909,8 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-24 19:41:02,EMP031,Engineering,19,secrets.txt,CRITICAL,EXPORT,Office,Managed,7,normal,0
 2026-11-25 02:14:01,EMP024,IT,2,report.pdf,LOW,DOWNLOAD,VPN,Managed,130,admin_backup,0
 2026-11-25 02:54:41,EMP024,IT,2,employees.csv,HIGH,READ,VPN,Managed,264,admin_backup,0
-2026-11-25 07:56:32,EMP099,Engineering,7,secrets.txt,CRITICAL,EXPORT,Remote,Managed,26,slow_exfiltration,1
 2026-11-25 08:07:06,EMP007,Engineering,8,report.pdf,LOW,READ,Remote,Managed,12,normal,0
+2026-11-25 08:11:38,EMP019,Finance,8,salary.txt,CRITICAL,DOWNLOAD,Remote,Personal,50,slow_exfiltration,1
 2026-11-25 08:17:21,EMP065,HR,8,HR/employee_offer.docx,HIGH,READ,Remote,Managed,14,normal,0
 2026-11-25 08:26:05,EMP003,HR,8,employees.csv,HIGH,READ,Remote,Personal,11,normal,0
 2026-11-25 08:41:08,EMP008,Finance,8,report.pdf,LOW,WRITE,Office,Managed,8,normal,0
@@ -11989,7 +11944,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-25 10:11:08,EMP065,HR,10,salary.txt,CRITICAL,READ,Office,Managed,8,normal,0
 2026-11-25 10:11:31,EMP015,Finance,10,employees.csv,HIGH,DOWNLOAD,Remote,Managed,1,normal,0
 2026-11-25 10:12:16,EMP043,Sales,10,report.pdf,LOW,WRITE,Remote,Managed,11,normal,0
-2026-11-25 10:23:01,EMP049,Engineering,10,HR/passwords.txt,CRITICAL,DOWNLOAD,VPN,Personal,8,out_of_department_access,1
 2026-11-25 10:23:12,EMP015,Finance,10,salary.txt,CRITICAL,READ,Office,Managed,9,normal,0
 2026-11-25 10:24:01,EMP040,Engineering,10,secrets.txt,CRITICAL,WRITE,Office,Managed,13,normal,0
 2026-11-25 10:25:37,EMP083,Engineering,10,report.pdf,LOW,WRITE,Office,Managed,14,normal,0
@@ -12018,13 +11972,13 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-25 11:14:26,EMP030,Sales,11,report.pdf,LOW,EXPORT,Office,Managed,12,normal,0
 2026-11-25 11:17:25,EMP081,Operations,11,report.pdf,LOW,READ,Remote,Managed,6,normal,0
 2026-11-25 11:18:32,EMP078,Finance,11,employees.csv,HIGH,SHARE,Office,Managed,10,normal,0
-2026-11-25 11:19:24,EMP011,Finance,11,HR/passwords.txt,CRITICAL,DOWNLOAD,Office,Managed,23,out_of_department_access,1
 2026-11-25 11:19:47,EMP048,Operations,11,employees.csv,HIGH,WRITE,Office,Managed,10,normal,0
 2026-11-25 11:23:59,EMP001,Sales,11,report.pdf,LOW,WRITE,VPN,Managed,20,normal,0
 2026-11-25 11:25:10,EMP082,Engineering,11,secrets.txt,CRITICAL,READ,Remote,Personal,23,normal,0
 2026-11-25 11:25:22,EMP100,Finance,11,employees.csv,HIGH,READ,Office,Managed,8,normal,0
 2026-11-25 11:26:54,EMP067,Finance,11,salary.txt,CRITICAL,READ,Office,Managed,10,normal,0
 2026-11-25 11:29:40,EMP073,Operations,11,employees.csv,HIGH,READ,Remote,Managed,13,normal,0
+2026-11-25 11:32:05,EMP062,Engineering,11,employees.csv,HIGH,EXPORT,Office,Managed,19,out_of_department_access,1
 2026-11-25 11:35:02,EMP041,Sales,11,report.pdf,LOW,EXPORT,Office,Managed,19,normal,0
 2026-11-25 11:35:28,EMP053,Engineering,11,report.pdf,LOW,WRITE,Office,Personal,13,normal,0
 2026-11-25 11:38:27,EMP023,Sales,11,report.pdf,LOW,READ,Remote,Personal,8,normal,0
@@ -12056,13 +12010,13 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-25 12:18:45,EMP100,Finance,12,report.pdf,LOW,READ,Office,Managed,1,normal,0
 2026-11-25 12:18:47,EMP097,IT,12,secrets.txt,CRITICAL,READ,Office,Managed,11,normal,0
 2026-11-25 12:21:39,EMP099,Engineering,12,secrets.txt,CRITICAL,READ,Office,Managed,15,normal,0
+2026-11-25 12:23:01,EMP076,HR,12,secrets.txt,CRITICAL,DOWNLOAD,Remote,Personal,8,out_of_department_access,1
 2026-11-25 12:23:08,EMP075,Operations,12,report.pdf,LOW,READ,Remote,Managed,8,normal,0
 2026-11-25 12:24:25,EMP100,Finance,12,employees.csv,HIGH,UPLOAD,Office,Managed,14,normal,0
 2026-11-25 12:28:46,EMP089,Engineering,12,report.pdf,LOW,READ,Remote,Managed,15,normal,0
 2026-11-25 12:29:58,EMP078,Finance,12,report.pdf,LOW,READ,Office,Managed,5,normal,0
 2026-11-25 12:31:23,EMP052,Sales,12,report.pdf,LOW,READ,Remote,Managed,16,normal,0
 2026-11-25 12:32:03,EMP047,Operations,12,report.pdf,LOW,READ,Office,Managed,19,normal,0
-2026-11-25 12:32:05,EMP020,Sales,12,employees.csv,HIGH,EXPORT,Office,Managed,19,out_of_department_access,1
 2026-11-25 12:32:42,EMP028,Engineering,12,report.pdf,LOW,UPLOAD,Remote,Managed,11,normal,0
 2026-11-25 12:35:06,EMP025,Finance,12,report.pdf,LOW,READ,Remote,Managed,10,normal,0
 2026-11-25 12:36:12,EMP039,HR,12,employees.csv,HIGH,READ,VPN,Managed,17,normal,0
@@ -12101,6 +12055,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-25 13:15:52,EMP032,Sales,13,report.pdf,LOW,READ,VPN,Managed,11,normal,0
 2026-11-25 13:18:11,EMP003,HR,13,report.pdf,LOW,READ,Remote,Managed,9,normal,0
 2026-11-25 13:18:21,EMP024,IT,13,report.pdf,LOW,READ,VPN,Managed,16,normal,0
+2026-11-25 13:19:24,EMP002,Sales,13,HR/passwords.txt,CRITICAL,DOWNLOAD,Office,Managed,23,out_of_department_access,1
 2026-11-25 13:19:55,EMP061,Engineering,13,report.pdf,LOW,WRITE,Remote,Managed,5,normal,0
 2026-11-25 13:20:39,EMP003,HR,13,salary.txt,CRITICAL,READ,Office,Managed,11,normal,0
 2026-11-25 13:22:13,EMP068,Sales,13,report.pdf,LOW,READ,Office,Managed,16,normal,0
@@ -12274,6 +12229,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-26 08:14:48,EMP004,Engineering,8,secrets.txt,CRITICAL,SHARE,Remote,Managed,7,normal,0
 2026-11-26 08:31:30,EMP073,Operations,8,report.pdf,LOW,DOWNLOAD,Office,Managed,12,normal,0
 2026-11-26 09:04:53,EMP008,Finance,9,report.pdf,LOW,EXPORT,Office,Managed,7,normal,0
+2026-11-26 09:05:14,EMP019,Finance,9,salary.txt,CRITICAL,EXPORT,Remote,Managed,32,slow_exfiltration,1
 2026-11-26 09:08:10,EMP099,Engineering,9,secrets.txt,CRITICAL,UPLOAD,Office,Managed,16,normal,0
 2026-11-26 09:08:36,EMP073,Operations,9,employees.csv,HIGH,READ,Remote,Managed,8,normal,0
 2026-11-26 09:16:31,EMP011,Finance,9,report.pdf,LOW,READ,Office,Managed,11,normal,0
@@ -12283,6 +12239,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-26 09:31:04,EMP094,Engineering,9,report.pdf,LOW,READ,Remote,Managed,8,normal,0
 2026-11-26 09:54:36,EMP065,HR,9,salary.txt,CRITICAL,READ,Office,Managed,2,normal,0
 2026-11-26 09:59:13,EMP100,Finance,9,employees.csv,HIGH,WRITE,Office,Managed,1,normal,0
+2026-11-26 10:01:30,EMP099,Engineering,10,secrets.txt,CRITICAL,DOWNLOAD,Office,Managed,45,slow_exfiltration,1
 2026-11-26 10:02:04,EMP091,HR,10,salary.txt,CRITICAL,READ,Remote,Managed,13,normal,0
 2026-11-26 10:03:27,EMP035,Finance,10,salary.txt,CRITICAL,EXPORT,Office,Managed,10,normal,0
 2026-11-26 10:04:49,EMP075,Operations,10,employees.csv,HIGH,DOWNLOAD,Office,Managed,15,normal,0
@@ -12290,7 +12247,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-26 10:08:38,EMP067,Finance,10,employees.csv,HIGH,READ,Office,Managed,16,normal,0
 2026-11-26 10:10:29,EMP091,HR,10,employees.csv,HIGH,WRITE,Office,Managed,14,normal,0
 2026-11-26 10:17:52,EMP003,HR,10,report.pdf,LOW,READ,Office,Managed,13,normal,0
-2026-11-26 10:19:22,EMP099,Engineering,10,secrets.txt,CRITICAL,SHARE,VPN,Personal,37,slow_exfiltration,1
 2026-11-26 10:23:37,EMP035,Finance,10,salary.txt,CRITICAL,DOWNLOAD,Office,Managed,8,normal,0
 2026-11-26 10:24:08,EMP084,HR,10,report.pdf,LOW,READ,Office,Managed,8,normal,0
 2026-11-26 10:26:19,EMP008,Finance,10,report.pdf,LOW,READ,Office,Personal,5,normal,0
@@ -12301,7 +12257,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-26 10:34:12,EMP035,Finance,10,salary.txt,CRITICAL,WRITE,Office,Managed,9,normal,0
 2026-11-26 10:36:42,EMP083,Engineering,10,report.pdf,LOW,READ,Office,Managed,18,normal,0
 2026-11-26 10:37:31,EMP048,Operations,10,report.pdf,LOW,READ,Office,Managed,9,normal,0
-2026-11-26 10:37:38,EMP099,Engineering,10,secrets.txt,CRITICAL,SHARE,Remote,Managed,20,slow_exfiltration,1
 2026-11-26 10:37:51,EMP023,Sales,10,report.pdf,LOW,DOWNLOAD,Remote,Managed,13,normal,0
 2026-11-26 10:39:11,EMP004,Engineering,10,secrets.txt,CRITICAL,WRITE,Remote,Managed,1,normal,0
 2026-11-26 10:44:48,EMP032,Sales,10,report.pdf,LOW,READ,Remote,Managed,15,normal,0
@@ -12383,7 +12338,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-26 12:52:52,EMP080,Finance,12,salary.txt,CRITICAL,READ,Office,Managed,14,normal,0
 2026-11-26 12:54:44,EMP020,Sales,12,report.pdf,LOW,DOWNLOAD,Office,Managed,9,normal,0
 2026-11-26 12:55:01,EMP020,Sales,12,report.pdf,LOW,DOWNLOAD,Office,Managed,18,normal,0
-2026-11-26 12:55:10,EMP058,Operations,12,HR/passwords.txt,CRITICAL,DOWNLOAD,VPN,Managed,15,out_of_department_access,1
 2026-11-26 12:56:01,EMP042,Engineering,12,report.pdf,LOW,UPLOAD,Office,Managed,15,normal,0
 2026-11-26 12:57:24,EMP091,HR,12,salary.txt,CRITICAL,WRITE,VPN,Managed,10,normal,0
 2026-11-26 12:57:53,EMP032,Sales,12,report.pdf,LOW,WRITE,Remote,Managed,12,normal,0
@@ -12572,6 +12526,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-27 07:13:34,EMP084,HR,7,report.pdf,LOW,WRITE,Remote,Managed,9,normal,0
 2026-11-27 07:26:30,EMP007,Engineering,7,report.pdf,LOW,WRITE,Office,Managed,12,normal,0
 2026-11-27 07:39:13,EMP004,Engineering,7,secrets.txt,CRITICAL,WRITE,Office,Managed,1,normal,0
+2026-11-27 07:51:22,EMP019,Finance,7,salary.txt,CRITICAL,SHARE,VPN,Managed,24,slow_exfiltration,1
 2026-11-27 07:52:43,EMP007,Engineering,7,secrets.txt,CRITICAL,DELETE,VPN,Personal,11,normal,0
 2026-11-27 08:12:16,EMP035,Finance,8,report.pdf,LOW,READ,Remote,Managed,9,normal,0
 2026-11-27 08:14:41,EMP007,Engineering,8,report.pdf,LOW,WRITE,Office,Managed,9,normal,0
@@ -12595,7 +12550,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-27 09:39:39,EMP084,HR,9,salary.txt,CRITICAL,WRITE,Remote,Managed,12,normal,0
 2026-11-27 09:55:46,EMP007,Engineering,9,report.pdf,LOW,SHARE,Office,Managed,13,normal,0
 2026-11-27 10:02:51,EMP008,Finance,10,employees.csv,HIGH,READ,Office,Managed,11,normal,0
-2026-11-27 10:13:22,EMP049,Engineering,10,HR/passwords.txt,CRITICAL,READ,Office,Managed,18,out_of_department_access,1
 2026-11-27 10:18:57,EMP056,Sales,10,report.pdf,LOW,DELETE,VPN,Managed,15,normal,0
 2026-11-27 10:21:54,EMP024,IT,10,HR/passwords.txt,CRITICAL,READ,Office,Managed,10,normal,0
 2026-11-27 10:22:31,EMP004,Engineering,10,secrets.txt,CRITICAL,EXPORT,VPN,Managed,5,normal,0
@@ -12904,18 +12858,22 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-27 22:54:20,EMP056,Sales,22,report.pdf,LOW,WRITE,Remote,Managed,86,month_end_rush,0
 2026-11-28 02:35:46,EMP051,IT,2,report.pdf,LOW,DOWNLOAD,VPN,Managed,244,admin_backup,0
 2026-11-28 09:58:53,EMP011,Finance,9,salary.txt,CRITICAL,WRITE,Office,Managed,15,normal,0
-2026-11-28 14:01:47,EMP046,Operations,14,HR/employee_offer.docx,HIGH,EXPORT,Remote,Managed,6,out_of_department_access,1
-2026-11-28 15:02:11,EMP046,Operations,15,salary.txt,CRITICAL,EXPORT,Remote,Managed,15,out_of_department_access,1
+2026-11-28 14:51:03,EMP029,HR,14,HR/passwords.txt,CRITICAL,DOWNLOAD,Remote,Personal,18,out_of_department_access,1
+2026-11-28 15:00:14,EMP002,Sales,15,employees.csv,HIGH,EXPORT,Office,Managed,7,out_of_department_access,1
+2026-11-28 17:47:29,EMP019,Finance,17,salary.txt,CRITICAL,DOWNLOAD,Remote,Managed,52,slow_exfiltration,1
 2026-11-28 22:27:58,EMP048,Operations,22,report.pdf,LOW,READ,VPN,Managed,4,after_hours_oncall,0
 2026-11-29 03:02:07,EMP029,HR,3,HR/employee_offer.docx,HIGH,DOWNLOAD,VPN,Managed,359,bulk_exfiltration,1
 2026-11-29 03:05:35,EMP051,IT,3,secrets.txt,CRITICAL,READ,VPN,Managed,158,admin_backup,0
 2026-11-29 04:35:22,EMP051,IT,4,report.pdf,LOW,READ,VPN,Managed,172,admin_backup,0
 2026-11-29 06:39:30,EMP014,Operations,6,report.pdf,LOW,READ,Remote,Managed,7,after_hours_oncall,0
+2026-11-29 08:05:27,EMP019,Finance,8,salary.txt,CRITICAL,SHARE,VPN,Personal,40,slow_exfiltration,1
 2026-11-29 09:08:32,EMP035,Finance,9,report.pdf,LOW,DELETE,Office,Managed,3,normal,0
 2026-11-29 10:46:23,EMP048,Operations,10,employees.csv,HIGH,WRITE,Office,Managed,1,normal,0
 2026-11-29 10:51:06,EMP008,Finance,10,report.pdf,LOW,READ,Office,Personal,3,normal,0
+2026-11-29 10:52:12,EMP099,Engineering,10,secrets.txt,CRITICAL,DOWNLOAD,Remote,Personal,29,slow_exfiltration,1
 2026-11-29 11:26:54,EMP049,Engineering,11,secrets.txt,CRITICAL,WRITE,Remote,Managed,10,normal,0
 2026-11-29 12:24:56,EMP051,IT,12,report.pdf,LOW,READ,Remote,Managed,3,normal,0
+2026-11-29 13:59:10,EMP019,Finance,13,employees.csv,HIGH,EXPORT,Remote,Personal,20,slow_exfiltration,1
 2026-11-29 16:22:28,EMP017,Sales,16,report.pdf,LOW,UPLOAD,Office,Managed,11,normal,0
 2026-11-30 01:26:16,EMP024,IT,1,report.pdf,LOW,EXPORT,VPN,Managed,302,admin_backup,0
 2026-11-30 03:04:51,EMP024,IT,3,HR/employee_offer.docx,HIGH,READ,VPN,Managed,214,admin_backup,0
@@ -12925,6 +12883,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-30 08:14:15,EMP008,Finance,8,employees.csv,HIGH,DELETE,Office,Personal,7,normal,0
 2026-11-30 08:14:18,EMP010,Finance,8,salary.txt,CRITICAL,WRITE,Remote,Managed,14,normal,0
 2026-11-30 08:23:06,EMP099,Engineering,8,secrets.txt,CRITICAL,UPLOAD,Office,Managed,19,normal,0
+2026-11-30 08:30:20,EMP019,Finance,8,salary.txt,CRITICAL,EXPORT,Office,Managed,43,slow_exfiltration,1
 2026-11-30 08:30:59,EMP035,Finance,8,salary.txt,CRITICAL,READ,Remote,Managed,4,normal,0
 2026-11-30 08:35:48,EMP091,HR,8,report.pdf,LOW,DOWNLOAD,Remote,Managed,20,normal,0
 2026-11-30 08:42:47,EMP065,HR,8,salary.txt,CRITICAL,WRITE,Remote,Managed,10,normal,0
@@ -12958,7 +12917,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-30 10:29:35,EMP012,Engineering,10,report.pdf,LOW,WRITE,Office,Managed,16,normal,0
 2026-11-30 10:30:52,EMP081,Operations,10,employees.csv,HIGH,READ,Office,Managed,8,normal,0
 2026-11-30 10:31:14,EMP015,Finance,10,salary.txt,CRITICAL,WRITE,Office,Managed,6,normal,0
-2026-11-30 10:32:46,EMP008,Finance,10,HR/employee_offer.docx,HIGH,DOWNLOAD,Remote,Managed,5,out_of_department_access,1
 2026-11-30 10:34:12,EMP067,Finance,10,employees.csv,HIGH,READ,Office,Managed,8,normal,0
 2026-11-30 10:34:56,EMP067,Finance,10,report.pdf,LOW,SHARE,Office,Managed,13,normal,0
 2026-11-30 10:34:56,EMP088,Finance,10,report.pdf,LOW,EXPORT,Office,Managed,10,normal,0
@@ -13007,7 +12965,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-30 12:07:53,EMP098,Engineering,12,secrets.txt,CRITICAL,READ,VPN,Managed,9,normal,0
 2026-11-30 12:10:33,EMP098,Engineering,12,report.pdf,LOW,READ,Remote,Managed,14,normal,0
 2026-11-30 12:15:40,EMP092,Engineering,12,secrets.txt,CRITICAL,WRITE,Office,Managed,12,normal,0
-2026-11-30 12:16:02,EMP053,Engineering,12,HR/passwords.txt,CRITICAL,READ,Office,Managed,14,out_of_department_access,1
 2026-11-30 12:16:37,EMP036,Sales,12,report.pdf,LOW,DELETE,Remote,Managed,7,normal,0
 2026-11-30 12:19:05,EMP100,Finance,12,salary.txt,CRITICAL,READ,Office,Managed,5,normal,0
 2026-11-30 12:19:33,EMP060,Operations,12,report.pdf,LOW,READ,Remote,Managed,10,normal,0
@@ -13148,6 +13105,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-11-30 15:22:39,EMP017,Sales,15,report.pdf,LOW,SHARE,Office,Managed,12,normal,0
 2026-11-30 15:24:23,EMP093,Engineering,15,secrets.txt,CRITICAL,WRITE,Office,Managed,1,normal,0
 2026-11-30 15:32:01,EMP009,Engineering,15,secrets.txt,CRITICAL,UPLOAD,Office,Managed,12,normal,0
+2026-11-30 15:32:46,EMP029,HR,15,HR/passwords.txt,CRITICAL,DOWNLOAD,VPN,Managed,5,out_of_department_access,1
 2026-11-30 15:35:07,EMP095,Sales,15,report.pdf,LOW,WRITE,Office,Personal,17,normal,0
 2026-11-30 15:35:29,EMP016,Sales,15,report.pdf,LOW,UPLOAD,Office,Managed,14,normal,0
 2026-11-30 15:35:48,EMP054,Operations,15,report.pdf,LOW,UPLOAD,Office,Managed,12,normal,0
@@ -13279,7 +13237,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-01 10:25:06,EMP072,IT,10,HR/passwords.txt,CRITICAL,READ,VPN,Managed,6,normal,0
 2026-12-01 10:25:27,EMP082,Engineering,10,secrets.txt,CRITICAL,WRITE,Remote,Managed,20,normal,0
 2026-12-01 10:25:54,EMP019,Finance,10,employees.csv,HIGH,READ,Remote,Managed,14,normal,0
-2026-12-01 10:27:01,EMP099,Engineering,10,secrets.txt,CRITICAL,DOWNLOAD,Office,Managed,39,slow_exfiltration,1
 2026-12-01 10:28:50,EMP001,Sales,10,report.pdf,LOW,READ,Remote,Managed,13,normal,0
 2026-12-01 10:30:56,EMP081,Operations,10,report.pdf,LOW,READ,VPN,Personal,7,normal,0
 2026-12-01 10:35:45,EMP019,Finance,10,report.pdf,LOW,READ,Remote,Managed,14,normal,0
@@ -13319,7 +13276,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-01 11:22:13,EMP039,HR,11,employees.csv,HIGH,UPLOAD,Remote,Managed,20,normal,0
 2026-12-01 11:22:55,EMP082,Engineering,11,secrets.txt,CRITICAL,UPLOAD,Remote,Managed,7,normal,0
 2026-12-01 11:23:43,EMP075,Operations,11,employees.csv,HIGH,WRITE,Remote,Managed,10,normal,0
-2026-12-01 11:23:50,EMP049,Engineering,11,employees.csv,HIGH,READ,Office,Personal,12,out_of_department_access,1
 2026-12-01 11:24:59,EMP081,Operations,11,report.pdf,LOW,WRITE,Office,Personal,4,normal,0
 2026-12-01 11:25:05,EMP074,IT,11,HR/passwords.txt,CRITICAL,DELETE,Office,Personal,4,normal,0
 2026-12-01 11:25:50,EMP035,Finance,11,salary.txt,CRITICAL,READ,Remote,Personal,4,normal,0
@@ -13442,7 +13398,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-01 14:00:02,EMP001,Sales,14,report.pdf,LOW,READ,Remote,Managed,15,normal,0
 2026-12-01 14:00:55,EMP023,Sales,14,report.pdf,LOW,READ,Remote,Managed,13,normal,0
 2026-12-01 14:01:46,EMP030,Sales,14,report.pdf,LOW,SHARE,VPN,Managed,3,normal,0
-2026-12-01 14:04:11,EMP089,Engineering,14,employees.csv,HIGH,EXPORT,Remote,Managed,3,out_of_department_access,1
 2026-12-01 14:05:53,EMP033,Operations,14,employees.csv,HIGH,WRITE,Office,Managed,5,normal,0
 2026-12-01 14:07:50,EMP098,Engineering,14,report.pdf,LOW,READ,Remote,Managed,8,normal,0
 2026-12-01 14:07:53,EMP096,Sales,14,report.pdf,LOW,READ,Office,Managed,14,normal,0
@@ -13552,6 +13507,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-01 17:41:48,EMP075,Operations,17,report.pdf,LOW,WRITE,Remote,Managed,15,normal,0
 2026-12-01 17:42:34,EMP066,Engineering,17,secrets.txt,CRITICAL,EXPORT,Office,Managed,21,normal,0
 2026-12-01 17:43:13,EMP014,Operations,17,report.pdf,LOW,READ,Remote,Managed,15,normal,0
+2026-12-01 17:44:18,EMP099,Engineering,17,secrets.txt,CRITICAL,EXPORT,VPN,Managed,41,slow_exfiltration,1
 2026-12-01 17:57:37,EMP014,Operations,17,report.pdf,LOW,SHARE,Office,Managed,12,normal,0
 2026-12-01 18:05:15,EMP069,HR,18,HR/employee_offer.docx,HIGH,WRITE,Remote,Managed,6,normal,0
 2026-12-01 18:15:22,EMP066,Engineering,18,report.pdf,LOW,WRITE,Remote,Managed,16,normal,0
@@ -13636,6 +13592,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-02 11:30:42,EMP057,Operations,11,employees.csv,HIGH,DELETE,VPN,Managed,11,normal,0
 2026-12-02 11:32:00,EMP072,IT,11,report.pdf,LOW,DOWNLOAD,Office,Managed,8,normal,0
 2026-12-02 11:32:09,EMP067,Finance,11,employees.csv,HIGH,READ,Remote,Managed,15,normal,0
+2026-12-02 11:33:09,EMP019,Finance,11,employees.csv,HIGH,SHARE,Remote,Managed,39,slow_exfiltration,1
 2026-12-02 11:41:19,EMP025,Finance,11,salary.txt,CRITICAL,READ,Remote,Managed,8,normal,0
 2026-12-02 11:41:36,EMP015,Finance,11,salary.txt,CRITICAL,READ,Remote,Personal,11,normal,0
 2026-12-02 11:47:47,EMP087,Operations,11,report.pdf,LOW,READ,Remote,Managed,9,normal,0
@@ -13652,6 +13609,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-02 12:07:19,EMP077,Engineering,12,secrets.txt,CRITICAL,READ,Remote,Managed,10,normal,0
 2026-12-02 12:12:55,EMP086,Engineering,12,secrets.txt,CRITICAL,READ,Remote,Managed,5,normal,0
 2026-12-02 12:13:19,EMP097,IT,12,secrets.txt,CRITICAL,READ,Office,Managed,5,normal,0
+2026-12-02 12:13:22,EMP038,Operations,12,salary.txt,CRITICAL,READ,Office,Managed,18,out_of_department_access,1
 2026-12-02 12:14:12,EMP047,Operations,12,report.pdf,LOW,WRITE,Office,Managed,9,normal,0
 2026-12-02 12:16:33,EMP057,Operations,12,employees.csv,HIGH,DOWNLOAD,Office,Managed,1,normal,0
 2026-12-02 12:20:24,EMP068,Sales,12,report.pdf,LOW,DOWNLOAD,Office,Managed,14,normal,0
@@ -13782,6 +13740,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-02 15:42:23,EMP030,Sales,15,report.pdf,LOW,READ,Remote,Managed,6,normal,0
 2026-12-02 15:42:35,EMP018,IT,15,HR/passwords.txt,CRITICAL,READ,Remote,Managed,16,normal,0
 2026-12-02 15:49:32,EMP095,Sales,15,report.pdf,LOW,READ,Remote,Personal,24,normal,0
+2026-12-02 15:51:46,EMP076,HR,15,secrets.txt,CRITICAL,DOWNLOAD,Office,Managed,4,out_of_department_access,1
 2026-12-02 15:51:55,EMP046,Operations,15,employees.csv,HIGH,WRITE,Remote,Managed,14,normal,0
 2026-12-02 15:52:49,EMP093,Engineering,15,secrets.txt,CRITICAL,READ,Office,Managed,8,normal,0
 2026-12-02 15:54:31,EMP020,Sales,15,report.pdf,LOW,READ,Remote,Managed,11,normal,0
@@ -13865,6 +13824,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-03 09:57:37,EMP035,Finance,9,report.pdf,LOW,READ,Office,Managed,9,normal,0
 2026-12-03 10:01:09,EMP019,Finance,10,report.pdf,LOW,EXPORT,Remote,Managed,16,normal,0
 2026-12-03 10:01:19,EMP040,Engineering,10,report.pdf,LOW,UPLOAD,Office,Managed,10,normal,0
+2026-12-03 10:03:02,EMP099,Engineering,10,secrets.txt,CRITICAL,EXPORT,VPN,Personal,22,slow_exfiltration,1
 2026-12-03 10:03:13,EMP084,HR,10,salary.txt,CRITICAL,READ,VPN,Managed,11,normal,0
 2026-12-03 10:06:51,EMP007,Engineering,10,report.pdf,LOW,UPLOAD,Office,Managed,8,normal,0
 2026-12-03 10:07:35,EMP061,Engineering,10,report.pdf,LOW,WRITE,VPN,Personal,1,normal,0
@@ -13873,7 +13833,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-03 10:15:57,EMP015,Finance,10,report.pdf,LOW,EXPORT,Remote,Personal,12,normal,0
 2026-12-03 10:18:01,EMP051,IT,10,HR/passwords.txt,CRITICAL,READ,VPN,Managed,1,normal,0
 2026-12-03 10:19:29,EMP015,Finance,10,report.pdf,LOW,READ,Remote,Managed,10,normal,0
-2026-12-03 10:20:11,EMP008,Finance,10,HR/passwords.txt,CRITICAL,DOWNLOAD,Office,Managed,23,out_of_department_access,1
 2026-12-03 10:23:31,EMP094,Engineering,10,secrets.txt,CRITICAL,WRITE,Office,Managed,15,normal,0
 2026-12-03 10:25:04,EMP091,HR,10,employees.csv,HIGH,READ,VPN,Managed,13,normal,0
 2026-12-03 10:25:27,EMP091,HR,10,HR/employee_offer.docx,HIGH,WRITE,Remote,Managed,9,normal,0
@@ -13927,6 +13886,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-03 11:56:07,EMP039,HR,11,salary.txt,CRITICAL,READ,VPN,Managed,14,normal,0
 2026-12-03 11:56:56,EMP050,Sales,11,report.pdf,LOW,WRITE,Remote,Managed,7,normal,0
 2026-12-03 11:57:31,EMP018,IT,11,HR/passwords.txt,CRITICAL,EXPORT,Remote,Managed,18,normal,0
+2026-12-03 11:59:26,EMP042,Engineering,11,salary.txt,CRITICAL,DOWNLOAD,Office,Managed,17,out_of_department_access,1
 2026-12-03 12:00:38,EMP024,IT,12,report.pdf,LOW,DELETE,Office,Personal,13,normal,0
 2026-12-03 12:02:49,EMP094,Engineering,12,report.pdf,LOW,WRITE,Office,Managed,7,normal,0
 2026-12-03 12:04:36,EMP024,IT,12,report.pdf,LOW,DELETE,VPN,Managed,15,normal,0
@@ -14238,7 +14198,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-04 12:27:25,EMP053,Engineering,12,report.pdf,LOW,READ,Office,Managed,13,normal,0
 2026-12-04 12:28:26,EMP025,Finance,12,report.pdf,LOW,READ,VPN,Managed,11,normal,0
 2026-12-04 12:28:55,EMP049,Engineering,12,report.pdf,LOW,WRITE,Office,Managed,9,normal,0
-2026-12-04 12:28:59,EMP049,Engineering,12,employees.csv,HIGH,READ,Remote,Personal,18,out_of_department_access,1
 2026-12-04 12:30:10,EMP100,Finance,12,report.pdf,LOW,READ,VPN,Managed,8,normal,0
 2026-12-04 12:30:52,EMP040,Engineering,12,secrets.txt,CRITICAL,WRITE,Office,Managed,15,normal,0
 2026-12-04 12:32:24,EMP073,Operations,12,report.pdf,LOW,READ,VPN,Managed,7,normal,0
@@ -14398,6 +14357,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-04 16:51:58,EMP076,HR,16,salary.txt,CRITICAL,READ,Office,Managed,8,normal,0
 2026-12-04 16:53:06,EMP098,Engineering,16,report.pdf,LOW,WRITE,Remote,Managed,22,normal,0
 2026-12-04 17:00:06,EMP088,Finance,17,employees.csv,HIGH,READ,Office,Managed,10,normal,0
+2026-12-04 17:06:28,EMP019,Finance,17,employees.csv,HIGH,DOWNLOAD,Remote,Managed,43,slow_exfiltration,1
 2026-12-04 17:08:16,EMP057,Operations,17,employees.csv,HIGH,WRITE,VPN,Personal,8,normal,0
 2026-12-04 17:12:52,EMP014,Operations,17,employees.csv,HIGH,READ,Remote,Managed,19,normal,0
 2026-12-04 17:24:08,EMP055,Engineering,17,report.pdf,LOW,UPLOAD,VPN,Managed,7,normal,0
@@ -14421,14 +14381,19 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-04 19:51:52,EMP044,Sales,19,report.pdf,LOW,WRITE,Office,Managed,7,normal,0
 2026-12-05 02:23:35,EMP074,IT,2,employees.csv,HIGH,READ,VPN,Managed,146,admin_backup,0
 2026-12-05 05:18:03,EMP037,IT,5,secrets.txt,CRITICAL,READ,VPN,Managed,5,after_hours_oncall,0
-2026-12-05 08:41:17,EMP008,Finance,8,secrets.txt,CRITICAL,READ,Office,Managed,18,out_of_department_access,1
-2026-12-05 10:45:46,EMP049,Engineering,10,HR/passwords.txt,CRITICAL,DOWNLOAD,Office,Managed,3,out_of_department_access,1
+2026-12-05 11:19:54,EMP019,Finance,11,employees.csv,HIGH,DOWNLOAD,Remote,Managed,25,slow_exfiltration,1
+2026-12-05 11:30:41,EMP042,Engineering,11,salary.txt,CRITICAL,DOWNLOAD,Remote,Managed,22,out_of_department_access,1
 2026-12-05 12:00:12,EMP024,IT,12,HR/passwords.txt,CRITICAL,READ,Office,Managed,12,normal,0
+2026-12-05 14:45:21,EMP099,Engineering,14,secrets.txt,CRITICAL,DOWNLOAD,VPN,Personal,47,slow_exfiltration,1
 2026-12-05 15:38:18,EMP006,Operations,15,report.pdf,LOW,WRITE,Office,Managed,6,normal,0
 2026-12-06 04:22:47,EMP037,IT,4,HR/passwords.txt,CRITICAL,EXPORT,VPN,Managed,313,admin_backup,0
 2026-12-06 06:23:35,EMP062,Engineering,6,report.pdf,LOW,READ,Remote,Managed,3,after_hours_oncall,0
 2026-12-06 11:31:22,EMP011,Finance,11,salary.txt,CRITICAL,READ,Office,Managed,14,normal,0
+2026-12-06 12:02:46,EMP099,Engineering,12,secrets.txt,CRITICAL,DOWNLOAD,Remote,Managed,52,slow_exfiltration,1
 2026-12-06 15:27:24,EMP066,Engineering,15,secrets.txt,CRITICAL,READ,Office,Managed,17,normal,0
+2026-12-06 17:15:51,EMP099,Engineering,17,secrets.txt,CRITICAL,DOWNLOAD,Office,Managed,21,slow_exfiltration,1
+2026-12-06 17:41:17,EMP099,Engineering,17,secrets.txt,CRITICAL,SHARE,VPN,Personal,31,slow_exfiltration,1
+2026-12-06 17:50:21,EMP099,Engineering,17,secrets.txt,CRITICAL,SHARE,Remote,Personal,28,slow_exfiltration,1
 2026-12-07 04:14:37,EMP037,IT,4,report.pdf,LOW,EXPORT,VPN,Managed,270,admin_backup,0
 2026-12-07 07:41:06,EMP084,HR,7,employees.csv,HIGH,READ,Remote,Personal,13,normal,0
 2026-12-07 07:43:45,EMP019,Finance,7,salary.txt,CRITICAL,WRITE,Office,Managed,7,normal,0
@@ -14501,6 +14466,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-07 11:04:35,EMP064,Operations,11,report.pdf,LOW,DELETE,Office,Managed,7,normal,0
 2026-12-07 11:05:02,EMP010,Finance,11,report.pdf,LOW,WRITE,Remote,Managed,15,normal,0
 2026-12-07 11:05:26,EMP049,Engineering,11,secrets.txt,CRITICAL,READ,Office,Managed,9,normal,0
+2026-12-07 11:09:05,EMP062,Engineering,11,employees.csv,HIGH,SHARE,Remote,Managed,10,out_of_department_access,1
 2026-12-07 11:09:19,EMP048,Operations,11,employees.csv,HIGH,READ,Remote,Managed,4,normal,0
 2026-12-07 11:12:08,EMP082,Engineering,11,secrets.txt,CRITICAL,WRITE,Office,Managed,22,normal,0
 2026-12-07 11:12:23,EMP099,Engineering,11,secrets.txt,CRITICAL,WRITE,Office,Managed,12,normal,0
@@ -14777,6 +14743,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-08 09:35:19,EMP035,Finance,9,employees.csv,HIGH,EXPORT,Remote,Managed,5,normal,0
 2026-12-08 09:37:56,EMP073,Operations,9,report.pdf,LOW,DOWNLOAD,Remote,Managed,18,normal,0
 2026-12-08 09:38:43,EMP082,Engineering,9,report.pdf,LOW,READ,Remote,Personal,14,normal,0
+2026-12-08 09:40:36,EMP019,Finance,9,employees.csv,HIGH,EXPORT,Office,Managed,28,slow_exfiltration,1
 2026-12-08 09:42:41,EMP047,Operations,9,report.pdf,LOW,READ,Office,Managed,9,normal,0
 2026-12-08 09:44:46,EMP039,HR,9,HR/employee_offer.docx,HIGH,WRITE,VPN,Managed,15,normal,0
 2026-12-08 09:47:59,EMP003,HR,9,HR/employee_offer.docx,HIGH,READ,Remote,Managed,10,normal,0
@@ -14944,6 +14911,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-08 13:49:44,EMP024,IT,13,HR/passwords.txt,CRITICAL,READ,Office,Managed,12,normal,0
 2026-12-08 13:50:44,EMP086,Engineering,13,report.pdf,LOW,DELETE,Office,Managed,7,normal,0
 2026-12-08 13:51:18,EMP100,Finance,13,employees.csv,HIGH,WRITE,Remote,Managed,9,normal,0
+2026-12-08 13:52:01,EMP062,Engineering,13,HR/employee_offer.docx,HIGH,DOWNLOAD,Remote,Managed,4,out_of_department_access,1
 2026-12-08 13:52:52,EMP100,Finance,13,report.pdf,LOW,READ,Office,Managed,1,normal,0
 2026-12-08 13:55:23,EMP075,Operations,13,report.pdf,LOW,READ,Office,Managed,11,normal,0
 2026-12-08 13:55:39,EMP073,Operations,13,report.pdf,LOW,SHARE,Remote,Managed,14,normal,0
@@ -15107,6 +15075,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-09 10:14:07,EMP015,Finance,10,salary.txt,CRITICAL,DELETE,Office,Managed,11,normal,0
 2026-12-09 10:15:30,EMP042,Engineering,10,report.pdf,LOW,WRITE,Remote,Managed,10,normal,0
 2026-12-09 10:16:46,EMP035,Finance,10,employees.csv,HIGH,DOWNLOAD,Remote,Managed,10,normal,0
+2026-12-09 10:19:22,EMP099,Engineering,10,secrets.txt,CRITICAL,SHARE,VPN,Personal,37,slow_exfiltration,1
 2026-12-09 10:20:48,EMP043,Sales,10,report.pdf,LOW,READ,Remote,Managed,12,normal,0
 2026-12-09 10:22:10,EMP082,Engineering,10,secrets.txt,CRITICAL,READ,VPN,Personal,14,normal,0
 2026-12-09 10:24:37,EMP053,Engineering,10,secrets.txt,CRITICAL,UPLOAD,Office,Managed,13,normal,0
@@ -15370,6 +15339,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-09 19:33:28,EMP017,Sales,19,report.pdf,LOW,READ,Remote,Managed,8,normal,0
 2026-12-09 19:46:16,EMP066,Engineering,19,secrets.txt,CRITICAL,DELETE,VPN,Personal,16,normal,0
 2026-12-10 02:41:20,EMP085,IT,2,salary.txt,CRITICAL,READ,VPN,Managed,248,admin_backup,0
+2026-12-10 06:14:39,EMP099,Engineering,6,secrets.txt,CRITICAL,SHARE,Remote,Managed,22,slow_exfiltration,1
 2026-12-10 07:11:37,EMP007,Engineering,7,secrets.txt,CRITICAL,UPLOAD,Office,Personal,9,normal,0
 2026-12-10 07:42:21,EMP007,Engineering,7,report.pdf,LOW,WRITE,Office,Managed,10,normal,0
 2026-12-10 08:12:58,EMP048,Operations,8,report.pdf,LOW,UPLOAD,Office,Managed,2,normal,0
@@ -15449,10 +15419,12 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-10 11:37:59,EMP024,IT,11,report.pdf,LOW,EXPORT,Remote,Managed,16,normal,0
 2026-12-10 11:39:57,EMP035,Finance,11,employees.csv,HIGH,DOWNLOAD,Office,Managed,8,normal,0
 2026-12-10 11:42:49,EMP084,HR,11,employees.csv,HIGH,READ,Remote,Managed,7,normal,0
+2026-12-10 11:44:19,EMP099,Engineering,11,secrets.txt,CRITICAL,SHARE,Remote,Personal,20,slow_exfiltration,1
 2026-12-10 11:47:00,EMP067,Finance,11,report.pdf,LOW,READ,Office,Managed,10,normal,0
 2026-12-10 11:49:22,EMP020,Sales,11,report.pdf,LOW,WRITE,Office,Managed,10,normal,0
 2026-12-10 11:51:30,EMP010,Finance,11,report.pdf,LOW,READ,Office,Personal,16,normal,0
 2026-12-10 11:52:35,EMP071,Engineering,11,report.pdf,LOW,SHARE,Office,Managed,12,normal,0
+2026-12-10 11:56:00,EMP099,Engineering,11,secrets.txt,CRITICAL,DOWNLOAD,Office,Managed,53,slow_exfiltration,1
 2026-12-10 11:56:26,EMP091,HR,11,salary.txt,CRITICAL,WRITE,Remote,Managed,8,normal,0
 2026-12-10 11:57:12,EMP023,Sales,11,report.pdf,LOW,DELETE,Remote,Managed,22,normal,0
 2026-12-10 12:02:33,EMP078,Finance,12,employees.csv,HIGH,READ,Office,Managed,4,normal,0
@@ -15461,6 +15433,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-10 12:11:57,EMP062,Engineering,12,secrets.txt,CRITICAL,EXPORT,VPN,Managed,7,normal,0
 2026-12-10 12:12:39,EMP034,Operations,12,report.pdf,LOW,DOWNLOAD,Office,Managed,8,normal,0
 2026-12-10 12:15:25,EMP023,Sales,12,report.pdf,LOW,READ,Remote,Managed,10,normal,0
+2026-12-10 12:17:06,EMP019,Finance,12,salary.txt,CRITICAL,DOWNLOAD,Remote,Managed,50,slow_exfiltration,1
 2026-12-10 12:18:28,EMP088,Finance,12,salary.txt,CRITICAL,EXPORT,VPN,Personal,8,normal,0
 2026-12-10 12:18:36,EMP071,Engineering,12,report.pdf,LOW,WRITE,Office,Managed,10,normal,0
 2026-12-10 12:18:49,EMP061,Engineering,12,secrets.txt,CRITICAL,READ,Remote,Managed,11,normal,0
@@ -15668,7 +15641,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-11 05:27:53,EMP057,Operations,5,report.pdf,LOW,WRITE,Remote,Managed,11,after_hours_oncall,0
 2026-12-11 07:16:37,EMP019,Finance,7,employees.csv,HIGH,EXPORT,Office,Managed,8,normal,0
 2026-12-11 07:25:14,EMP007,Engineering,7,secrets.txt,CRITICAL,UPLOAD,Remote,Managed,9,normal,0
-2026-12-11 07:29:35,EMP084,HR,7,HR/passwords.txt,CRITICAL,DOWNLOAD,Remote,Managed,25,out_of_department_access,1
 2026-12-11 08:01:59,EMP019,Finance,8,employees.csv,HIGH,DOWNLOAD,Office,Managed,13,normal,0
 2026-12-11 08:07:37,EMP004,Engineering,8,report.pdf,LOW,UPLOAD,Remote,Managed,3,normal,0
 2026-12-11 08:19:49,EMP019,Finance,8,report.pdf,LOW,WRITE,Remote,Managed,19,normal,0
@@ -15737,7 +15709,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-11 11:11:00,EMP042,Engineering,11,report.pdf,LOW,UPLOAD,VPN,Managed,18,normal,0
 2026-12-11 11:13:05,EMP006,Operations,11,employees.csv,HIGH,WRITE,Remote,Managed,9,normal,0
 2026-12-11 11:13:50,EMP039,HR,11,salary.txt,CRITICAL,READ,Office,Managed,10,normal,0
-2026-12-11 11:16:36,EMP084,HR,11,HR/passwords.txt,CRITICAL,EXPORT,Remote,Managed,15,out_of_department_access,1
 2026-12-11 11:22:37,EMP056,Sales,11,report.pdf,LOW,READ,Office,Managed,13,normal,0
 2026-12-11 11:28:38,EMP064,Operations,11,report.pdf,LOW,READ,VPN,Managed,7,normal,0
 2026-12-11 11:31:32,EMP094,Engineering,11,report.pdf,LOW,EXPORT,Remote,Managed,4,normal,0
@@ -15784,6 +15755,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-11 12:39:31,EMP039,HR,12,report.pdf,LOW,READ,Remote,Managed,20,normal,0
 2026-12-11 12:39:57,EMP047,Operations,12,report.pdf,LOW,WRITE,Remote,Managed,12,normal,0
 2026-12-11 12:41:41,EMP091,HR,12,salary.txt,CRITICAL,READ,Office,Managed,13,normal,0
+2026-12-11 12:46:16,EMP062,Engineering,12,employees.csv,HIGH,SHARE,Office,Managed,11,out_of_department_access,1
 2026-12-11 12:47:45,EMP094,Engineering,12,secrets.txt,CRITICAL,READ,Remote,Managed,9,normal,0
 2026-12-11 12:48:51,EMP087,Operations,12,report.pdf,LOW,READ,Office,Managed,1,normal,0
 2026-12-11 12:51:31,EMP097,IT,12,HR/passwords.txt,CRITICAL,WRITE,Office,Managed,10,normal,0
@@ -15914,6 +15886,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-11 16:11:37,EMP090,Operations,16,report.pdf,LOW,READ,Office,Managed,15,normal,0
 2026-12-11 16:14:58,EMP070,Engineering,16,secrets.txt,CRITICAL,READ,VPN,Managed,12,normal,0
 2026-12-11 16:16:14,EMP051,IT,16,secrets.txt,CRITICAL,READ,Office,Managed,12,normal,0
+2026-12-11 16:20:36,EMP019,Finance,16,employees.csv,HIGH,SHARE,Remote,Personal,21,slow_exfiltration,1
 2026-12-11 16:25:20,EMP088,Finance,16,employees.csv,HIGH,READ,Remote,Managed,6,normal,0
 2026-12-11 16:25:45,EMP018,IT,16,report.pdf,LOW,READ,Remote,Managed,14,normal,0
 2026-12-11 16:26:52,EMP079,HR,16,HR/employee_offer.docx,HIGH,DELETE,Remote,Managed,19,normal,0
@@ -15952,15 +15925,15 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-11 19:48:12,EMP017,Sales,19,report.pdf,LOW,DOWNLOAD,Office,Managed,17,normal,0
 2026-12-11 19:59:14,EMP090,Operations,19,employees.csv,HIGH,DOWNLOAD,Office,Personal,13,normal,0
 2026-12-12 04:16:22,EMP024,IT,4,employees.csv,HIGH,READ,VPN,Managed,279,admin_backup,0
-2026-12-12 09:14:52,EMP011,Finance,9,secrets.txt,CRITICAL,DOWNLOAD,Office,Personal,16,out_of_department_access,1
 2026-12-12 10:42:19,EMP062,Engineering,10,secrets.txt,CRITICAL,WRITE,VPN,Managed,4,normal,0
-2026-12-12 11:40:42,EMP053,Engineering,11,employees.csv,HIGH,READ,Office,Managed,8,out_of_department_access,1
 2026-12-12 12:03:05,EMP023,Sales,12,report.pdf,LOW,READ,Office,Managed,12,normal,0
+2026-12-12 12:40:42,EMP042,Engineering,12,employees.csv,HIGH,READ,Office,Managed,8,out_of_department_access,1
 2026-12-13 01:56:57,EMP018,IT,1,report.pdf,LOW,EXPORT,VPN,Managed,256,admin_backup,0
 2026-12-13 04:58:30,EMP018,IT,4,secrets.txt,CRITICAL,EXPORT,VPN,Managed,229,admin_backup,0
-2026-12-13 10:44:38,EMP053,Engineering,10,employees.csv,HIGH,READ,Office,Managed,8,out_of_department_access,1
+2026-12-13 10:08:27,EMP083,Engineering,10,secrets.txt,CRITICAL,DOWNLOAD,Remote,Managed,20,slow_exfiltration,1
 2026-12-13 11:31:33,EMP010,Finance,11,employees.csv,HIGH,READ,Office,Managed,13,normal,0
 2026-12-13 12:49:36,EMP051,IT,12,secrets.txt,CRITICAL,DOWNLOAD,Remote,Managed,5,normal,0
+2026-12-13 13:04:16,EMP081,Operations,13,salary.txt,CRITICAL,EXPORT,Remote,Personal,6,out_of_department_access,1
 2026-12-13 13:10:34,EMP033,Operations,13,employees.csv,HIGH,EXPORT,Office,Managed,4,normal,0
 2026-12-13 17:29:59,EMP063,Engineering,17,report.pdf,LOW,READ,Office,Managed,12,normal,0
 2026-12-14 00:42:05,EMP072,IT,0,salary.txt,CRITICAL,DOWNLOAD,VPN,Personal,315,bulk_exfiltration,1
@@ -15980,6 +15953,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-14 08:57:43,EMP084,HR,8,employees.csv,HIGH,READ,Office,Managed,9,normal,0
 2026-12-14 09:02:35,EMP039,HR,9,salary.txt,CRITICAL,DELETE,Remote,Managed,16,normal,0
 2026-12-14 09:03:00,EMP062,Engineering,9,secrets.txt,CRITICAL,READ,Remote,Managed,5,normal,0
+2026-12-14 09:03:20,EMP083,Engineering,9,secrets.txt,CRITICAL,SHARE,Remote,Personal,42,slow_exfiltration,1
 2026-12-14 09:16:08,EMP004,Engineering,9,secrets.txt,CRITICAL,READ,Remote,Managed,5,normal,0
 2026-12-14 09:18:00,EMP011,Finance,9,report.pdf,LOW,READ,Office,Managed,16,normal,0
 2026-12-14 09:25:53,EMP065,HR,9,salary.txt,CRITICAL,WRITE,Office,Managed,9,normal,0
@@ -15991,6 +15965,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-14 09:48:39,EMP073,Operations,9,report.pdf,LOW,READ,Office,Managed,12,normal,0
 2026-12-14 09:51:04,EMP035,Finance,9,report.pdf,LOW,WRITE,Office,Managed,7,normal,0
 2026-12-14 09:51:33,EMP049,Engineering,9,secrets.txt,CRITICAL,DELETE,Office,Managed,8,normal,0
+2026-12-14 09:51:36,EMP083,Engineering,9,secrets.txt,CRITICAL,DOWNLOAD,VPN,Managed,45,slow_exfiltration,1
 2026-12-14 09:52:43,EMP011,Finance,9,employees.csv,HIGH,READ,Office,Managed,20,normal,0
 2026-12-14 09:54:33,EMP049,Engineering,9,report.pdf,LOW,WRITE,Office,Managed,5,normal,0
 2026-12-14 09:55:21,EMP091,HR,9,employees.csv,HIGH,READ,Office,Managed,11,normal,0
@@ -16161,7 +16136,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-14 14:18:58,EMP022,Engineering,14,report.pdf,LOW,READ,Office,Managed,15,normal,0
 2026-12-14 14:19:33,EMP034,Operations,14,report.pdf,LOW,READ,Office,Managed,5,normal,0
 2026-12-14 14:20:42,EMP006,Operations,14,employees.csv,HIGH,UPLOAD,Office,Managed,18,normal,0
-2026-12-14 14:25:44,EMP046,Operations,14,HR/employee_offer.docx,HIGH,DOWNLOAD,Remote,Managed,5,out_of_department_access,1
 2026-12-14 14:28:21,EMP089,Engineering,14,report.pdf,LOW,READ,Remote,Managed,12,normal,0
 2026-12-14 14:29:41,EMP095,Sales,14,report.pdf,LOW,READ,Remote,Managed,15,normal,0
 2026-12-14 14:32:18,EMP071,Engineering,14,report.pdf,LOW,WRITE,Remote,Managed,23,normal,0
@@ -16206,7 +16180,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-14 15:28:11,EMP060,Operations,15,report.pdf,LOW,READ,Office,Managed,7,normal,0
 2026-12-14 15:29:53,EMP095,Sales,15,report.pdf,LOW,READ,Remote,Personal,15,normal,0
 2026-12-14 15:31:05,EMP095,Sales,15,report.pdf,LOW,SHARE,Office,Managed,13,normal,0
-2026-12-14 15:32:16,EMP013,Operations,15,HR/passwords.txt,CRITICAL,EXPORT,Remote,Managed,22,out_of_department_access,1
 2026-12-14 15:38:35,EMP075,Operations,15,report.pdf,LOW,WRITE,Remote,Managed,7,normal,0
 2026-12-14 15:40:06,EMP014,Operations,15,report.pdf,LOW,WRITE,Office,Personal,13,normal,0
 2026-12-14 15:42:39,EMP044,Sales,15,report.pdf,LOW,UPLOAD,Office,Managed,11,normal,0
@@ -16269,6 +16242,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-14 18:35:41,EMP069,HR,18,salary.txt,CRITICAL,READ,Remote,Managed,17,normal,0
 2026-12-14 18:40:36,EMP026,Sales,18,report.pdf,LOW,SHARE,Office,Managed,2,normal,0
 2026-12-14 18:44:56,EMP069,HR,18,HR/employee_offer.docx,HIGH,READ,Office,Managed,1,normal,0
+2026-12-14 18:51:35,EMP094,Engineering,18,secrets.txt,CRITICAL,EXPORT,Office,Personal,35,slow_exfiltration,1
 2026-12-14 18:53:14,EMP044,Sales,18,report.pdf,LOW,READ,Office,Managed,9,normal,0
 2026-12-14 18:56:58,EMP027,HR,18,report.pdf,LOW,WRITE,Remote,Managed,4,normal,0
 2026-12-14 18:59:08,EMP066,Engineering,18,report.pdf,LOW,SHARE,VPN,Managed,14,normal,0
@@ -16348,6 +16322,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-15 11:11:39,EMP002,Sales,11,report.pdf,LOW,DOWNLOAD,Remote,Managed,20,normal,0
 2026-12-15 11:14:21,EMP080,Finance,11,employees.csv,HIGH,READ,Office,Managed,11,normal,0
 2026-12-15 11:18:02,EMP062,Engineering,11,secrets.txt,CRITICAL,UPLOAD,Remote,Managed,2,normal,0
+2026-12-15 11:24:03,EMP083,Engineering,11,secrets.txt,CRITICAL,SHARE,Remote,Managed,43,slow_exfiltration,1
 2026-12-15 11:24:31,EMP061,Engineering,11,report.pdf,LOW,READ,Remote,Personal,1,normal,0
 2026-12-15 11:24:50,EMP065,HR,11,report.pdf,LOW,READ,Office,Managed,14,normal,0
 2026-12-15 11:26:30,EMP040,Engineering,11,report.pdf,LOW,WRITE,Office,Personal,16,normal,0
@@ -16461,6 +16436,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-15 14:08:00,EMP012,Engineering,14,secrets.txt,CRITICAL,WRITE,Remote,Managed,14,normal,0
 2026-12-15 14:08:33,EMP027,HR,14,HR/employee_offer.docx,HIGH,READ,Office,Managed,5,normal,0
 2026-12-15 14:12:01,EMP002,Sales,14,report.pdf,LOW,WRITE,Office,Personal,15,normal,0
+2026-12-15 14:12:30,EMP094,Engineering,14,secrets.txt,CRITICAL,DOWNLOAD,VPN,Personal,50,slow_exfiltration,1
 2026-12-15 14:14:43,EMP029,HR,14,report.pdf,LOW,WRITE,VPN,Managed,5,normal,0
 2026-12-15 14:14:52,EMP025,Finance,14,employees.csv,HIGH,DOWNLOAD,Office,Managed,11,normal,0
 2026-12-15 14:16:10,EMP003,HR,14,HR/employee_offer.docx,HIGH,READ,Remote,Personal,10,normal,0
@@ -16652,7 +16628,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-16 10:52:22,EMP067,Finance,10,report.pdf,LOW,READ,Office,Managed,14,normal,0
 2026-12-16 10:52:30,EMP008,Finance,10,employees.csv,HIGH,WRITE,Office,Managed,12,normal,0
 2026-12-16 10:58:08,EMP015,Finance,10,report.pdf,LOW,READ,VPN,Managed,8,normal,0
-2026-12-16 11:01:16,EMP058,Operations,11,HR/passwords.txt,CRITICAL,READ,Office,Managed,20,out_of_department_access,1
 2026-12-16 11:01:36,EMP023,Sales,11,report.pdf,LOW,READ,VPN,Managed,16,normal,0
 2026-12-16 11:02:37,EMP084,HR,11,salary.txt,CRITICAL,READ,Remote,Managed,8,normal,0
 2026-12-16 11:02:58,EMP092,Engineering,11,secrets.txt,CRITICAL,READ,Remote,Managed,6,normal,0
@@ -16680,6 +16655,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-16 11:51:50,EMP025,Finance,11,report.pdf,LOW,READ,Office,Managed,10,normal,0
 2026-12-16 11:52:45,EMP042,Engineering,11,report.pdf,LOW,UPLOAD,Remote,Personal,14,normal,0
 2026-12-16 11:55:30,EMP024,IT,11,secrets.txt,CRITICAL,WRITE,Remote,Managed,13,normal,0
+2026-12-16 11:57:40,EMP038,Operations,11,salary.txt,CRITICAL,READ,Office,Managed,4,out_of_department_access,1
 2026-12-16 11:58:23,EMP064,Operations,11,employees.csv,HIGH,WRITE,VPN,Managed,8,normal,0
 2026-12-16 12:01:49,EMP054,Operations,12,report.pdf,LOW,READ,Remote,Managed,17,normal,0
 2026-12-16 12:02:22,EMP054,Operations,12,employees.csv,HIGH,UPLOAD,Office,Managed,6,normal,0
@@ -16729,6 +16705,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-16 12:58:31,EMP003,HR,12,salary.txt,CRITICAL,READ,Remote,Personal,9,normal,0
 2026-12-16 12:59:44,EMP038,Operations,12,report.pdf,LOW,READ,Office,Managed,12,normal,0
 2026-12-16 13:00:13,EMP062,Engineering,13,secrets.txt,CRITICAL,READ,Remote,Managed,13,normal,0
+2026-12-16 13:00:14,EMP076,HR,13,HR/passwords.txt,CRITICAL,DOWNLOAD,Office,Personal,12,out_of_department_access,1
 2026-12-16 13:00:49,EMP089,Engineering,13,secrets.txt,CRITICAL,WRITE,Remote,Managed,12,normal,0
 2026-12-16 13:01:14,EMP040,Engineering,13,secrets.txt,CRITICAL,READ,Office,Managed,20,normal,0
 2026-12-16 13:01:47,EMP076,HR,13,HR/employee_offer.docx,HIGH,READ,Office,Personal,12,normal,0
@@ -17003,6 +16980,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-17 12:13:00,EMP098,Engineering,12,secrets.txt,CRITICAL,DOWNLOAD,Remote,Managed,24,normal,0
 2026-12-17 12:13:34,EMP021,Sales,12,report.pdf,LOW,READ,VPN,Managed,3,normal,0
 2026-12-17 12:14:19,EMP038,Operations,12,report.pdf,LOW,WRITE,Office,Managed,16,normal,0
+2026-12-17 12:14:34,EMP094,Engineering,12,secrets.txt,CRITICAL,EXPORT,Remote,Personal,37,slow_exfiltration,1
 2026-12-17 12:17:00,EMP060,Operations,12,employees.csv,HIGH,READ,VPN,Personal,5,normal,0
 2026-12-17 12:17:41,EMP060,Operations,12,employees.csv,HIGH,READ,Office,Managed,11,normal,0
 2026-12-17 12:17:46,EMP075,Operations,12,employees.csv,HIGH,SHARE,Remote,Managed,7,normal,0
@@ -17216,6 +17194,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-18 07:47:54,EMP007,Engineering,7,secrets.txt,CRITICAL,EXPORT,Remote,Managed,8,normal,0
 2026-12-18 07:55:24,EMP007,Engineering,7,secrets.txt,CRITICAL,READ,Office,Managed,11,normal,0
 2026-12-18 07:59:51,EMP035,Finance,7,report.pdf,LOW,READ,Office,Managed,7,normal,0
+2026-12-18 07:59:55,EMP094,Engineering,7,secrets.txt,CRITICAL,EXPORT,VPN,Personal,26,slow_exfiltration,1
 2026-12-18 08:03:17,EMP035,Finance,8,report.pdf,LOW,READ,VPN,Managed,10,normal,0
 2026-12-18 08:04:02,EMP082,Engineering,8,secrets.txt,CRITICAL,UPLOAD,Remote,Personal,12,normal,0
 2026-12-18 08:04:14,EMP004,Engineering,8,report.pdf,LOW,WRITE,Remote,Managed,13,normal,0
@@ -17234,6 +17213,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-18 10:00:58,EMP067,Finance,10,employees.csv,HIGH,DELETE,Remote,Managed,10,normal,0
 2026-12-18 10:01:25,EMP004,Engineering,10,report.pdf,LOW,WRITE,Remote,Managed,6,normal,0
 2026-12-18 10:03:00,EMP042,Engineering,10,secrets.txt,CRITICAL,READ,Office,Managed,13,normal,0
+2026-12-18 10:03:09,EMP094,Engineering,10,secrets.txt,CRITICAL,SHARE,Office,Managed,50,slow_exfiltration,1
 2026-12-18 10:08:22,EMP078,Finance,10,salary.txt,CRITICAL,WRITE,Office,Managed,4,normal,0
 2026-12-18 10:08:25,EMP040,Engineering,10,secrets.txt,CRITICAL,WRITE,Remote,Managed,13,normal,0
 2026-12-18 10:11:14,EMP024,IT,10,HR/passwords.txt,CRITICAL,READ,Office,Managed,18,normal,0
@@ -17297,6 +17277,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-18 11:57:28,EMP035,Finance,11,report.pdf,LOW,DOWNLOAD,VPN,Managed,9,normal,0
 2026-12-18 11:58:28,EMP087,Operations,11,report.pdf,LOW,READ,Office,Managed,8,normal,0
 2026-12-18 11:59:03,EMP012,Engineering,11,secrets.txt,CRITICAL,UPLOAD,Office,Managed,19,normal,0
+2026-12-18 12:00:22,EMP064,Operations,12,HR/employee_offer.docx,HIGH,SHARE,Office,Personal,16,out_of_department_access,1
 2026-12-18 12:00:41,EMP043,Sales,12,report.pdf,LOW,WRITE,Remote,Managed,10,normal,0
 2026-12-18 12:01:05,EMP023,Sales,12,report.pdf,LOW,READ,Remote,Managed,20,normal,0
 2026-12-18 12:01:53,EMP049,Engineering,12,secrets.txt,CRITICAL,WRITE,Office,Managed,9,normal,0
@@ -17310,6 +17291,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-18 12:07:21,EMP023,Sales,12,report.pdf,LOW,READ,Remote,Managed,21,normal,0
 2026-12-18 12:09:06,EMP006,Operations,12,employees.csv,HIGH,UPLOAD,Office,Managed,11,normal,0
 2026-12-18 12:11:54,EMP095,Sales,12,report.pdf,LOW,DOWNLOAD,Remote,Managed,14,normal,0
+2026-12-18 12:13:14,EMP094,Engineering,12,secrets.txt,CRITICAL,EXPORT,VPN,Managed,33,slow_exfiltration,1
 2026-12-18 12:15:23,EMP079,HR,12,HR/employee_offer.docx,HIGH,DOWNLOAD,Remote,Managed,1,normal,0
 2026-12-18 12:17:32,EMP082,Engineering,12,report.pdf,LOW,DELETE,Remote,Managed,15,normal,0
 2026-12-18 12:18:19,EMP001,Sales,12,report.pdf,LOW,DELETE,Remote,Managed,14,normal,0
@@ -17476,6 +17458,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-18 17:45:31,EMP014,Operations,17,report.pdf,LOW,READ,VPN,Personal,13,normal,0
 2026-12-18 17:48:38,EMP055,Engineering,17,report.pdf,LOW,WRITE,VPN,Managed,9,normal,0
 2026-12-18 17:49:09,EMP066,Engineering,17,secrets.txt,CRITICAL,DELETE,Remote,Managed,1,normal,0
+2026-12-18 17:49:37,EMP029,HR,17,HR/passwords.txt,CRITICAL,READ,Remote,Personal,14,out_of_department_access,1
 2026-12-18 17:55:26,EMP017,Sales,17,report.pdf,LOW,READ,Office,Managed,13,normal,0
 2026-12-18 18:10:20,EMP069,HR,18,salary.txt,CRITICAL,READ,Office,Managed,12,normal,0
 2026-12-18 18:22:39,EMP090,Operations,18,employees.csv,HIGH,UPLOAD,Office,Managed,12,normal,0
@@ -17494,6 +17477,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-18 19:11:23,EMP066,Engineering,19,report.pdf,LOW,WRITE,Remote,Personal,12,normal,0
 2026-12-18 19:26:00,EMP055,Engineering,19,secrets.txt,CRITICAL,READ,Remote,Managed,8,normal,0
 2026-12-18 19:32:09,EMP017,Sales,19,report.pdf,LOW,WRITE,VPN,Managed,9,normal,0
+2026-12-18 20:19:36,EMP083,Engineering,20,secrets.txt,CRITICAL,EXPORT,VPN,Managed,50,slow_exfiltration,1
 2026-12-18 22:19:26,EMP047,Operations,22,employees.csv,HIGH,EXPORT,VPN,Personal,36,habit_shift_access,1
 2026-12-19 02:49:50,EMP072,IT,2,HR/passwords.txt,CRITICAL,EXPORT,VPN,Managed,213,admin_backup,0
 2026-12-19 02:59:27,EMP085,IT,2,report.pdf,LOW,EXPORT,VPN,Managed,270,admin_backup,0
@@ -17503,16 +17487,21 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-19 09:56:26,EMP008,Finance,9,report.pdf,LOW,DOWNLOAD,Office,Managed,1,normal,0
 2026-12-19 12:45:40,EMP002,Sales,12,report.pdf,LOW,READ,Office,Managed,14,normal,0
 2026-12-19 12:49:59,EMP060,Operations,12,report.pdf,LOW,READ,Remote,Managed,9,normal,0
+2026-12-19 13:24:02,EMP081,Operations,13,HR/passwords.txt,CRITICAL,SHARE,Office,Managed,20,out_of_department_access,1
 2026-12-19 14:53:52,EMP068,Sales,14,report.pdf,LOW,WRITE,Office,Managed,12,normal,0
+2026-12-19 15:00:11,EMP064,Operations,15,salary.txt,CRITICAL,EXPORT,Remote,Personal,13,out_of_department_access,1
+2026-12-19 20:29:36,EMP083,Engineering,20,secrets.txt,CRITICAL,DOWNLOAD,Remote,Managed,23,slow_exfiltration,1
 2026-12-19 22:21:25,EMP046,Operations,22,report.pdf,LOW,READ,VPN,Managed,8,after_hours_oncall,0
 2026-12-20 01:17:44,EMP072,IT,1,HR/passwords.txt,CRITICAL,READ,VPN,Managed,165,admin_backup,0
 2026-12-20 03:50:06,EMP098,Engineering,3,HR/passwords.txt,CRITICAL,EXPORT,VPN,Personal,229,bulk_exfiltration,1
+2026-12-20 11:24:12,EMP094,Engineering,11,secrets.txt,CRITICAL,DOWNLOAD,Office,Personal,25,slow_exfiltration,1
 2026-12-20 12:53:50,EMP096,Sales,12,report.pdf,LOW,SHARE,Office,Managed,10,normal,0
 2026-12-20 13:28:55,EMP079,HR,13,salary.txt,CRITICAL,DOWNLOAD,Remote,Managed,8,normal,0
 2026-12-20 13:34:49,EMP087,Operations,13,report.pdf,LOW,DOWNLOAD,Remote,Managed,7,normal,0
 2026-12-20 14:07:12,EMP026,Sales,14,report.pdf,LOW,SHARE,Office,Managed,9,normal,0
 2026-12-20 14:52:48,EMP051,IT,14,secrets.txt,CRITICAL,DELETE,VPN,Managed,10,normal,0
-2026-12-20 15:36:04,EMP046,Operations,15,secrets.txt,CRITICAL,DOWNLOAD,Remote,Managed,24,out_of_department_access,1
+2026-12-20 15:53:36,EMP029,HR,15,secrets.txt,CRITICAL,READ,Remote,Managed,25,out_of_department_access,1
+2026-12-20 16:26:00,EMP083,Engineering,16,secrets.txt,CRITICAL,DOWNLOAD,Remote,Personal,23,slow_exfiltration,1
 2026-12-21 02:38:38,EMP097,IT,2,report.pdf,LOW,READ,VPN,Managed,120,admin_backup,0
 2026-12-21 03:06:23,EMP018,IT,3,HR/employee_offer.docx,HIGH,READ,VPN,Managed,279,admin_backup,0
 2026-12-21 07:56:22,EMP004,Engineering,7,secrets.txt,CRITICAL,DOWNLOAD,Office,Managed,13,normal,0
@@ -17582,6 +17571,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-21 11:15:53,EMP012,Engineering,11,secrets.txt,CRITICAL,READ,VPN,Managed,17,normal,0
 2026-12-21 11:16:02,EMP006,Operations,11,employees.csv,HIGH,READ,Office,Managed,9,normal,0
 2026-12-21 11:17:15,EMP077,Engineering,11,secrets.txt,CRITICAL,DOWNLOAD,Office,Managed,13,normal,0
+2026-12-21 11:21:25,EMP094,Engineering,11,secrets.txt,CRITICAL,SHARE,Office,Personal,41,slow_exfiltration,1
 2026-12-21 11:22:46,EMP042,Engineering,11,secrets.txt,CRITICAL,DOWNLOAD,Remote,Managed,15,normal,0
 2026-12-21 11:23:27,EMP100,Finance,11,employees.csv,HIGH,WRITE,Office,Managed,12,normal,0
 2026-12-21 11:23:48,EMP073,Operations,11,employees.csv,HIGH,READ,Remote,Managed,15,normal,0
@@ -17708,6 +17698,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-21 14:21:16,EMP068,Sales,14,report.pdf,LOW,READ,Remote,Managed,9,normal,0
 2026-12-21 14:21:23,EMP046,Operations,14,employees.csv,HIGH,READ,Remote,Managed,12,normal,0
 2026-12-21 14:24:57,EMP085,IT,14,HR/passwords.txt,CRITICAL,WRITE,Office,Managed,6,normal,0
+2026-12-21 14:27:25,EMP094,Engineering,14,secrets.txt,CRITICAL,EXPORT,VPN,Personal,24,slow_exfiltration,1
 2026-12-21 14:28:38,EMP069,HR,14,HR/employee_offer.docx,HIGH,READ,Office,Managed,15,normal,0
 2026-12-21 14:31:24,EMP039,HR,14,report.pdf,LOW,WRITE,Remote,Managed,14,normal,0
 2026-12-21 14:32:22,EMP075,Operations,14,report.pdf,LOW,READ,Office,Managed,4,normal,0
@@ -17815,6 +17806,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-22 02:46:59,EMP074,IT,2,salary.txt,CRITICAL,READ,VPN,Managed,156,admin_backup,0
 2026-12-22 07:09:48,EMP019,Finance,7,employees.csv,HIGH,READ,Remote,Personal,15,normal,0
 2026-12-22 07:32:39,EMP035,Finance,7,employees.csv,HIGH,READ,Office,Managed,11,normal,0
+2026-12-22 07:41:14,EMP094,Engineering,7,secrets.txt,CRITICAL,EXPORT,VPN,Personal,54,slow_exfiltration,1
 2026-12-22 07:44:19,EMP035,Finance,7,report.pdf,LOW,READ,Office,Managed,6,normal,0
 2026-12-22 07:55:16,EMP084,HR,7,salary.txt,CRITICAL,READ,Office,Managed,10,normal,0
 2026-12-22 07:57:16,EMP004,Engineering,7,secrets.txt,CRITICAL,WRITE,Remote,Managed,12,normal,0
@@ -17859,7 +17851,6 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-22 10:46:57,EMP064,Operations,10,report.pdf,LOW,READ,Office,Personal,12,normal,0
 2026-12-22 10:54:36,EMP099,Engineering,10,report.pdf,LOW,WRITE,Office,Personal,19,normal,0
 2026-12-22 10:54:44,EMP019,Finance,10,salary.txt,CRITICAL,DOWNLOAD,Office,Managed,17,normal,0
-2026-12-22 10:55:19,EMP084,HR,10,secrets.txt,CRITICAL,READ,Remote,Managed,5,out_of_department_access,1
 2026-12-22 10:57:22,EMP040,Engineering,10,report.pdf,LOW,READ,Office,Personal,7,normal,0
 2026-12-22 10:58:45,EMP015,Finance,10,salary.txt,CRITICAL,READ,Office,Managed,4,normal,0
 2026-12-22 10:59:31,EMP080,Finance,10,salary.txt,CRITICAL,READ,Office,Managed,11,normal,0
@@ -18151,6 +18142,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-23 10:41:44,EMP012,Engineering,10,secrets.txt,CRITICAL,UPLOAD,Office,Managed,18,normal,0
 2026-12-23 10:44:43,EMP097,IT,10,secrets.txt,CRITICAL,READ,Remote,Managed,2,normal,0
 2026-12-23 10:45:21,EMP003,HR,10,employees.csv,HIGH,WRITE,Remote,Managed,9,normal,0
+2026-12-23 10:51:15,EMP094,Engineering,10,secrets.txt,CRITICAL,EXPORT,Office,Personal,43,slow_exfiltration,1
 2026-12-23 10:51:40,EMP073,Operations,10,report.pdf,LOW,READ,Remote,Managed,11,normal,0
 2026-12-23 10:52:02,EMP081,Operations,10,report.pdf,LOW,READ,Remote,Managed,6,normal,0
 2026-12-23 10:52:57,EMP019,Finance,10,employees.csv,HIGH,READ,Office,Managed,13,normal,0
@@ -18233,6 +18225,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-23 12:50:42,EMP017,Sales,12,report.pdf,LOW,READ,Office,Personal,14,normal,0
 2026-12-23 12:52:44,EMP072,IT,12,secrets.txt,CRITICAL,READ,Office,Managed,5,normal,0
 2026-12-23 12:53:29,EMP052,Sales,12,report.pdf,LOW,EXPORT,Remote,Managed,18,normal,0
+2026-12-23 12:53:51,EMP083,Engineering,12,secrets.txt,CRITICAL,DOWNLOAD,Office,Managed,22,slow_exfiltration,1
 2026-12-23 12:55:01,EMP068,Sales,12,report.pdf,LOW,READ,Office,Managed,11,normal,0
 2026-12-23 12:56:24,EMP072,IT,12,report.pdf,LOW,READ,Office,Managed,7,normal,0
 2026-12-23 12:56:35,EMP054,Operations,12,employees.csv,HIGH,READ,Remote,Managed,10,normal,0
@@ -18492,6 +18485,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-24 12:07:08,EMP015,Finance,12,employees.csv,HIGH,DOWNLOAD,Remote,Managed,11,normal,0
 2026-12-24 12:07:17,EMP089,Engineering,12,secrets.txt,CRITICAL,WRITE,Remote,Personal,12,normal,0
 2026-12-24 12:07:38,EMP080,Finance,12,report.pdf,LOW,READ,Office,Managed,7,normal,0
+2026-12-24 12:07:56,EMP042,Engineering,12,salary.txt,CRITICAL,SHARE,Remote,Personal,24,out_of_department_access,1
 2026-12-24 12:09:08,EMP093,Engineering,12,report.pdf,LOW,WRITE,Remote,Managed,10,normal,0
 2026-12-24 12:09:39,EMP098,Engineering,12,report.pdf,LOW,READ,Remote,Personal,14,normal,0
 2026-12-24 12:09:58,EMP078,Finance,12,salary.txt,CRITICAL,SHARE,Office,Managed,11,normal,0
@@ -18519,6 +18513,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-24 12:38:44,EMP012,Engineering,12,report.pdf,LOW,READ,Office,Personal,14,normal,0
 2026-12-24 12:38:59,EMP045,Engineering,12,secrets.txt,CRITICAL,UPLOAD,Office,Managed,9,normal,0
 2026-12-24 12:39:27,EMP038,Operations,12,employees.csv,HIGH,READ,Office,Managed,10,normal,0
+2026-12-24 12:40:35,EMP094,Engineering,12,secrets.txt,CRITICAL,SHARE,Remote,Personal,48,slow_exfiltration,1
 2026-12-24 12:43:57,EMP100,Finance,12,report.pdf,LOW,READ,Office,Managed,4,normal,0
 2026-12-24 12:45:07,EMP033,Operations,12,report.pdf,LOW,WRITE,VPN,Managed,4,normal,0
 2026-12-24 12:45:11,EMP005,Operations,12,report.pdf,LOW,EXPORT,Office,Managed,14,normal,0
@@ -18710,6 +18705,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-25 09:28:44,EMP015,Finance,9,salary.txt,CRITICAL,WRITE,Remote,Managed,14,normal,0
 2026-12-25 09:52:06,EMP100,Finance,9,employees.csv,HIGH,READ,Office,Managed,5,normal,0
 2026-12-25 09:54:58,EMP094,Engineering,9,report.pdf,LOW,READ,VPN,Managed,1,normal,0
+2026-12-25 09:56:57,EMP083,Engineering,9,secrets.txt,CRITICAL,EXPORT,VPN,Managed,37,slow_exfiltration,1
 2026-12-25 10:01:06,EMP053,Engineering,10,secrets.txt,CRITICAL,WRITE,Office,Managed,12,normal,0
 2026-12-25 10:03:17,EMP081,Operations,10,report.pdf,LOW,WRITE,VPN,Managed,6,normal,0
 2026-12-25 10:05:58,EMP042,Engineering,10,report.pdf,LOW,READ,Remote,Managed,17,normal,0
@@ -18961,6 +18957,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-25 16:19:41,EMP040,Engineering,16,secrets.txt,CRITICAL,DOWNLOAD,Office,Managed,19,normal,0
 2026-12-25 16:36:19,EMP031,Engineering,16,secrets.txt,CRITICAL,WRITE,VPN,Managed,15,normal,0
 2026-12-25 16:37:06,EMP030,Sales,16,report.pdf,LOW,READ,Office,Managed,7,normal,0
+2026-12-25 16:38:21,EMP038,Operations,16,HR/employee_offer.docx,HIGH,READ,Office,Managed,15,out_of_department_access,1
 2026-12-25 16:39:34,EMP017,Sales,16,report.pdf,LOW,READ,Remote,Managed,10,normal,0
 2026-12-25 16:41:31,EMP014,Operations,16,employees.csv,HIGH,READ,Remote,Managed,18,normal,0
 2026-12-25 16:42:08,EMP029,HR,16,salary.txt,CRITICAL,SHARE,Office,Managed,10,normal,0
@@ -18989,6 +18986,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-25 18:06:03,EMP041,Sales,18,report.pdf,LOW,DOWNLOAD,VPN,Managed,17,normal,0
 2026-12-25 18:13:39,EMP034,Operations,18,report.pdf,LOW,READ,Office,Personal,1,normal,0
 2026-12-25 18:18:42,EMP057,Operations,18,report.pdf,LOW,READ,Office,Managed,5,normal,0
+2026-12-25 18:26:26,EMP094,Engineering,18,secrets.txt,CRITICAL,EXPORT,Remote,Managed,49,slow_exfiltration,1
 2026-12-25 18:31:33,EMP009,Engineering,18,secrets.txt,CRITICAL,READ,Office,Personal,7,normal,0
 2026-12-25 18:34:32,EMP069,HR,18,salary.txt,CRITICAL,READ,Office,Managed,4,normal,0
 2026-12-25 18:38:15,EMP014,Operations,18,report.pdf,LOW,WRITE,VPN,Managed,15,normal,0
@@ -19000,6 +18998,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-25 19:25:49,EMP017,Sales,19,report.pdf,LOW,WRITE,Remote,Managed,10,normal,0
 2026-12-25 19:39:47,EMP031,Engineering,19,report.pdf,LOW,READ,VPN,Managed,9,normal,0
 2026-12-25 19:59:37,EMP066,Engineering,19,secrets.txt,CRITICAL,WRITE,Remote,Personal,10,normal,0
+2026-12-25 21:13:49,EMP083,Engineering,21,secrets.txt,CRITICAL,DOWNLOAD,VPN,Managed,50,slow_exfiltration,1
 2026-12-26 01:31:46,EMP018,IT,1,HR/passwords.txt,CRITICAL,EXPORT,VPN,Managed,143,admin_backup,0
 2026-12-26 03:12:32,EMP025,Finance,3,employees.csv,HIGH,DOWNLOAD,Remote,Managed,357,bulk_exfiltration,1
 2026-12-26 07:46:50,EMP075,Operations,7,employees.csv,HIGH,READ,VPN,Managed,1,after_hours_oncall,0
@@ -19008,11 +19007,10 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-26 12:53:54,EMP071,Engineering,12,secrets.txt,CRITICAL,WRITE,Remote,Managed,8,normal,0
 2026-12-26 12:59:42,EMP088,Finance,12,salary.txt,CRITICAL,READ,Remote,Managed,6,normal,0
 2026-12-26 15:11:40,EMP038,Operations,15,employees.csv,HIGH,DOWNLOAD,Office,Managed,12,normal,0
-2026-12-26 15:54:51,EMP046,Operations,15,HR/employee_offer.docx,HIGH,READ,Remote,Managed,23,out_of_department_access,1
 2026-12-26 16:03:25,EMP014,Operations,16,report.pdf,LOW,READ,Office,Managed,14,normal,0
 2026-12-27 03:51:38,EMP097,IT,3,report.pdf,LOW,READ,VPN,Managed,300,admin_backup,0
 2026-12-27 07:42:34,EMP053,Engineering,7,report.pdf,LOW,READ,VPN,Managed,9,after_hours_oncall,0
-2026-12-27 10:12:42,EMP008,Finance,10,HR/passwords.txt,CRITICAL,DOWNLOAD,VPN,Managed,3,out_of_department_access,1
+2026-12-27 09:59:44,EMP083,Engineering,9,secrets.txt,CRITICAL,SHARE,VPN,Managed,32,slow_exfiltration,1
 2026-12-27 14:35:20,EMP096,Sales,14,report.pdf,LOW,WRITE,Office,Managed,14,normal,0
 2026-12-27 15:57:42,EMP095,Sales,15,report.pdf,LOW,READ,Remote,Managed,14,normal,0
 2026-12-27 15:58:26,EMP085,IT,15,HR/passwords.txt,CRITICAL,READ,VPN,Managed,7,normal,0
@@ -19300,6 +19298,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-28 17:47:09,EMP016,Sales,17,report.pdf,LOW,READ,Remote,Managed,12,normal,0
 2026-12-28 17:48:41,EMP017,Sales,17,report.pdf,LOW,READ,Remote,Managed,10,normal,0
 2026-12-28 17:51:04,EMP029,HR,17,salary.txt,CRITICAL,READ,Remote,Managed,3,normal,0
+2026-12-28 17:53:36,EMP083,Engineering,17,secrets.txt,CRITICAL,SHARE,VPN,Managed,18,slow_exfiltration,1
 2026-12-28 17:53:43,EMP009,Engineering,17,secrets.txt,CRITICAL,EXPORT,Office,Managed,10,normal,0
 2026-12-28 18:08:50,EMP069,HR,18,salary.txt,CRITICAL,DOWNLOAD,Office,Managed,6,normal,0
 2026-12-28 18:17:45,EMP014,Operations,18,report.pdf,LOW,WRITE,VPN,Managed,15,normal,0
@@ -19649,6 +19648,7 @@ timestamp,employee_id,department,login_hour,file_name,file_sensitivity,action,lo
 2026-12-29 20:03:22,EMP025,Finance,20,salary.txt,CRITICAL,SHARE,Remote,Managed,70,month_end_rush,0
 2026-12-29 20:05:51,EMP033,Operations,20,report.pdf,LOW,EXPORT,Remote,Managed,78,month_end_rush,0
 2026-12-29 20:06:28,EMP046,Operations,20,report.pdf,LOW,READ,Office,Managed,42,month_end_rush,0
+2026-12-29 20:28:32,EMP083,Engineering,20,secrets.txt,CRITICAL,EXPORT,Remote,Personal,18,slow_exfiltration,1
 2026-12-29 20:33:11,EMP021,Sales,20,report.pdf,LOW,SHARE,Office,Managed,48,month_end_rush,0
 2026-12-29 20:45:56,EMP017,Sales,20,report.pdf,LOW,EXPORT,VPN,Managed,82,month_end_rush,0
 2026-12-29 20:54:53,EMP095,Sales,20,report.pdf,LOW,READ,Office,Managed,72,month_end_rush,0

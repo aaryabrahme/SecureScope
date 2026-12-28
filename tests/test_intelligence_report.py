@@ -67,3 +67,44 @@ def test_unified_report_aggregates_all_correlated_events_not_top_ten(tmp_path):
         "90-100": 2,
     }
     assert sum(insider_risk["risk_score_bins"].values()) == 12
+
+
+def test_unified_report_includes_model_info_from_metadata(tmp_path):
+    from config import MODEL_ARTIFACT_VERSION
+
+    scanner_path = tmp_path / "scanner.json"
+    anomaly_path = tmp_path / "anomaly.json"
+    events_path = tmp_path / "events.json"
+    meta_path = tmp_path / "model_metadata.json"
+    output_path = tmp_path / "security_report.json"
+
+    scanner_path.write_text("[]", encoding="utf-8")
+    anomaly_path.write_text('[{"employee_id": "EMP001"}]', encoding="utf-8")
+    events_path.write_text(
+        '[{"employee_id": "EMP001", "risk_score": 80, "risk_status": "ANOMALY", "anomaly_model": "improved_isolation_forest", "anomaly_threshold": 0.05}]',
+        encoding="utf-8",
+    )
+    meta_path.write_text(
+        json.dumps(
+            {
+                "artifact_version": MODEL_ARTIFACT_VERSION,
+                "model_name": "improved_isolation_forest",
+                "feature_set": "behavioral_full",
+                "threshold": 0.05,
+                "feature_version": "causal_v1",
+                "train_end_date": "2026-11-23",
+                "trained_at": "2026-12-28 22:00:00",
+                "test_metrics": {"pr_auc": 0.75, "precision": 0.8, "recall": 0.7, "alerts_per_day": 2.1},
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    create_security_report(scanner_path, anomaly_path, events_path, output_path, model_metadata_path=meta_path)
+    report = json.loads(output_path.read_text(encoding="utf-8"))
+    model_info = report["insider_risk"]["model_info"]
+
+    assert model_info["model_name"] == "improved_isolation_forest"
+    assert model_info["feature_set"] == "behavioral_full"
+    assert model_info["test_metrics"]["pr_auc"] == 0.75
+    assert "NOT evaluation results" in model_info["evaluation_notice"]

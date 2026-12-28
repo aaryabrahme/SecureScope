@@ -49,13 +49,30 @@ MODEL_PATH = (
 )
 
 
-# Saved feature schema
-# Used to ensure inference features
-# match training features
-
+# Saved feature schema (legacy compatibility only)
 FEATURE_SCHEMA_PATH = (
     MODEL_DIR /
     "feature_schema.pkl"
+)
+
+# Versioned model bundle & metadata (used by current pipeline)
+MODEL_ARTIFACT_VERSION = "2.0"
+
+FEATURE_VERSION = "causal_v1"
+
+MODEL_BUNDLE_PATH = (
+    MODEL_DIR /
+    "anomaly_model_bundle.pkl"
+)
+
+MODEL_METADATA_PATH = (
+    MODEL_DIR /
+    "model_metadata.json"
+)
+
+LEGACY_MODEL_FILES = (
+    MODEL_PATH,
+    FEATURE_SCHEMA_PATH,
 )
 
 
@@ -78,6 +95,7 @@ SCANNER_REPORTS_DIR = (
 
 SCANNER_LATEST_REPORT = SCANNER_REPORTS_DIR / "latest" / "scan_report.json"
 ANOMALY_LATEST_REPORT = REPORTS_DIR / "latest" / "insider_risk.json"
+EVALUATION_REPORT_PATH = REPORTS_DIR / "model_evaluation.json"
 UNIFIED_REPORTS_DIR = REPORTS_DIR / "unified"
 CORRELATED_EVENTS_PATH = UNIFIED_REPORTS_DIR / "security_events.json"
 UNIFIED_SECURITY_REPORT_PATH = UNIFIED_REPORTS_DIR / "security_report.json"
@@ -126,4 +144,12 @@ ANOMALY_CONTAMINATION = 0.05
 
 
 ISOLATION_ESTIMATORS = 100
+
+
+# Chronological split ratios (by calendar days)
+TRAIN_SPLIT_RATIO = 0.60
+VAL_SPLIT_RATIO = 0.20
+
+# Validation threshold selection constraint
+MAX_ALERTS_PER_DAY = 5.0
 

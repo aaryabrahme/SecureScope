@@ -10,7 +10,14 @@ if str(ROOT_DIR) not in sys.path:
 
 from dashboard.components import empty_state, metric_card, risk_table, status_badge
 from dashboard.theme import page_header, premium_divider, section_header, setup_page, sidebar
-from dashboard.utils import available_columns, count_severity, load_dashboard_data, score_status
+from dashboard.utils import (
+    MODEL_EVALUATION_DISCLAIMER,
+    available_columns,
+    count_severity,
+    format_model_caption,
+    load_dashboard_data,
+    score_status,
+)
 
 setup_page()
 
@@ -60,6 +67,10 @@ with left:
 with right:
     section_header("Assessment scope", "What this dashboard is showing.")
     st.caption(f"{data.summary['files_scanned']} files scanned · {data.summary['events_analyzed']} events analyzed")
+    model_caption = format_model_caption(data.model_info)
+    if model_caption:
+        st.caption(model_caption)
+    st.caption(MODEL_EVALUATION_DISCLAIMER)
     st.caption("Data refreshes automatically when the unified report changes.")
 
 premium_divider()

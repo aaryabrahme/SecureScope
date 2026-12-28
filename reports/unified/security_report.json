@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
   "project": "SecureScope",
-  "generated_at": "2026-12-28 21:52:51",
-  "data_notice": "Scanner findings and anomaly results are local demo analysis outputs; anomaly status is not confirmation of malicious activity.",
+  "generated_at": "2026-12-28 22:08:55",
+  "data_notice": "Scanner findings and anomaly results are local demo analysis outputs; anomaly status is not confirmation of malicious activity. Dashboard scores across all dates are operational indicators, NOT evaluation results.",
   "summary": {
     "files_scanned": 6,
     "sensitive_findings": 10,
     "high_risk_files": 3,
     "events_analyzed": 19663,
-    "anomalies_detected": 984
+    "anomalies_detected": 297
   },
   "data_security": {
     "high_risk_files": [
@@ -131,6 +131,9 @@
         "severity": "CRITICAL",
         "risk_score": 90,
         "risk_status": "ANOMALY",
+        "anomaly_score": 4.134934,
+        "anomaly_model": "local_outlier_factor",
+        "anomaly_threshold": -0.0504049858,
         "action": "EXPORT",
         "location": "VPN",
         "device": "Personal",
@@ -167,6 +170,9 @@
         "severity": "CRITICAL",
         "risk_score": 90,
         "risk_status": "ANOMALY",
+        "anomaly_score": 1.689986,
+        "anomaly_model": "local_outlier_factor",
+        "anomaly_threshold": -0.0504049858,
         "action": "DOWNLOAD",
         "location": "VPN",
         "device": "Personal",
@@ -203,6 +209,9 @@
         "severity": "CRITICAL",
         "risk_score": 90,
         "risk_status": "ANOMALY",
+        "anomaly_score": 1.467939,
+        "anomaly_model": "local_outlier_factor",
+        "anomaly_threshold": -0.0504049858,
         "action": "EXPORT",
         "location": "VPN",
         "device": "Personal",
@@ -239,6 +248,9 @@
         "severity": "CRITICAL",
         "risk_score": 90,
         "risk_status": "ANOMALY",
+        "anomaly_score": 2.472061,
+        "anomaly_model": "local_outlier_factor",
+        "anomaly_threshold": -0.0504049858,
         "action": "SHARE",
         "location": "VPN",
         "device": "Personal",
@@ -275,6 +287,9 @@
         "severity": "CRITICAL",
         "risk_score": 90,
         "risk_status": "ANOMALY",
+        "anomaly_score": 1.929806,
+        "anomaly_model": "local_outlier_factor",
+        "anomaly_threshold": -0.0504049858,
         "action": "EXPORT",
         "location": "VPN",
         "device": "Personal",
@@ -311,6 +326,9 @@
         "severity": "CRITICAL",
         "risk_score": 90,
         "risk_status": "ANOMALY",
+        "anomaly_score": 1.675317,
+        "anomaly_model": "local_outlier_factor",
+        "anomaly_threshold": -0.0504049858,
         "action": "EXPORT",
         "location": "VPN",
         "device": "Personal",
@@ -347,6 +365,9 @@
         "severity": "CRITICAL",
         "risk_score": 84,
         "risk_status": "ANOMALY",
+        "anomaly_score": 2.050578,
+        "anomaly_model": "local_outlier_factor",
+        "anomaly_threshold": -0.0504049858,
         "action": "EXPORT",
         "location": "VPN",
         "device": "Personal",
@@ -371,77 +392,7 @@
         ]
       },
       {
-        "employee_id": "EMP085",
-        "file_name": "HR/employee_offer.docx",
-        "scanner_risk_score": 75,
-        "anomaly_risk_score": 90,
-        "final_risk_score": 84,
-        "severity": "CRITICAL",
-        "risk_score": 84,
-        "risk_status": "ANOMALY",
-        "action": "EXPORT",
-        "location": "VPN",
-        "device": "Managed",
-        "file_sensitivity": "HIGH",
-        "login_hour": 2,
-        "files_accessed": 127,
-        "reasons": [
-          "After-hours login",
-          "VPN access",
-          "High volume file access",
-          "ML anomaly detected"
-        ],
-        "scanner_findings": [
-          {
-            "type": "EMAIL",
-            "value": "[REDACTED]",
-            "risk": "MEDIUM"
-          },
-          {
-            "type": "PASSWORD_EXPOSURE",
-            "value": "[REDACTED]",
-            "risk": "CRITICAL",
-            "reason": "Plaintext password detected in file"
-          }
-        ]
-      },
-      {
-        "employee_id": "EMP018",
-        "file_name": "HR/employee_offer.docx",
-        "scanner_risk_score": 75,
-        "anomaly_risk_score": 90,
-        "final_risk_score": 84,
-        "severity": "CRITICAL",
-        "risk_score": 84,
-        "risk_status": "ANOMALY",
-        "action": "EXPORT",
-        "location": "VPN",
-        "device": "Managed",
-        "file_sensitivity": "HIGH",
-        "login_hour": 1,
-        "files_accessed": 262,
-        "reasons": [
-          "After-hours login",
-          "VPN access",
-          "High volume file access",
-          "ML anomaly detected"
-        ],
-        "scanner_findings": [
-          {
-            "type": "EMAIL",
-            "value": "[REDACTED]",
-            "risk": "MEDIUM"
-          },
-          {
-            "type": "PASSWORD_EXPOSURE",
-            "value": "[REDACTED]",
-            "risk": "CRITICAL",
-            "reason": "Plaintext password detected in file"
-          }
-        ]
-      },
-      {
-        "employee_id": "EMP085",
+        "employee_id": "EMP084",
         "file_name": "salary.txt",
         "scanner_risk_score": 60,
         "anomaly_risk_score": 100,
@@ -449,14 +400,88 @@
         "severity": "CRITICAL",
         "risk_score": 84,
         "risk_status": "ANOMALY",
-        "action": "READ",
+        "anomaly_score": 3.821039,
+        "anomaly_model": "local_outlier_factor",
+        "anomaly_threshold": -0.0504049858,
+        "action": "DOWNLOAD",
         "location": "VPN",
-        "device": "Managed",
+        "device": "Personal",
         "file_sensitivity": "CRITICAL",
-        "login_hour": 1,
-        "files_accessed": 165,
+        "login_hour": 5,
+        "files_accessed": 332,
         "reasons": [
           "After-hours login",
+          "Personal device",
+          "VPN access",
+          "High volume file access",
+          "Critical file accessed",
+          "ML anomaly detected"
+        ],
+        "scanner_findings": [
+          {
+            "type": "PASSWORD_EXPOSURE",
+            "value": "[REDACTED]",
+            "risk": "CRITICAL",
+            "reason": "Plaintext password detected in file"
+          }
+        ]
+      },
+      {
+        "employee_id": "EMP077",
+        "file_name": "salary.txt",
+        "scanner_risk_score": 60,
+        "anomaly_risk_score": 100,
+        "final_risk_score": 84,
+        "severity": "CRITICAL",
+        "risk_score": 84,
+        "risk_status": "ANOMALY",
+        "anomaly_score": 3.886269,
+        "anomaly_model": "local_outlier_factor",
+        "anomaly_threshold": -0.0504049858,
+        "action": "EXPORT",
+        "location": "VPN",
+        "device": "Personal",
+        "file_sensitivity": "CRITICAL",
+        "login_hour": 2,
+        "files_accessed": 398,
+        "reasons": [
+          "After-hours login",
+          "Personal device",
+          "VPN access",
+          "High volume file access",
+          "Critical file accessed",
+          "ML anomaly detected"
+        ],
+        "scanner_findings": [
+          {
+            "type": "PASSWORD_EXPOSURE",
+            "value": "[REDACTED]",
+            "risk": "CRITICAL",
+            "reason": "Plaintext password detected in file"
+          }
+        ]
+      },
+      {
+        "employee_id": "EMP039",
+        "file_name": "salary.txt",
+        "scanner_risk_score": 60,
+        "anomaly_risk_score": 100,
+        "final_risk_score": 84,
+        "severity": "CRITICAL",
+        "risk_score": 84,
+        "risk_status": "ANOMALY",
+        "anomaly_score": 1.743413,
+        "anomaly_model": "local_outlier_factor",
+        "anomaly_threshold": -0.0504049858,
+        "action": "DOWNLOAD",
+        "location": "VPN",
+        "device": "Personal",
+        "file_sensitivity": "CRITICAL",
+        "login_hour": 1,
+        "files_accessed": 263,
+        "reasons": [
+          "After-hours login",
+          "Personal device",
           "VPN access",
           "High volume file access",
           "Critical file accessed",
@@ -473,28 +498,69 @@
       }
     ],
     "severity_counts": {
-      "CRITICAL": 69,
-      "HIGH": 257,
-      "MEDIUM": 777,
-      "LOW": 18560
+      "CRITICAL": 23,
+      "HIGH": 120,
+      "MEDIUM": 585,
+      "LOW": 18935
     },
     "risk_status_counts": {
-      "ANOMALY": 984,
-      "NORMAL": 18679
+      "ANOMALY": 297,
+      "NORMAL": 19366
     },
     "risk_score_bins": {
-      "0-9": 8417,
-      "10-19": 2148,
-      "20-29": 5188,
-      "30-39": 2807,
-      "40-49": 393,
-      "50-59": 384,
-      "60-69": 230,
-      "70-79": 27,
-      "80-89": 63,
+      "0-9": 8335,
+      "10-19": 2298,
+      "20-29": 5339,
+      "30-39": 2963,
+      "40-49": 502,
+      "50-59": 83,
+      "60-69": 112,
+      "70-79": 8,
+      "80-89": 17,
       "90-100": 6
     },
-    "critical_users": 24
+    "critical_users": 20,
+    "model_info": {
+      "model_name": "local_outlier_factor",
+      "feature_set": "behavioral_dept",
+      "threshold": -0.05040498584591746,
+      "artifact_version": "2.0",
+      "feature_version": "causal_v1",
+      "train_end_date": "2026-11-23",
+      "trained_at": "2026-12-28 22:08:12",
+      "validation_metrics": {
+        "threshold": -0.050405,
+        "precision": 0.6182,
+        "recall": 0.7083,
+        "f1": 0.6602,
+        "pr_auc": 0.6084,
+        "alerts_total": 55,
+        "alerts_per_day": 3.0556,
+        "confusion_matrix": {
+          "tn": 4241,
+          "fp": 21,
+          "fn": 14,
+          "tp": 34
+        },
+        "alert_cap_met": true
+      },
+      "test_metrics": {
+        "threshold": -0.050405,
+        "precision": 0.7,
+        "recall": 0.7143,
+        "f1": 0.7071,
+        "pr_auc": 0.6553,
+        "alerts_total": 50,
+        "alerts_per_day": 2.7778,
+        "confusion_matrix": {
+          "tn": 3674,
+          "fp": 15,
+          "fn": 14,
+          "tp": 35
+        }
+      },
+      "evaluation_notice": "Dashboard counts across all dates are operational risk indicators, NOT evaluation results. Reported metrics are from the held-out chronological test period only."
+    }
   },
   "security_score": 55
 }

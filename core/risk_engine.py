@@ -126,6 +126,9 @@ def create_risk_event(
 
         "risk_score": unified["final_risk_score"],
         "risk_status": anomaly_report.get("risk_status", "NORMAL"),
+        "anomaly_score": anomaly_report.get("anomaly_score"),
+        "anomaly_model": anomaly_report.get("anomaly_model"),
+        "anomaly_threshold": anomaly_report.get("anomaly_threshold"),
         "action": anomaly_report.get("action", "UNKNOWN"),
         "location": anomaly_report.get("location", "UNKNOWN"),
         "device": anomaly_report.get("device", "UNKNOWN"),
