@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Any
 
 import pandas as pd
@@ -81,14 +80,6 @@ def load_dashboard_data() -> DashboardData:
         risk_score_bins={str(k): int(v) for k, v in insider_risk.get("risk_score_bins", {}).items()},
         critical_users=int(insider_risk.get("critical_users", 0)),
     )
-
-
-def get_data_security_findings() -> pd.DataFrame:
-    return load_dashboard_data().high_risk_files
-
-
-def get_insider_risk_users() -> pd.DataFrame:
-    return load_dashboard_data().risky_users
 
 
 def get_security_score() -> int:

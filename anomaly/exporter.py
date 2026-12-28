@@ -1,6 +1,3 @@
-from datetime import datetime
-from typing import Any
-
 from config import REPORTS_DIR
 from logger import logger
 

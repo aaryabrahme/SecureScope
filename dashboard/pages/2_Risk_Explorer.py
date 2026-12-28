@@ -4,48 +4,6 @@ from components import empty_state, risk_table, status_badge
 from theme import page_header, premium_divider, section_header, setup_page, sidebar
 from utils import available_columns, load_dashboard_data
 
-def generate_risk_factors(event) -> list[str]:
-
-    factors = []
-
-    if event.get("severity") in ["CRITICAL", "HIGH"]:
-        factors.append("🚨 High severity event")
-
-    if event.get("file_sensitivity") == "CRITICAL":
-        factors.append("🔐 Critical file accessed")
-
-    if event.get("location") in ["Remote", "VPN"]:
-        factors.append("🌐 Remote access")
-
-    if event.get("device") == "Personal":
-        factors.append("💻 Personal device")
-
-    if event.get("login_hour") is not None:
-
-        try:
-            hour = int(event.get("login_hour"))
-
-            if hour < 6 or hour > 22:
-                factors.append("🌙 Unusual login time")
-
-        except (TypeError, ValueError):
-            pass
-
-    if event.get("files_accessed"):
-
-        try:
-            if int(event.get("files_accessed")) > 100:
-                factors.append("📂 Large file activity")
-
-        except (TypeError, ValueError):
-            pass
-
-
-    if not factors:
-        factors.append("No abnormal indicators detected")
-
-    return factors
-
 def format_reasons(reasons) -> list[str]:
     if isinstance(reasons, list):
         return [str(reason) for reason in reasons]

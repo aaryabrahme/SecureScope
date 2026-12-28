@@ -58,41 +58,6 @@ LOW_RISK = LOW
 
 
 # =====================================
-# Machine Learning Constants
-# =====================================
-
-ISOLATION_ESTIMATORS = 100
-
-ANOMALY_CONTAMINATION = 0.05
-
-RANDOM_STATE = 42
-
-
-
-# =====================================
-# Anomaly Labels
-# =====================================
-
-ANOMALY = "ANOMALY"
-
-NORMAL = "NORMAL"
-
-
-
-# =====================================
-# Scanner Configuration
-# =====================================
-
-SUPPORTED_FILE_EXTENSIONS = {
-    ".txt",
-    ".csv",
-    ".pdf",
-    ".docx",
-}
-
-
-
-# =====================================
 # Scanner Risk Weights
 # =====================================
 
@@ -104,12 +69,9 @@ RISK_WEIGHTS = {
 }
 
 
-# Backward-compatible name
-SCANNER_RISK_WEIGHTS = RISK_WEIGHTS
-
-# ==========================
+# =====================================
 # Secret Detection
-# ==========================
+# =====================================
 
 # Minimum length of a string before entropy analysis
 

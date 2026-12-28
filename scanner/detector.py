@@ -1,5 +1,4 @@
 from typing import Any
-import re
 
 from logger import logger
 from scanner.regex_patterns import PATTERNS
