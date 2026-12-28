@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Any
 
 import pandas as pd
@@ -22,6 +21,10 @@ class DashboardData:
     high_risk_files: pd.DataFrame
     critical_files: pd.DataFrame
     risk_trend: pd.DataFrame
+    severity_counts: dict[str, int]
+    risk_status_counts: dict[str, int]
+    risk_score_bins: dict[str, int]
+    critical_users: int
 
     @property
     def generated_at(self) -> str:
@@ -72,15 +75,11 @@ def load_dashboard_data() -> DashboardData:
         high_risk_files=pd.DataFrame(data_security.get("high_risk_files", [])),
         critical_files=pd.DataFrame(data_security.get("critical_files", [])),
         risk_trend=pd.DataFrame(report.get("risk_trend", [])),
+        severity_counts={str(k): int(v) for k, v in insider_risk.get("severity_counts", {}).items()},
+        risk_status_counts={str(k): int(v) for k, v in insider_risk.get("risk_status_counts", {}).items()},
+        risk_score_bins={str(k): int(v) for k, v in insider_risk.get("risk_score_bins", {}).items()},
+        critical_users=int(insider_risk.get("critical_users", 0)),
     )
-
-
-def get_data_security_findings() -> pd.DataFrame:
-    return load_dashboard_data().high_risk_files
-
-
-def get_insider_risk_users() -> pd.DataFrame:
-    return load_dashboard_data().risky_users
 
 
 def get_security_score() -> int:
@@ -106,7 +105,7 @@ def get_insider_risk_summary() -> dict[str, int]:
     return {
         "events_analyzed": data.summary["events_analyzed"],
         "anomalies_detected": data.summary["anomalies_detected"],
-        "critical_users": count_severity(data.risky_users, "CRITICAL"),
+        "critical_users": data.critical_users,
         "highest_risk_score": highest_risk_score,
     }
 

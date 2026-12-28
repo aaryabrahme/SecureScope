@@ -24,3 +24,39 @@ def test_dashboard_data_parses_minimal_unified_report(tmp_path, monkeypatch):
 
     assert data.security_score == 75
     assert data.risky_users.iloc[0]["employee_id"] == "EMP001"
+    assert data.severity_counts == {}
+    assert data.risk_status_counts == {}
+    assert data.risk_score_bins == {}
+    assert data.critical_users == 0
+
+
+def test_dashboard_data_parses_all_event_distributions(tmp_path, monkeypatch):
+    report_path = tmp_path / "security_report.json"
+    report_path.write_text(
+        json.dumps(
+            {
+                "generated_at": "2026-12-23 12:00:00",
+                "summary": {"files_scanned": 1, "sensitive_findings": 0, "high_risk_files": 0, "events_analyzed": 100, "anomalies_detected": 5},
+                "data_security": {"high_risk_files": [], "critical_files": []},
+                "insider_risk": {
+                    "top_risky_users": [{"employee_id": "EMP001", "risk_score": 90}],
+                    "severity_counts": {"CRITICAL": 2, "HIGH": 8, "MEDIUM": 10, "LOW": 80},
+                    "risk_status_counts": {"ANOMALY": 5, "NORMAL": 95},
+                    "risk_score_bins": {"0-9": 40, "90-100": 2},
+                    "critical_users": 4,
+                },
+                "security_score": 90,
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(utils, "REPORT_PATH", report_path)
+    utils._read_report.clear()
+
+    data = utils.load_dashboard_data()
+
+    assert data.severity_counts == {"CRITICAL": 2, "HIGH": 8, "MEDIUM": 10, "LOW": 80}
+    assert data.risk_status_counts == {"ANOMALY": 5, "NORMAL": 95}
+    assert data.risk_score_bins == {"0-9": 40, "90-100": 2}
+    assert data.critical_users == 4
+    assert utils.get_insider_risk_summary()["critical_users"] == 4

@@ -4,12 +4,22 @@ from typing import Any
 from logger import logger
 
 from scanner.detector import detect_sensitive_data
+from scanner.masking import mask_finding
 from scanner.readers import read_file
 from scanner.risk import calculate_risk
 from scanner.secret_detector import detect_high_entropy_strings
 
 
-def scan_file(file_path: Path) -> dict[str, Any]:
+def _relative_file_name(file_path: Path, root_dir: Path | None) -> str:
+    if root_dir is not None:
+        try:
+            return file_path.resolve().relative_to(root_dir.resolve()).as_posix()
+        except ValueError:
+            pass
+    return file_path.name
+
+
+def scan_file(file_path: Path, root_dir: Path | None = None) -> dict[str, Any]:
     """
     Scan a single file for sensitive information and secrets.
 
@@ -23,14 +33,16 @@ def scan_file(file_path: Path) -> dict[str, Any]:
         Dictionary containing scan results.
     """
 
-    logger.info("Scanning file: %s", file_path.name)
+    rel_path = _relative_file_name(file_path, root_dir)
+    logger.info("Scanning file: %s", rel_path)
 
     file_text = read_file(file_path)
 
     if not file_text:
         return {
-            "file_name": file_path.name,
-            "file": file_path.name,
+            "file_name": rel_path,
+            "file": rel_path,
+            "relative_path": rel_path,
             "path": str(file_path),
             "findings": [],
             "risk_score": 0,
@@ -52,19 +64,21 @@ def scan_file(file_path: Path) -> dict[str, Any]:
     findings.extend(secret_findings)
 
     score, level = calculate_risk(findings)
+    masked_findings = [mask_finding(finding) for finding in findings]
 
     logger.info(
         "Completed scan for %s | Findings: %d | Score: %d",
-        file_path.name,
+        rel_path,
         len(findings),
         score,
     )
 
     return {
-        "file_name": file_path.name,
-        "file": file_path.name,
+        "file_name": rel_path,
+        "file": rel_path,
+        "relative_path": rel_path,
         "path": str(file_path),
-        "findings": findings,
+        "findings": masked_findings,
         "risk_score": score,
         "risk_level": level,
     }

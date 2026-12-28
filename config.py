@@ -76,17 +76,6 @@ SCANNER_REPORTS_DIR = (
 )
 
 
-ANOMALY_REPORTS_DIR = (
-    REPORTS_DIR /
-    "anomaly"
-)
-
-
-MODEL_REPORTS_DIR = (
-    REPORTS_DIR /
-    "model"
-)
-
 SCANNER_LATEST_REPORT = SCANNER_REPORTS_DIR / "latest" / "scan_report.json"
 ANOMALY_LATEST_REPORT = REPORTS_DIR / "latest" / "insider_risk.json"
 UNIFIED_REPORTS_DIR = REPORTS_DIR / "unified"
@@ -138,5 +127,3 @@ ANOMALY_CONTAMINATION = 0.05
 
 ISOLATION_ESTIMATORS = 100
 
-
-RANDOM_STATE = 42

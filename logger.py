@@ -2,6 +2,14 @@ import logging
 from logging.handlers import RotatingFileHandler
 
 from config import LOG_FILE
+from scanner.masking import redact_text
+
+
+class RedactingFormatter(logging.Formatter):
+    """Formatter that redacts detected sensitive patterns before output."""
+
+    def format(self, record: logging.LogRecord) -> str:
+        return redact_text(super().format(record))
 
 
 def setup_logger() -> logging.Logger:
@@ -23,7 +31,7 @@ def setup_logger() -> logging.Logger:
         return logger
 
 
-    formatter = logging.Formatter(
+    formatter = RedactingFormatter(
         "%(asctime)s | %(levelname)s | %(name)s | %(message)s",
         datefmt="%Y-%m-%d %H:%M:%S",
     )

@@ -2,26 +2,27 @@
     {
         "file_name": "employees.csv",
         "file": "employees.csv",
+        "relative_path": "employees.csv",
         "path": "C:\\Aarya\\SecureScope\\sample_data\\employees.csv",
         "findings": [
             {
                 "type": "EMAIL",
-                "value": "rahul@gmail.com",
+                "value": "[REDACTED]",
                 "risk": "MEDIUM"
             },
             {
                 "type": "EMAIL",
-                "value": "priya@gmail.com",
+                "value": "[REDACTED]",
                 "risk": "MEDIUM"
             },
             {
                 "type": "PHONE",
-                "value": "9876543210",
+                "value": "[REDACTED]",
                 "risk": "MEDIUM"
             },
             {
                 "type": "PHONE",
-                "value": "8765432109",
+                "value": "[REDACTED]",
                 "risk": "MEDIUM"
             }
         ],
@@ -29,18 +30,19 @@
         "risk_level": "HIGH"
     },
     {
-        "file_name": "employee_offer.docx",
-        "file": "employee_offer.docx",
+        "file_name": "HR/employee_offer.docx",
+        "file": "HR/employee_offer.docx",
+        "relative_path": "HR/employee_offer.docx",
         "path": "C:\\Aarya\\SecureScope\\sample_data\\HR\\employee_offer.docx",
         "findings": [
             {
                 "type": "EMAIL",
-                "value": "aarya@example.com",
+                "value": "[REDACTED]",
                 "risk": "MEDIUM"
             },
             {
                 "type": "PASSWORD_EXPOSURE",
-                "value": "admin123",
+                "value": "[REDACTED]",
                 "risk": "CRITICAL",
                 "reason": "Plaintext password detected in file"
             }
@@ -49,8 +51,9 @@
         "risk_level": "HIGH"
     },
     {
-        "file_name": "passwords.txt",
-        "file": "passwords.txt",
+        "file_name": "HR/passwords.txt",
+        "file": "HR/passwords.txt",
+        "relative_path": "HR/passwords.txt",
         "path": "C:\\Aarya\\SecureScope\\sample_data\\HR\\passwords.txt",
         "findings": [],
         "risk_score": 0,
@@ -59,11 +62,12 @@
     {
         "file_name": "report.pdf",
         "file": "report.pdf",
+        "relative_path": "report.pdf",
         "path": "C:\\Aarya\\SecureScope\\sample_data\\report.pdf",
         "findings": [
             {
                 "type": "EMAIL",
-                "value": "john@example.com",
+                "value": "[REDACTED]",
                 "risk": "MEDIUM"
             }
         ],
@@ -73,11 +77,12 @@
     {
         "file_name": "salary.txt",
         "file": "salary.txt",
+        "relative_path": "salary.txt",
         "path": "C:\\Aarya\\SecureScope\\sample_data\\salary.txt",
         "findings": [
             {
                 "type": "PASSWORD_EXPOSURE",
-                "value": "admin123",
+                "value": "[REDACTED]",
                 "risk": "CRITICAL",
                 "reason": "Plaintext password detected in file"
             }
@@ -88,15 +93,23 @@
     {
         "file_name": "secrets.txt",
         "file": "secrets.txt",
+        "relative_path": "secrets.txt",
         "path": "C:\\Aarya\\SecureScope\\sample_data\\secrets.txt",
         "findings": [
             {
                 "type": "EMAIL",
-                "value": "admin@gmail.com",
+                "value": "[REDACTED]",
                 "risk": "MEDIUM"
+            },
+            {
+                "type": "HIGH_ENTROPY_SECRET",
+                "value": "[REDACTED]",
+                "entropy": 4.19,
+                "reason": "String contains high randomness and may represent a secret token",
+                "risk": "HIGH"
             }
         ],
-        "risk_score": 15,
-        "risk_level": "LOW"
+        "risk_score": 50,
+        "risk_level": "MEDIUM"
     }
 ]

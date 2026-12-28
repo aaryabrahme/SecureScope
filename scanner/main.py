@@ -47,7 +47,7 @@ def main() -> None:
 
     for file_path in files:
 
-        report = scan_file(file_path)
+        report = scan_file(file_path, root_dir=SAMPLE_DATA_DIR)
 
         all_reports.append(report)
 

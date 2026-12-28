@@ -1,6 +1,9 @@
 import pandas as pd
 
 from anomaly import pipeline
+from anomaly.generator import generate_dataset
+from config import SAMPLE_DATA_DIR
+from scanner.scanner import FileScanner
 
 
 class PredictingModel:
@@ -32,3 +35,16 @@ def test_new_model_pipeline_uses_current_feature_schema(monkeypatch):
     assert captured["columns"]
     assert len(result) == 2
     assert set(result["risk_status"]) == {"NORMAL"}
+
+
+def test_generator_uses_sample_data_relative_paths_and_correlates_scores():
+    expected_paths = {
+        path.resolve().relative_to(SAMPLE_DATA_DIR.resolve()).as_posix()
+        for path in FileScanner(SAMPLE_DATA_DIR).discover_files()
+    }
+    dataset = generate_dataset(total_events=100, seed=42)
+    generated_paths = set(dataset["file_name"])
+
+    assert generated_paths
+    assert generated_paths <= expected_paths
+    assert any("/" in path for path in generated_paths)

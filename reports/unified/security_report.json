@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "project": "SecureScope",
-  "generated_at": "2026-07-29 14:43:42",
+  "generated_at": "2026-12-23 12:17:25",
   "data_notice": "Scanner findings and anomaly results are local demo analysis outputs; anomaly status is not confirmation of malicious activity.",
   "summary": {
     "files_scanned": 6,
-    "sensitive_findings": 9,
+    "sensitive_findings": 10,
     "high_risk_files": 3,
     "events_analyzed": 1000,
     "anomalies_detected": 50
@@ -15,26 +15,27 @@
       {
         "file_name": "employees.csv",
         "file": "employees.csv",
+        "relative_path": "employees.csv",
         "path": "C:\\Aarya\\SecureScope\\sample_data\\employees.csv",
         "findings": [
           {
             "type": "EMAIL",
-            "value": "rahul@gmail.com",
+            "value": "[REDACTED]",
             "risk": "MEDIUM"
           },
           {
             "type": "EMAIL",
-            "value": "priya@gmail.com",
+            "value": "[REDACTED]",
             "risk": "MEDIUM"
           },
           {
             "type": "PHONE",
-            "value": "9876543210",
+            "value": "[REDACTED]",
             "risk": "MEDIUM"
           },
           {
             "type": "PHONE",
-            "value": "8765432109",
+            "value": "[REDACTED]",
             "risk": "MEDIUM"
           }
         ],
@@ -42,18 +43,19 @@
         "risk_level": "HIGH"
       },
       {
-        "file_name": "employee_offer.docx",
-        "file": "employee_offer.docx",
+        "file_name": "HR/employee_offer.docx",
+        "file": "HR/employee_offer.docx",
+        "relative_path": "HR/employee_offer.docx",
         "path": "C:\\Aarya\\SecureScope\\sample_data\\HR\\employee_offer.docx",
         "findings": [
           {
             "type": "EMAIL",
-            "value": "aarya@example.com",
+            "value": "[REDACTED]",
             "risk": "MEDIUM"
           },
           {
             "type": "PASSWORD_EXPOSURE",
-            "value": "admin123",
+            "value": "[REDACTED]",
             "risk": "CRITICAL",
             "reason": "Plaintext password detected in file"
           }
@@ -64,11 +66,12 @@
       {
         "file_name": "salary.txt",
         "file": "salary.txt",
+        "relative_path": "salary.txt",
         "path": "C:\\Aarya\\SecureScope\\sample_data\\salary.txt",
         "findings": [
           {
             "type": "PASSWORD_EXPOSURE",
-            "value": "admin123",
+            "value": "[REDACTED]",
             "risk": "CRITICAL",
             "reason": "Plaintext password detected in file"
           }
@@ -79,18 +82,19 @@
     ],
     "critical_files": [
       {
-        "file_name": "employee_offer.docx",
-        "file": "employee_offer.docx",
+        "file_name": "HR/employee_offer.docx",
+        "file": "HR/employee_offer.docx",
+        "relative_path": "HR/employee_offer.docx",
         "path": "C:\\Aarya\\SecureScope\\sample_data\\HR\\employee_offer.docx",
         "findings": [
           {
             "type": "EMAIL",
-            "value": "aarya@example.com",
+            "value": "[REDACTED]",
             "risk": "MEDIUM"
           },
           {
             "type": "PASSWORD_EXPOSURE",
-            "value": "admin123",
+            "value": "[REDACTED]",
             "risk": "CRITICAL",
             "reason": "Plaintext password detected in file"
           }
@@ -101,11 +105,12 @@
       {
         "file_name": "salary.txt",
         "file": "salary.txt",
+        "relative_path": "salary.txt",
         "path": "C:\\Aarya\\SecureScope\\sample_data\\salary.txt",
         "findings": [
           {
             "type": "PASSWORD_EXPOSURE",
-            "value": "admin123",
+            "value": "[REDACTED]",
             "risk": "CRITICAL",
             "reason": "Plaintext password detected in file"
           }
@@ -118,20 +123,20 @@
   "insider_risk": {
     "top_risky_users": [
       {
-        "employee_id": "EMP163",
-        "file_name": "finance_report.xlsx",
-        "scanner_risk_score": 0,
+        "employee_id": "EMP195",
+        "file_name": "HR/employee_offer.docx",
+        "scanner_risk_score": 75,
         "anomaly_risk_score": 100,
-        "final_risk_score": 60,
-        "severity": "HIGH",
-        "risk_score": 60,
+        "final_risk_score": 90,
+        "severity": "CRITICAL",
+        "risk_score": 90,
         "risk_status": "ANOMALY",
         "action": "DOWNLOAD",
         "location": "VPN",
         "device": "Personal",
         "file_sensitivity": "HIGH",
         "login_hour": 5,
-        "files_accessed": 489,
+        "files_accessed": 372,
         "reasons": [
           "After-hours login",
           "Personal device",
@@ -139,96 +144,35 @@
           "High volume file access",
           "ML anomaly detected"
         ],
-        "scanner_findings": []
+        "scanner_findings": [
+          {
+            "type": "EMAIL",
+            "value": "[REDACTED]",
+            "risk": "MEDIUM"
+          },
+          {
+            "type": "PASSWORD_EXPOSURE",
+            "value": "[REDACTED]",
+            "risk": "CRITICAL",
+            "reason": "Plaintext password detected in file"
+          }
+        ]
       },
       {
-        "employee_id": "EMP244",
-        "file_name": "salary.xlsx",
-        "scanner_risk_score": 0,
+        "employee_id": "EMP285",
+        "file_name": "HR/employee_offer.docx",
+        "scanner_risk_score": 75,
         "anomaly_risk_score": 100,
-        "final_risk_score": 60,
-        "severity": "HIGH",
-        "risk_score": 60,
+        "final_risk_score": 90,
+        "severity": "CRITICAL",
+        "risk_score": 90,
         "risk_status": "ANOMALY",
-        "action": "DOWNLOAD",
-        "location": "VPN",
-        "device": "Managed",
-        "file_sensitivity": "CRITICAL",
-        "login_hour": 1,
-        "files_accessed": 363,
-        "reasons": [
-          "After-hours login",
-          "VPN access",
-          "High volume file access",
-          "Critical file accessed",
-          "ML anomaly detected"
-        ],
-        "scanner_findings": []
-      },
-      {
-        "employee_id": "EMP441",
-        "file_name": "salary.xlsx",
-        "scanner_risk_score": 0,
-        "anomaly_risk_score": 100,
-        "final_risk_score": 60,
-        "severity": "HIGH",
-        "risk_score": 60,
-        "risk_status": "ANOMALY",
-        "action": "UPLOAD",
-        "location": "VPN",
-        "device": "Personal",
-        "file_sensitivity": "CRITICAL",
-        "login_hour": 2,
-        "files_accessed": 351,
-        "reasons": [
-          "After-hours login",
-          "Personal device",
-          "VPN access",
-          "High volume file access",
-          "Critical file accessed",
-          "ML anomaly detected"
-        ],
-        "scanner_findings": []
-      },
-      {
-        "employee_id": "EMP068",
-        "file_name": "payroll.xlsx",
-        "scanner_risk_score": 0,
-        "anomaly_risk_score": 100,
-        "final_risk_score": 60,
-        "severity": "HIGH",
-        "risk_score": 60,
-        "risk_status": "ANOMALY",
-        "action": "DOWNLOAD",
-        "location": "Remote",
-        "device": "Personal",
-        "file_sensitivity": "CRITICAL",
-        "login_hour": 4,
-        "files_accessed": 207,
-        "reasons": [
-          "After-hours login",
-          "Personal device",
-          "High volume file access",
-          "Critical file accessed",
-          "ML anomaly detected"
-        ],
-        "scanner_findings": []
-      },
-      {
-        "employee_id": "EMP257",
-        "file_name": "finance_report.xlsx",
-        "scanner_risk_score": 0,
-        "anomaly_risk_score": 100,
-        "final_risk_score": 60,
-        "severity": "HIGH",
-        "risk_score": 60,
-        "risk_status": "ANOMALY",
-        "action": "DOWNLOAD",
+        "action": "DELETE",
         "location": "VPN",
         "device": "Personal",
         "file_sensitivity": "HIGH",
-        "login_hour": 2,
-        "files_accessed": 169,
+        "login_hour": 3,
+        "files_accessed": 297,
         "reasons": [
           "After-hours login",
           "Personal device",
@@ -236,72 +180,35 @@
           "High volume file access",
           "ML anomaly detected"
         ],
-        "scanner_findings": []
+        "scanner_findings": [
+          {
+            "type": "EMAIL",
+            "value": "[REDACTED]",
+            "risk": "MEDIUM"
+          },
+          {
+            "type": "PASSWORD_EXPOSURE",
+            "value": "[REDACTED]",
+            "risk": "CRITICAL",
+            "reason": "Plaintext password detected in file"
+          }
+        ]
       },
       {
-        "employee_id": "EMP019",
-        "file_name": "salary.xlsx",
-        "scanner_risk_score": 0,
+        "employee_id": "EMP069",
+        "file_name": "HR/employee_offer.docx",
+        "scanner_risk_score": 75,
         "anomaly_risk_score": 100,
-        "final_risk_score": 60,
-        "severity": "HIGH",
-        "risk_score": 60,
+        "final_risk_score": 90,
+        "severity": "CRITICAL",
+        "risk_score": 90,
         "risk_status": "ANOMALY",
-        "action": "EXPORT",
-        "location": "VPN",
-        "device": "Personal",
-        "file_sensitivity": "CRITICAL",
-        "login_hour": 5,
-        "files_accessed": 438,
-        "reasons": [
-          "After-hours login",
-          "Personal device",
-          "VPN access",
-          "High volume file access",
-          "Critical file accessed",
-          "ML anomaly detected"
-        ],
-        "scanner_findings": []
-      },
-      {
-        "employee_id": "EMP374",
-        "file_name": "salary.xlsx",
-        "scanner_risk_score": 0,
-        "anomaly_risk_score": 100,
-        "final_risk_score": 60,
-        "severity": "HIGH",
-        "risk_score": 60,
-        "risk_status": "ANOMALY",
-        "action": "DOWNLOAD",
-        "location": "Remote",
-        "device": "Personal",
-        "file_sensitivity": "CRITICAL",
-        "login_hour": 5,
-        "files_accessed": 293,
-        "reasons": [
-          "After-hours login",
-          "Personal device",
-          "High volume file access",
-          "Critical file accessed",
-          "ML anomaly detected"
-        ],
-        "scanner_findings": []
-      },
-      {
-        "employee_id": "EMP415",
-        "file_name": "finance_report.xlsx",
-        "scanner_risk_score": 0,
-        "anomaly_risk_score": 100,
-        "final_risk_score": 60,
-        "severity": "HIGH",
-        "risk_score": 60,
-        "risk_status": "ANOMALY",
-        "action": "DOWNLOAD",
+        "action": "WRITE",
         "location": "VPN",
         "device": "Personal",
         "file_sensitivity": "HIGH",
         "login_hour": 0,
-        "files_accessed": 299,
+        "files_accessed": 399,
         "reasons": [
           "After-hours login",
           "Personal device",
@@ -309,21 +216,190 @@
           "High volume file access",
           "ML anomaly detected"
         ],
-        "scanner_findings": []
+        "scanner_findings": [
+          {
+            "type": "EMAIL",
+            "value": "[REDACTED]",
+            "risk": "MEDIUM"
+          },
+          {
+            "type": "PASSWORD_EXPOSURE",
+            "value": "[REDACTED]",
+            "risk": "CRITICAL",
+            "reason": "Plaintext password detected in file"
+          }
+        ]
       },
       {
-        "employee_id": "EMP363",
-        "file_name": "salary.xlsx",
-        "scanner_risk_score": 0,
+        "employee_id": "EMP148",
+        "file_name": "employees.csv",
+        "scanner_risk_score": 60,
         "anomaly_risk_score": 100,
-        "final_risk_score": 60,
-        "severity": "HIGH",
-        "risk_score": 60,
+        "final_risk_score": 84,
+        "severity": "CRITICAL",
+        "risk_score": 84,
+        "risk_status": "ANOMALY",
+        "action": "DOWNLOAD",
+        "location": "VPN",
+        "device": "Personal",
+        "file_sensitivity": "HIGH",
+        "login_hour": 3,
+        "files_accessed": 171,
+        "reasons": [
+          "After-hours login",
+          "Personal device",
+          "VPN access",
+          "High volume file access",
+          "ML anomaly detected"
+        ],
+        "scanner_findings": [
+          {
+            "type": "EMAIL",
+            "value": "[REDACTED]",
+            "risk": "MEDIUM"
+          },
+          {
+            "type": "EMAIL",
+            "value": "[REDACTED]",
+            "risk": "MEDIUM"
+          },
+          {
+            "type": "PHONE",
+            "value": "[REDACTED]",
+            "risk": "MEDIUM"
+          },
+          {
+            "type": "PHONE",
+            "value": "[REDACTED]",
+            "risk": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "employee_id": "EMP158",
+        "file_name": "HR/employee_offer.docx",
+        "scanner_risk_score": 75,
+        "anomaly_risk_score": 90,
+        "final_risk_score": 84,
+        "severity": "CRITICAL",
+        "risk_score": 84,
+        "risk_status": "ANOMALY",
+        "action": "WRITE",
+        "location": "VPN",
+        "device": "Managed",
+        "file_sensitivity": "HIGH",
+        "login_hour": 3,
+        "files_accessed": 344,
+        "reasons": [
+          "After-hours login",
+          "VPN access",
+          "High volume file access",
+          "ML anomaly detected"
+        ],
+        "scanner_findings": [
+          {
+            "type": "EMAIL",
+            "value": "[REDACTED]",
+            "risk": "MEDIUM"
+          },
+          {
+            "type": "PASSWORD_EXPOSURE",
+            "value": "[REDACTED]",
+            "risk": "CRITICAL",
+            "reason": "Plaintext password detected in file"
+          }
+        ]
+      },
+      {
+        "employee_id": "EMP250",
+        "file_name": "salary.txt",
+        "scanner_risk_score": 60,
+        "anomaly_risk_score": 100,
+        "final_risk_score": 84,
+        "severity": "CRITICAL",
+        "risk_score": 84,
         "risk_status": "ANOMALY",
         "action": "WRITE",
         "location": "VPN",
         "device": "Personal",
         "file_sensitivity": "CRITICAL",
+        "login_hour": 0,
+        "files_accessed": 237,
+        "reasons": [
+          "After-hours login",
+          "Personal device",
+          "VPN access",
+          "High volume file access",
+          "Critical file accessed",
+          "ML anomaly detected"
+        ],
+        "scanner_findings": [
+          {
+            "type": "PASSWORD_EXPOSURE",
+            "value": "[REDACTED]",
+            "risk": "CRITICAL",
+            "reason": "Plaintext password detected in file"
+          }
+        ]
+      },
+      {
+        "employee_id": "EMP351",
+        "file_name": "employees.csv",
+        "scanner_risk_score": 60,
+        "anomaly_risk_score": 100,
+        "final_risk_score": 84,
+        "severity": "CRITICAL",
+        "risk_score": 84,
+        "risk_status": "ANOMALY",
+        "action": "DOWNLOAD",
+        "location": "VPN",
+        "device": "Personal",
+        "file_sensitivity": "HIGH",
+        "login_hour": 5,
+        "files_accessed": 325,
+        "reasons": [
+          "After-hours login",
+          "Personal device",
+          "VPN access",
+          "High volume file access",
+          "ML anomaly detected"
+        ],
+        "scanner_findings": [
+          {
+            "type": "EMAIL",
+            "value": "[REDACTED]",
+            "risk": "MEDIUM"
+          },
+          {
+            "type": "EMAIL",
+            "value": "[REDACTED]",
+            "risk": "MEDIUM"
+          },
+          {
+            "type": "PHONE",
+            "value": "[REDACTED]",
+            "risk": "MEDIUM"
+          },
+          {
+            "type": "PHONE",
+            "value": "[REDACTED]",
+            "risk": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "employee_id": "EMP363",
+        "file_name": "employees.csv",
+        "scanner_risk_score": 60,
+        "anomaly_risk_score": 100,
+        "final_risk_score": 84,
+        "severity": "CRITICAL",
+        "risk_score": 84,
+        "risk_status": "ANOMALY",
+        "action": "WRITE",
+        "location": "VPN",
+        "device": "Personal",
+        "file_sensitivity": "HIGH",
         "login_hour": 0,
         "files_accessed": 481,
         "reasons": [
@@ -331,36 +407,121 @@
           "Personal device",
           "VPN access",
           "High volume file access",
-          "Critical file accessed",
           "ML anomaly detected"
         ],
-        "scanner_findings": []
+        "scanner_findings": [
+          {
+            "type": "EMAIL",
+            "value": "[REDACTED]",
+            "risk": "MEDIUM"
+          },
+          {
+            "type": "EMAIL",
+            "value": "[REDACTED]",
+            "risk": "MEDIUM"
+          },
+          {
+            "type": "PHONE",
+            "value": "[REDACTED]",
+            "risk": "MEDIUM"
+          },
+          {
+            "type": "PHONE",
+            "value": "[REDACTED]",
+            "risk": "MEDIUM"
+          }
+        ]
       },
       {
-        "employee_id": "EMP470",
-        "file_name": "salary.xlsx",
-        "scanner_risk_score": 0,
-        "anomaly_risk_score": 100,
-        "final_risk_score": 60,
-        "severity": "HIGH",
-        "risk_score": 60,
+        "employee_id": "EMP374",
+        "file_name": "HR/employee_offer.docx",
+        "scanner_risk_score": 75,
+        "anomaly_risk_score": 90,
+        "final_risk_score": 84,
+        "severity": "CRITICAL",
+        "risk_score": 84,
         "risk_status": "ANOMALY",
         "action": "DOWNLOAD",
         "location": "Remote",
         "device": "Personal",
-        "file_sensitivity": "CRITICAL",
-        "login_hour": 4,
-        "files_accessed": 483,
+        "file_sensitivity": "HIGH",
+        "login_hour": 5,
+        "files_accessed": 293,
         "reasons": [
           "After-hours login",
           "Personal device",
           "High volume file access",
+          "ML anomaly detected"
+        ],
+        "scanner_findings": [
+          {
+            "type": "EMAIL",
+            "value": "[REDACTED]",
+            "risk": "MEDIUM"
+          },
+          {
+            "type": "PASSWORD_EXPOSURE",
+            "value": "[REDACTED]",
+            "risk": "CRITICAL",
+            "reason": "Plaintext password detected in file"
+          }
+        ]
+      },
+      {
+        "employee_id": "EMP500",
+        "file_name": "salary.txt",
+        "scanner_risk_score": 60,
+        "anomaly_risk_score": 100,
+        "final_risk_score": 84,
+        "severity": "CRITICAL",
+        "risk_score": 84,
+        "risk_status": "ANOMALY",
+        "action": "WRITE",
+        "location": "VPN",
+        "device": "Personal",
+        "file_sensitivity": "CRITICAL",
+        "login_hour": 1,
+        "files_accessed": 383,
+        "reasons": [
+          "After-hours login",
+          "Personal device",
+          "VPN access",
+          "High volume file access",
           "Critical file accessed",
           "ML anomaly detected"
         ],
-        "scanner_findings": []
+        "scanner_findings": [
+          {
+            "type": "PASSWORD_EXPOSURE",
+            "value": "[REDACTED]",
+            "risk": "CRITICAL",
+            "reason": "Plaintext password detected in file"
+          }
+        ]
       }
-    ]
+    ],
+    "severity_counts": {
+      "CRITICAL": 27,
+      "HIGH": 20,
+      "MEDIUM": 34,
+      "LOW": 919
+    },
+    "risk_status_counts": {
+      "ANOMALY": 50,
+      "NORMAL": 950
+    },
+    "risk_score_bins": {
+      "0-9": 277,
+      "10-19": 29,
+      "20-29": 283,
+      "30-39": 330,
+      "40-49": 19,
+      "50-59": 15,
+      "60-69": 9,
+      "70-79": 11,
+      "80-89": 24,
+      "90-100": 3
+    }
   },
   "security_score": 75
 }

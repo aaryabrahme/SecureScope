@@ -3,7 +3,7 @@ import streamlit as st
 from charts import anomaly_distribution_chart, risk_distribution_chart, risk_trend_chart, security_score_gauge, severity_chart
 from components import empty_state, metric_card, risk_table, status_badge
 from theme import page_header, premium_divider, section_header, setup_page, sidebar
-from utils import available_columns, count_severity, executive_recommendations, load_dashboard_data, score_status
+from utils import available_columns, executive_recommendations, load_dashboard_data, score_status
 
 
 setup_page()
@@ -56,19 +56,28 @@ with metrics[1]:
 with metrics[2]:
     metric_card("Top risky users", len(data.risky_users), "Included in the investigation queue", "warning", "USER")
 with metrics[3]:
-    metric_card("Critical users", count_severity(data.risky_users, "CRITICAL"), "In the priority event list", "danger", "HIGH")
+    metric_card("Critical users", data.critical_users, "Unique employees with critical events", "danger")
 
 premium_divider()
-section_header("Threat analytics", "Charts describe the priority-event list included in this unified-report snapshot.")
+section_header("Threat analytics", "Charts summarize all correlated events in this unified-report snapshot.")
 row_one = st.columns(2)
 with row_one[0]:
-    st.plotly_chart(severity_chart(data.risky_users), use_container_width=True)
+    if sum(data.severity_counts.values()) == 0:
+        empty_state("Severity distribution unavailable", "Regenerate the unified report to include counts across all correlated events.")
+    else:
+        st.plotly_chart(severity_chart(data.severity_counts), use_container_width=True)
 with row_one[1]:
-    st.plotly_chart(risk_distribution_chart(data.risky_users), use_container_width=True)
+    if sum(data.risk_score_bins.values()) == 0:
+        empty_state("Risk distribution unavailable", "Regenerate the unified report to include risk score bins across all correlated events.")
+    else:
+        st.plotly_chart(risk_distribution_chart(data.risk_score_bins), use_container_width=True)
 
 row_two = st.columns(2)
 with row_two[0]:
-    st.plotly_chart(anomaly_distribution_chart(data.risky_users), use_container_width=True)
+    if sum(data.risk_status_counts.values()) == 0:
+        empty_state("Anomaly distribution unavailable", "Regenerate the unified report to include anomaly counts across all correlated events.")
+    else:
+        st.plotly_chart(anomaly_distribution_chart(data.risk_status_counts), use_container_width=True)
 with row_two[1]:
     if data.risk_trend.empty:
         empty_state("Risk trend unavailable", "The current unified report is a snapshot. Add a risk_trend field to future reports to enable longitudinal posture analytics.")

@@ -19,3 +19,51 @@ def test_unified_report_uses_correlated_event_context(tmp_path):
     assert report["data_security"]["critical_files"][0]["file"] == "salary.txt"
     assert report["insider_risk"]["top_risky_users"][0]["scanner_risk_score"] == 60
     assert report["security_score"] == 95
+
+
+def test_unified_report_aggregates_all_correlated_events_not_top_ten(tmp_path):
+    scanner_path = tmp_path / "scanner.json"
+    anomaly_path = tmp_path / "anomaly.json"
+    events_path = tmp_path / "events.json"
+    output_path = tmp_path / "security_report.json"
+
+    events = [
+        {"employee_id": "EMP001", "risk_score": 100, "severity": "CRITICAL", "risk_status": "ANOMALY"},
+        {"employee_id": "EMP001", "risk_score": 90, "severity": "CRITICAL", "risk_status": "ANOMALY"},
+        {"employee_id": "EMP003", "risk_score": 89, "severity": "CRITICAL", "risk_status": "NORMAL"},
+        {"employee_id": "EMP004", "risk_score": 75, "severity": "HIGH", "risk_status": "ANOMALY"},
+        {"employee_id": "EMP005", "risk_score": 65, "severity": "HIGH", "risk_status": "NORMAL"},
+        {"employee_id": "EMP006", "risk_score": 55, "severity": "MEDIUM", "risk_status": "NORMAL"},
+        {"employee_id": "EMP007", "risk_score": 45, "severity": "MEDIUM", "risk_status": "NORMAL"},
+        {"employee_id": "EMP008", "risk_score": 35, "severity": "LOW", "risk_status": "NORMAL"},
+        {"employee_id": "EMP009", "risk_score": 25, "severity": "LOW", "risk_status": "NORMAL"},
+        {"employee_id": "EMP010", "risk_score": 10, "severity": "LOW", "risk_status": "NORMAL"},
+        {"employee_id": "EMP011", "risk_score": 9, "severity": "LOW", "risk_status": "NORMAL"},
+        {"employee_id": "EMP012", "risk_score": 0, "severity": "CRITICAL", "risk_status": "NORMAL"},
+    ]
+    scanner_path.write_text("[]", encoding="utf-8")
+    anomaly_path.write_text(json.dumps([{"employee_id": e["employee_id"]} for e in events]), encoding="utf-8")
+    events_path.write_text(json.dumps(events), encoding="utf-8")
+
+    create_security_report(scanner_path, anomaly_path, events_path, output_path)
+    report = json.loads(output_path.read_text(encoding="utf-8"))
+    insider_risk = report["insider_risk"]
+
+    assert len(insider_risk["top_risky_users"]) == 10
+    assert insider_risk["severity_counts"] == {"CRITICAL": 4, "HIGH": 2, "MEDIUM": 2, "LOW": 4}
+    assert insider_risk["risk_status_counts"] == {"ANOMALY": 3, "NORMAL": 9}
+    assert insider_risk["critical_users"] == 3
+    assert report["summary"]["anomalies_detected"] == insider_risk["risk_status_counts"]["ANOMALY"]
+    assert insider_risk["risk_score_bins"] == {
+        "0-9": 2,
+        "10-19": 1,
+        "20-29": 1,
+        "30-39": 1,
+        "40-49": 1,
+        "50-59": 1,
+        "60-69": 1,
+        "70-79": 1,
+        "80-89": 1,
+        "90-100": 2,
+    }
+    assert sum(insider_risk["risk_score_bins"].values()) == 12

@@ -2,7 +2,7 @@ from pathlib import Path
 from typing import Callable
 
 import pandas as pd
-import PyPDF2
+import pypdf
 from docx import Document
 
 from logger import logger
@@ -28,7 +28,7 @@ def read_pdf(file_path: Path) -> str:
     Extract text from a PDF file.
     """
     with open(file_path, "rb") as file:
-        reader = PyPDF2.PdfReader(file)
+        reader = pypdf.PdfReader(file)
 
         pages = [
             page.extract_text() or ""
