@@ -6,9 +6,11 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from anomaly.model_manager import load_model_metadata
 from config import (
     ANOMALY_LATEST_REPORT,
     CORRELATED_EVENTS_PATH,
+    MODEL_METADATA_PATH,
     SCANNER_LATEST_REPORT,
     UNIFIED_SECURITY_REPORT_PATH,
 )
@@ -75,11 +77,47 @@ def count_critical_users(events: list[dict[str, Any]]) -> int:
     )
 
 
+def _extract_model_info(
+    events: list[dict[str, Any]],
+    metadata_path: str | Path = MODEL_METADATA_PATH,
+) -> dict[str, Any]:
+    """Build model provenance summary for the dashboard from metadata and/or event records."""
+    meta = load_model_metadata(Path(metadata_path))
+    if meta:
+        return {
+            "model_name": meta.get("model_name"),
+            "feature_set": meta.get("feature_set"),
+            "threshold": meta.get("threshold"),
+            "artifact_version": meta.get("artifact_version"),
+            "feature_version": meta.get("feature_version"),
+            "train_end_date": meta.get("train_end_date"),
+            "trained_at": meta.get("trained_at"),
+            "validation_metrics": meta.get("validation_metrics", {}),
+            "test_metrics": meta.get("test_metrics", {}),
+            "evaluation_notice": (
+                "Dashboard counts across all dates are operational risk indicators, NOT evaluation results. "
+                "Reported metrics are from the held-out chronological test period only."
+            ),
+        }
+
+    for event in events:
+        if event.get("anomaly_model"):
+            return {
+                "model_name": event.get("anomaly_model"),
+                "threshold": event.get("anomaly_threshold"),
+                "evaluation_notice": (
+                    "Dashboard counts across all dates are operational risk indicators, NOT evaluation results."
+                ),
+            }
+    return {}
+
+
 def create_security_report(
     scanner_path: str | Path = SCANNER_LATEST_REPORT,
     anomaly_path: str | Path = ANOMALY_LATEST_REPORT,
     events_path: str | Path = CORRELATED_EVENTS_PATH,
     output_path: str | Path = UNIFIED_SECURITY_REPORT_PATH,
+    model_metadata_path: str | Path = MODEL_METADATA_PATH,
 ) -> Path:
     """Generate the dashboard report from scanner, anomaly, and correlated-event data."""
     scanner_data = load_report(scanner_path)
@@ -97,6 +135,7 @@ def create_security_report(
     distributions = build_event_distributions(events)
     anomalies_detected = distributions["risk_status_counts"]["ANOMALY"]
     critical_users = count_critical_users(events)
+    model_info = _extract_model_info(events, metadata_path=model_metadata_path)
 
     for file_record in high_risk_files:
         file_record.setdefault("file_name", scanner_file_name(file_record))
@@ -106,7 +145,11 @@ def create_security_report(
         "schema_version": "1.0",
         "project": "SecureScope",
         "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        "data_notice": "Scanner findings and anomaly results are local demo analysis outputs; anomaly status is not confirmation of malicious activity.",
+        "data_notice": (
+            "Scanner findings and anomaly results are local demo analysis outputs; "
+            "anomaly status is not confirmation of malicious activity. "
+            "Dashboard scores across all dates are operational indicators, NOT evaluation results."
+        ),
         "summary": {
             "files_scanned": len(scanner_data),
             "sensitive_findings": sum(len(item.get("findings", [])) for item in scanner_data),
@@ -124,6 +167,7 @@ def create_security_report(
             "risk_status_counts": distributions["risk_status_counts"],
             "risk_score_bins": distributions["risk_score_bins"],
             "critical_users": critical_users,
+            "model_info": model_info,
         },
         "security_score": calculate_security_score(scanner_data, events),
     }

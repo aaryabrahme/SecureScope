@@ -20,7 +20,10 @@ Thumbs.db
 
 # Generated reports
 reports/*.json
+!reports/model_evaluation.json
 reports/*.csv
+reports/latest/insider_risk.json
+reports/unified/security_events.json
 
 # Logs
 *.log

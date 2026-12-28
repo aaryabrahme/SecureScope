@@ -3,7 +3,14 @@ import streamlit as st
 from charts import anomaly_distribution_chart, risk_distribution_chart, risk_trend_chart, security_score_gauge, severity_chart
 from components import empty_state, metric_card, risk_table, status_badge
 from theme import page_header, premium_divider, section_header, setup_page, sidebar
-from utils import available_columns, executive_recommendations, load_dashboard_data, score_status
+from utils import (
+    MODEL_EVALUATION_DISCLAIMER,
+    available_columns,
+    executive_recommendations,
+    format_model_caption,
+    load_dashboard_data,
+    score_status,
+)
 
 
 setup_page()
@@ -48,6 +55,10 @@ with metrics[3]:
 
 premium_divider()
 section_header("Insider threat intelligence", "Prioritized event intelligence supplied by the unified report.")
+model_caption = format_model_caption(data.model_info)
+if model_caption:
+    st.caption(model_caption)
+st.caption(MODEL_EVALUATION_DISCLAIMER)
 metrics = st.columns(4)
 with metrics[0]:
     metric_card("Events analyzed", data.summary["events_analyzed"], "Activity records assessed", "neutral", "EVENT")

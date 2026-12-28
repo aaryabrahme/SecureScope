@@ -3,7 +3,9 @@ import streamlit as st
 from components import empty_state, metric_card, risk_table, status_badge
 from theme import page_header, premium_divider, section_header, setup_page, sidebar
 from utils import (
+    MODEL_EVALUATION_DISCLAIMER,
     available_columns,
+    format_model_caption,
     get_data_security_summary,
     get_insider_risk_summary,
     get_security_score,
@@ -67,6 +69,10 @@ with metrics[3]:
 
 premium_divider()
 section_header("Insider-risk intelligence", "ML-informed priority events included by the unified report.")
+model_caption = format_model_caption(data.model_info)
+if model_caption:
+    st.caption(model_caption)
+st.caption(MODEL_EVALUATION_DISCLAIMER)
 metrics = st.columns(4)
 with metrics[0]:
     metric_card("Events analyzed", insider_risk["events_analyzed"], "Activity records assessed", "neutral")

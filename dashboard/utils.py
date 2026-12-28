@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 import pandas as pd
@@ -25,6 +25,7 @@ class DashboardData:
     risk_status_counts: dict[str, int]
     risk_score_bins: dict[str, int]
     critical_users: int
+    model_info: dict[str, Any] = field(default_factory=dict)
 
     @property
     def generated_at(self) -> str:
@@ -79,6 +80,7 @@ def load_dashboard_data() -> DashboardData:
         risk_status_counts={str(k): int(v) for k, v in insider_risk.get("risk_status_counts", {}).items()},
         risk_score_bins={str(k): int(v) for k, v in insider_risk.get("risk_score_bins", {}).items()},
         critical_users=int(insider_risk.get("critical_users", 0)),
+        model_info=dict(insider_risk.get("model_info", {})) if isinstance(insider_risk.get("model_info"), dict) else {},
     )
 
 
@@ -116,6 +118,42 @@ def score_status(score: int) -> tuple[str, str]:
     if score >= 40:
         return "Needs attention", "warning"
     return "Elevated risk", "error"
+
+
+def format_model_caption(model_info: dict[str, Any]) -> str:
+    """Format chosen anomaly model provenance and test-only metrics for dashboard display."""
+    if not model_info or not model_info.get("model_name"):
+        return ""
+
+    parts = [f"Active model: {model_info['model_name']}"]
+    if model_info.get("feature_set"):
+        parts.append(f"Features: {model_info['feature_set']}")
+    if model_info.get("threshold") is not None:
+        parts.append(f"Threshold: {float(model_info['threshold']):.4f}")
+    if model_info.get("train_end_date"):
+        parts.append(f"Trained through: {model_info['train_end_date']}")
+
+    test_metrics = model_info.get("test_metrics") or {}
+    if test_metrics:
+        metric_bits = []
+        if test_metrics.get("precision") is not None:
+            metric_bits.append(f"P={test_metrics['precision']:.3f}")
+        if test_metrics.get("recall") is not None:
+            metric_bits.append(f"R={test_metrics['recall']:.3f}")
+        if test_metrics.get("pr_auc") is not None:
+            metric_bits.append(f"PR-AUC={test_metrics['pr_auc']:.3f}")
+        if test_metrics.get("alerts_per_day") is not None:
+            metric_bits.append(f"Alerts/day={test_metrics['alerts_per_day']:.2f}")
+        if metric_bits:
+            parts.append("Test period only: " + ", ".join(metric_bits))
+
+    return " · ".join(parts)
+
+
+MODEL_EVALUATION_DISCLAIMER = (
+    "Note: Dashboard counts and risk scores across all dates are operational indicators, "
+    "NOT evaluation results. Model evaluation metrics are reported from the held-out test period only."
+)
 
 
 def available_columns(dataframe: pd.DataFrame, columns: list[str]) -> list[str]:

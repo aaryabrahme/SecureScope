@@ -28,6 +28,48 @@ def test_dashboard_data_parses_minimal_unified_report(tmp_path, monkeypatch):
     assert data.risk_status_counts == {}
     assert data.risk_score_bins == {}
     assert data.critical_users == 0
+    assert data.model_info == {}
+
+
+def test_dashboard_data_parses_model_info_and_caption(tmp_path, monkeypatch):
+    report_path = tmp_path / "security_report.json"
+    report_path.write_text(
+        json.dumps(
+            {
+                "generated_at": "2026-12-28 22:00:00",
+                "summary": {"files_scanned": 1, "sensitive_findings": 0, "high_risk_files": 0, "events_analyzed": 100, "anomalies_detected": 2},
+                "data_security": {"high_risk_files": [], "critical_files": []},
+                "insider_risk": {
+                    "top_risky_users": [],
+                    "model_info": {
+                        "model_name": "improved_isolation_forest",
+                        "feature_set": "behavioral_full",
+                        "threshold": 0.085,
+                        "train_end_date": "2026-11-23",
+                        "test_metrics": {
+                            "precision": 0.72,
+                            "recall": 0.65,
+                            "pr_auc": 0.68,
+                            "alerts_per_day": 2.4,
+                        },
+                    },
+                },
+                "security_score": 92,
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(utils, "REPORT_PATH", report_path)
+    utils._read_report.clear()
+
+    data = utils.load_dashboard_data()
+    caption = utils.format_model_caption(data.model_info)
+
+    assert data.model_info["model_name"] == "improved_isolation_forest"
+    assert "improved_isolation_forest" in caption
+    assert "behavioral_full" in caption
+    assert "Test period only:" in caption
+    assert "PR-AUC=0.680" in caption
 
 
 def test_dashboard_data_parses_all_event_distributions(tmp_path, monkeypatch):
