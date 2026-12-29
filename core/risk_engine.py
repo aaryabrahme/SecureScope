@@ -109,6 +109,8 @@ def create_risk_event(
 
     return {
 
+        "timestamp": anomaly_report.get("timestamp"),
+
         "employee_id": employee_id,
 
         "file_name": file_name,

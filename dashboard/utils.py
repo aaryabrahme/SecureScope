@@ -8,6 +8,11 @@ import pandas as pd
 import streamlit as st
 
 from config import UNIFIED_SECURITY_REPORT_PATH
+from constants import (
+    SECURITY_SCORE_INSUFFICIENT_DATA_LABEL,
+    SECURITY_SCORE_MODERATE_THRESHOLD,
+    SECURITY_SCORE_STRONG_THRESHOLD,
+)
 
 REPORT_PATH = UNIFIED_SECURITY_REPORT_PATH
 
@@ -16,7 +21,7 @@ REPORT_PATH = UNIFIED_SECURITY_REPORT_PATH
 class DashboardData:
     report: dict[str, Any]
     summary: dict[str, int]
-    security_score: int
+    security_score: int | None
     risky_users: pd.DataFrame
     high_risk_files: pd.DataFrame
     critical_files: pd.DataFrame
@@ -26,6 +31,7 @@ class DashboardData:
     risk_score_bins: dict[str, int]
     critical_users: int
     model_info: dict[str, Any] = field(default_factory=dict)
+    security_score_breakdown: dict[str, Any] = field(default_factory=dict)
 
     @property
     def generated_at(self) -> str:
@@ -62,6 +68,14 @@ def load_dashboard_data() -> DashboardData:
     data_security = report.get("data_security", {})
     insider_risk = report.get("insider_risk", {})
 
+    raw_score = report.get("security_score")
+    parsed_score = (
+        int(raw_score)
+        if isinstance(raw_score, (int, float)) and not isinstance(raw_score, bool)
+        else None
+    )
+    raw_breakdown = report.get("security_score_breakdown")
+
     return DashboardData(
         report=report,
         summary={
@@ -71,7 +85,7 @@ def load_dashboard_data() -> DashboardData:
             "events_analyzed": int(summary.get("events_analyzed", 0)),
             "anomalies_detected": int(summary.get("anomalies_detected", 0)),
         },
-        security_score=int(report.get("security_score", 0)),
+        security_score=parsed_score,
         risky_users=pd.DataFrame(insider_risk.get("top_risky_users", [])),
         high_risk_files=pd.DataFrame(data_security.get("high_risk_files", [])),
         critical_files=pd.DataFrame(data_security.get("critical_files", [])),
@@ -81,10 +95,11 @@ def load_dashboard_data() -> DashboardData:
         risk_score_bins={str(k): int(v) for k, v in insider_risk.get("risk_score_bins", {}).items()},
         critical_users=int(insider_risk.get("critical_users", 0)),
         model_info=dict(insider_risk.get("model_info", {})) if isinstance(insider_risk.get("model_info"), dict) else {},
+        security_score_breakdown=dict(raw_breakdown) if isinstance(raw_breakdown, dict) else {},
     )
 
 
-def get_security_score() -> int:
+def get_security_score() -> int | None:
     return load_dashboard_data().security_score
 
 
@@ -112,12 +127,49 @@ def get_insider_risk_summary() -> dict[str, int]:
     }
 
 
-def score_status(score: int) -> tuple[str, str]:
-    if score >= 70:
+def score_status(score: int | None) -> tuple[str, str]:
+    if score is None:
+        return SECURITY_SCORE_INSUFFICIENT_DATA_LABEL, "neutral"
+    if score >= SECURITY_SCORE_STRONG_THRESHOLD:
         return "Strong", "success"
-    if score >= 40:
-        return "Needs attention", "warning"
-    return "Elevated risk", "error"
+    if score >= SECURITY_SCORE_MODERATE_THRESHOLD:
+        return "Moderate", "warning"
+    return "Weak", "error"
+
+
+def format_score_display(score: int | None, suffix: str = "/100") -> str:
+    """Format a security score for display, handling missing data explicitly."""
+    if score is None:
+        return "N/A"
+    return f"{score}{suffix}"
+
+
+def format_score_breakdown_caption(breakdown: dict[str, Any]) -> str:
+    """Format a concise one-line summary of security score penalties or missing inputs."""
+    if not breakdown:
+        return ""
+    missing = breakdown.get("missing_sources") or []
+    if missing:
+        return f"Insufficient data: missing {', '.join(str(source) for source in missing)} report data."
+
+    components = breakdown.get("components") or {}
+    if not components:
+        return ""
+
+    labels = (
+        ("critical_exposures", "Critical"),
+        ("high_risk_file_share", "High-risk share"),
+        ("recent_anomaly_rate", "Recent alerts/day"),
+    )
+    parts: list[str] = []
+    for key, label in labels:
+        comp = components.get(key) or {}
+        penalty = comp.get("penalty")
+        if isinstance(penalty, (int, float)):
+            parts.append(f"{label} −{penalty:.1f}")
+    if not parts:
+        return ""
+    return "Heuristic penalties: " + " · ".join(parts)
 
 
 def format_model_caption(model_info: dict[str, Any]) -> str:
@@ -170,9 +222,15 @@ def count_severity(dataframe: pd.DataFrame, severity: str) -> int:
 def executive_recommendations(data: DashboardData) -> list[str]:
     recommendations: list[str] = []
 
-    if data.security_score < 40:
+    if data.security_score is None:
+        missing = data.security_score_breakdown.get("missing_sources") or []
+        detail = f" ({', '.join(missing)})" if missing else ""
+        recommendations.append(
+            f"Run the missing pipeline stages{detail} so SecureScope can compute a posture score."
+        )
+    elif data.security_score < SECURITY_SCORE_MODERATE_THRESHOLD:
         recommendations.append("Escalate the highest-risk events to the security operations team for immediate triage.")
-    elif data.security_score < 70:
+    elif data.security_score < SECURITY_SCORE_STRONG_THRESHOLD:
         recommendations.append("Prioritize validation of high-risk users and close outstanding data exposure findings.")
     else:
         recommendations.append("Maintain continuous monitoring and validate that high-risk findings have documented owners.")

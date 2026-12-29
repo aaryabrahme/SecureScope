@@ -1,13 +1,23 @@
+import pandas as pd
 import streamlit as st
 
-from charts import anomaly_distribution_chart, risk_distribution_chart, risk_trend_chart, security_score_gauge, severity_chart
+from charts import (
+    anomaly_distribution_chart,
+    risk_distribution_chart,
+    risk_trend_chart,
+    security_score_breakdown_chart,
+    security_score_gauge,
+    severity_chart,
+)
 from components import empty_state, metric_card, risk_table, status_badge
+from constants import SECURITY_SCORE_MODERATE_THRESHOLD, SECURITY_SCORE_STRONG_THRESHOLD
 from theme import page_header, premium_divider, section_header, setup_page, sidebar
 from utils import (
     MODEL_EVALUATION_DISCLAIMER,
     available_columns,
     executive_recommendations,
     format_model_caption,
+    format_score_display,
     load_dashboard_data,
     score_status,
 )
@@ -34,12 +44,81 @@ status, tone = score_status(data.security_score)
 section_header("Security posture", "The unified report's authoritative organizational security score.")
 left, right = st.columns([3, 2])
 with left:
-    st.plotly_chart(security_score_gauge(data.security_score), use_container_width=True)
+    if data.security_score is None:
+        empty_state(
+            "Insufficient data for posture score",
+            "Missing or empty scan or event log data. Run the full pipeline to compute a security score.",
+        )
+    else:
+        st.plotly_chart(security_score_gauge(data.security_score), use_container_width=True)
 with right:
     status_badge(status, tone)
     st.markdown("#### Organizational risk index")
-    st.write(f"{100 - data.security_score}/100 risk exposure")
+    if data.security_score is None:
+        st.write("N/A — insufficient data")
+    else:
+        st.write(f"{100 - data.security_score}/100 risk exposure")
+    st.caption(
+        f"Labels: Strong ≥ {SECURITY_SCORE_STRONG_THRESHOLD} · "
+        f"Moderate {SECURITY_SCORE_MODERATE_THRESHOLD}–{SECURITY_SCORE_STRONG_THRESHOLD - 1} · "
+        f"Weak < {SECURITY_SCORE_MODERATE_THRESHOLD}."
+    )
     st.caption("Risk exposure is displayed as the inverse of the report's security score; it is not a separate backend calculation.")
+
+st.markdown("#### Score breakdown")
+breakdown = data.security_score_breakdown
+components = breakdown.get("components") if isinstance(breakdown, dict) else None
+if not components:
+    st.info("Score breakdown unavailable in this report. Regenerate the unified report to inspect each penalty component.")
+else:
+    breakdown_rows = [
+        {
+            "Component": "Base score",
+            "Signal": "Starting posture",
+            "Contribution": f"{breakdown.get('base_score', 100)}",
+            "Max penalty": "—",
+        },
+    ]
+    for key, label in (
+        ("critical_exposures", "Critical exposures"),
+        ("high_risk_file_share", "High-risk file share"),
+        ("recent_anomaly_rate", "Recent anomaly rate"),
+    ):
+        comp = components.get(key) or {}
+        penalty = comp.get("penalty")
+        max_penalty = comp.get("max_penalty")
+        breakdown_rows.append(
+            {
+                "Component": label,
+                "Signal": str(comp.get("detail") or "Unavailable"),
+                "Contribution": f"−{penalty:.1f}" if isinstance(penalty, (int, float)) else "N/A",
+                "Max penalty": f"−{max_penalty:.0f}" if isinstance(max_penalty, (int, float)) else "—",
+            }
+        )
+    breakdown_rows.append(
+        {
+            "Component": "Final score",
+            "Signal": str(breakdown.get("label") or status),
+            "Contribution": format_score_display(data.security_score),
+            "Max penalty": "—",
+        }
+    )
+
+    bd_left, bd_right = st.columns([2, 3])
+    with bd_left:
+        breakdown_fig = security_score_breakdown_chart(breakdown)
+        if breakdown_fig.data:
+            st.plotly_chart(breakdown_fig, use_container_width=True)
+        else:
+            empty_state("Penalties unavailable", "No scored components are available for charting.")
+    with bd_right:
+        st.dataframe(pd.DataFrame(breakdown_rows), use_container_width=True, hide_index=True)
+
+    heuristic_notice = breakdown.get("heuristic_notice")
+    if heuristic_notice:
+        st.caption(heuristic_notice)
+    if breakdown.get("formula"):
+        st.caption(f"Formula (v{breakdown.get('formula_version', '2.0')}): `{breakdown['formula']}`")
 
 premium_divider()
 section_header("Data security intelligence", "Exposure signals from the scanner portion of the unified report.")

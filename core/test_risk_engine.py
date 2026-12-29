@@ -10,8 +10,22 @@ def test_risk_event_preserves_activity_context():
         "EMP001",
         "salary.xlsx",
         {"risk_score": 80, "findings": []},
-        {"risk_score": 100, "action": "DOWNLOAD", "location": "VPN", "device": "Personal", "file_sensitivity": "CRITICAL", "risk_status": "ANOMALY", "reasons": ["VPN access"]},
+        {
+            "timestamp": "2026-12-28 10:00:00",
+            "risk_score": 100,
+            "action": "DOWNLOAD",
+            "location": "VPN",
+            "device": "Personal",
+            "file_sensitivity": "CRITICAL",
+            "risk_status": "ANOMALY",
+            "is_anomaly": 1,
+            "scenario": "bulk_exfiltration",
+            "reasons": ["VPN access"],
+        },
     )
+    assert event["timestamp"] == "2026-12-28 10:00:00"
     assert event["risk_score"] == 92
     assert event["risk_status"] == "ANOMALY"
     assert event["device"] == "Personal"
+    assert "is_anomaly" not in event
+    assert "scenario" not in event
