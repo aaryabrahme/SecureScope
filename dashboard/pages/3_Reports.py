@@ -4,7 +4,7 @@ import streamlit as st
 
 from components import empty_state, metric_card, risk_table, status_badge
 from theme import page_header, premium_divider, section_header, setup_page, sidebar
-from utils import available_columns, load_dashboard_data, score_status
+from utils import available_columns, format_score_display, load_dashboard_data, score_status
 
 
 setup_page()
@@ -32,7 +32,7 @@ with badge:
 
 metrics = st.columns(4)
 with metrics[0]:
-    metric_card("Security score", f"{data.security_score}/100", "Unified posture assessment", tone, "POSTURE")
+    metric_card("Security score", format_score_display(data.security_score), "Unified posture assessment", tone, "POSTURE")
 with metrics[1]:
     metric_card("Events analyzed", data.summary["events_analyzed"], "Activity data assessed", "neutral", "EVENT")
 with metrics[2]:

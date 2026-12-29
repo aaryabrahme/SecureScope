@@ -15,6 +15,8 @@ from dashboard.utils import (
     available_columns,
     count_severity,
     format_model_caption,
+    format_score_breakdown_caption,
+    format_score_display,
     load_dashboard_data,
     score_status,
 )
@@ -45,13 +47,17 @@ with badge_column:
 
 metrics = st.columns(4)
 with metrics[0]:
-    metric_card("Security score", f"{data.security_score}/100", "Unified posture assessment", tone, "POSTURE")
+    metric_card("Security score", format_score_display(data.security_score), "Unified posture assessment", tone, "POSTURE")
 with metrics[1]:
     metric_card("Sensitive findings", data.summary["sensitive_findings"], "Across scanned data sources", "warning", "DATA")
 with metrics[2]:
     metric_card("Anomalies", data.summary["anomalies_detected"], "Detected in analyzed events", "danger", "RISK")
 with metrics[3]:
     metric_card("Priority investigations", len(data.risky_users), "Top-risk events in this report", "neutral", "QUEUE")
+
+score_caption = format_score_breakdown_caption(data.security_score_breakdown)
+if score_caption:
+    st.caption(score_caption)
 
 premium_divider()
 left, right = st.columns([3, 2])

@@ -3,6 +3,7 @@ from dashboard import components
 from dashboard.charts import (
     anomaly_distribution_chart,
     risk_distribution_chart,
+    security_score_breakdown_chart,
     security_score_gauge,
     severity_chart,
 )
@@ -58,6 +59,24 @@ def test_security_score_gauge_has_margins_for_axis_labels():
     assert figure.layout.margin.r >= 40
     assert figure.layout.margin.l >= 36
     assert figure.layout.margin.t >= 56
+    assert [tuple(step["range"]) for step in figure.data[0].gauge.steps] == [(0, 50), (50, 80), (80, 100)]
+    assert len(security_score_gauge(None).data) == 0
+
+
+def test_security_score_breakdown_chart_renders_components_and_handles_empty():
+    assert len(security_score_breakdown_chart({}).data) == 0
+
+    figure = security_score_breakdown_chart(
+        {
+            "components": {
+                "critical_exposures": {"penalty": 35.0, "max_penalty": 40},
+                "high_risk_file_share": {"penalty": 15.0, "max_penalty": 30},
+                "recent_anomaly_rate": {"penalty": 16.3, "max_penalty": 30},
+            }
+        }
+    )
+    assert len(figure.data) == 2
+    assert list(figure.data[1].x) == [16.3, 15.0, 35.0]
 
 
 def test_metric_card_omits_tag_prefix_before_label(monkeypatch):

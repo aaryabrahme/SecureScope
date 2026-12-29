@@ -18,7 +18,63 @@ def test_unified_report_uses_correlated_event_context(tmp_path):
     assert report["summary"]["anomalies_detected"] == 1
     assert report["data_security"]["critical_files"][0]["file"] == "salary.txt"
     assert report["insider_risk"]["top_risky_users"][0]["scanner_risk_score"] == 60
-    assert report["security_score"] == 95
+    # 1 critical file (-25), 1/1 high-risk (-30), 1 anomaly in 1-day fallback window (-6) -> 39 (Weak)
+    assert report["security_score"] == 39
+    assert report["security_score_breakdown"]["label"] == "Weak"
+    assert report["security_score_breakdown"]["components"]["critical_exposures"]["penalty"] == 25.0
+    assert report["security_score_breakdown"]["components"]["high_risk_file_share"]["penalty"] == 30.0
+    assert report["security_score_breakdown"]["components"]["recent_anomaly_rate"]["penalty"] == 6.0
+
+
+def test_unified_report_marks_empty_scanner_as_insufficient_data(tmp_path):
+    scanner_path = tmp_path / "scanner.json"
+    anomaly_path = tmp_path / "anomaly.json"
+    events_path = tmp_path / "events.json"
+    output_path = tmp_path / "security_report.json"
+
+    scanner_path.write_text("[]", encoding="utf-8")
+    anomaly_path.write_text('[{"employee_id": "EMP001", "timestamp": "2026-12-28 10:00:00"}]', encoding="utf-8")
+    events_path.write_text('[{"employee_id": "EMP001", "risk_score": 80, "risk_status": "ANOMALY"}]', encoding="utf-8")
+
+    create_security_report(scanner_path, anomaly_path, events_path, output_path)
+    report = json.loads(output_path.read_text(encoding="utf-8"))
+
+    assert report["security_score"] is None
+    assert report["security_score_breakdown"]["label"] == "Insufficient data"
+    assert report["security_score_breakdown"]["missing_sources"] == ["scanner"]
+
+
+def test_unified_report_falls_back_to_anomaly_timestamps(tmp_path):
+    scanner_path = tmp_path / "scanner.json"
+    anomaly_path = tmp_path / "anomaly.json"
+    events_path = tmp_path / "events.json"
+    output_path = tmp_path / "security_report.json"
+
+    scanner_path.write_text('[{"file": "notes.txt", "risk_score": 0, "risk_level": "LOW", "findings": []}]', encoding="utf-8")
+    anomaly_path.write_text(
+        json.dumps([
+            {"employee_id": "EMP001", "timestamp": "2026-12-01 09:00:00"},
+            {"employee_id": "EMP002", "timestamp": "2026-12-10 09:00:00"},
+        ]),
+        encoding="utf-8",
+    )
+    events_path.write_text(
+        json.dumps([
+            {"employee_id": "EMP001", "risk_score": 80, "risk_status": "ANOMALY", "is_anomaly": 1, "scenario": "bulk_exfiltration"},
+            {"employee_id": "EMP002", "risk_score": 10, "risk_status": "NORMAL", "is_anomaly": 0, "scenario": "normal"},
+        ]),
+        encoding="utf-8",
+    )
+
+    create_security_report(scanner_path, anomaly_path, events_path, output_path)
+    report = json.loads(output_path.read_text(encoding="utf-8"))
+    anom = report["security_score_breakdown"]["components"]["recent_anomaly_rate"]
+
+    assert anom["window_mode"] == "trailing_days"
+    assert anom["window_days"] == 7
+    assert anom["recent_anomalies"] == 0
+    assert report["security_score"] == 100
+    assert report["security_score_breakdown"]["label"] == "Strong"
 
 
 def test_unified_report_aggregates_all_correlated_events_not_top_ten(tmp_path):

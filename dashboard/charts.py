@@ -1,7 +1,10 @@
+from typing import Any
+
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 
+from constants import SECURITY_SCORE_MODERATE_THRESHOLD, SECURITY_SCORE_STRONG_THRESHOLD
 from core.schema import RISK_SCORE_BIN_LABELS, SEVERITY_LEVELS
 
 
@@ -30,7 +33,10 @@ def apply_chart_theme(figure: go.Figure) -> go.Figure:
     return figure
 
 
-def security_score_gauge(score: int) -> go.Figure:
+def security_score_gauge(score: int | None) -> go.Figure:
+    if score is None:
+        return go.Figure()
+
     figure = go.Figure(
         go.Indicator(
             mode="gauge+number",
@@ -41,15 +47,85 @@ def security_score_gauge(score: int) -> go.Figure:
                 "axis": {"range": [0, 100]},
                 "bar": {"color": "#50b9c5"},
                 "steps": [
-                    {"range": [0, 40], "color": "#572c38"},
-                    {"range": [40, 70], "color": "#5c4b27"},
-                    {"range": [70, 100], "color": "#174a46"},
+                    {"range": [0, SECURITY_SCORE_MODERATE_THRESHOLD], "color": "#572c38"},
+                    {"range": [SECURITY_SCORE_MODERATE_THRESHOLD, SECURITY_SCORE_STRONG_THRESHOLD], "color": "#5c4b27"},
+                    {"range": [SECURITY_SCORE_STRONG_THRESHOLD, 100], "color": "#174a46"},
                 ],
             },
         )
     )
     figure = apply_chart_theme(figure)
     figure.update_layout(margin={"l": 40, "r": 48, "t": 60, "b": 20})
+    return figure
+
+
+def security_score_breakdown_chart(breakdown: dict[str, Any]) -> go.Figure:
+    """Horizontal bar chart showing points deducted per score component against its cap."""
+    components = breakdown.get("components") if isinstance(breakdown, dict) else None
+    if not isinstance(components, dict) or not components:
+        return go.Figure()
+
+    spec = (
+        ("critical_exposures", "Critical exposures", "#e15759"),
+        ("high_risk_file_share", "High-risk file share", "#f28e2b"),
+        ("recent_anomaly_rate", "Recent alerts/day", "#f6c85f"),
+    )
+    rows = []
+    for key, label, color in spec:
+        comp = components.get(key) or {}
+        penalty = comp.get("penalty")
+        max_penalty = comp.get("max_penalty")
+        if not isinstance(penalty, (int, float)) or not isinstance(max_penalty, (int, float)):
+            continue
+        rows.append(
+            {
+                "component": label,
+                "penalty": float(penalty),
+                "max_penalty": float(max_penalty),
+                "color": color,
+                "text": f"−{penalty:.1f} / {max_penalty:.0f}",
+            }
+        )
+
+    if not rows:
+        return go.Figure()
+
+    # Reverse so the highest-priority component appears at the top.
+    rows.reverse()
+    frame = pd.DataFrame(rows)
+    max_axis = float(frame["max_penalty"].max())
+
+    figure = go.Figure()
+    figure.add_bar(
+        y=frame["component"],
+        x=frame["max_penalty"],
+        orientation="h",
+        name="Max penalty",
+        marker_color="rgba(143, 169, 198, 0.16)",
+        hoverinfo="skip",
+    )
+    figure.add_bar(
+        y=frame["component"],
+        x=frame["penalty"],
+        orientation="h",
+        name="Points deducted",
+        marker_color=frame["color"],
+        text=frame["text"],
+        textposition="outside",
+        cliponaxis=False,
+    )
+    figure = apply_chart_theme(figure)
+    figure.update_layout(
+        barmode="overlay",
+        title="Security score penalties",
+        xaxis_title="Points deducted",
+        yaxis_title="",
+        showlegend=False,
+        height=240,
+        margin={"l": 12, "r": 70, "t": 48, "b": 24},
+    )
+    figure.update_xaxes(range=[0, max_axis * 1.18], showgrid=True, gridcolor=GRID)
+    figure.update_yaxes(showgrid=False)
     return figure
 
 

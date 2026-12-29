@@ -102,3 +102,51 @@ def test_dashboard_data_parses_all_event_distributions(tmp_path, monkeypatch):
     assert data.risk_score_bins == {"0-9": 40, "90-100": 2}
     assert data.critical_users == 4
     assert utils.get_insider_risk_summary()["critical_users"] == 4
+    assert data.security_score_breakdown == {}
+
+
+def test_dashboard_data_handles_null_score_and_breakdown_caption(tmp_path, monkeypatch):
+    report_path = tmp_path / "security_report.json"
+    report_path.write_text(
+        json.dumps(
+            {
+                "generated_at": "2026-12-29 10:00:00",
+                "summary": {"files_scanned": 0, "sensitive_findings": 0, "high_risk_files": 0, "events_analyzed": 5, "anomalies_detected": 0},
+                "data_security": {"high_risk_files": [], "critical_files": []},
+                "insider_risk": {"top_risky_users": []},
+                "security_score": None,
+                "security_score_breakdown": {
+                    "label": "Insufficient data",
+                    "missing_sources": ["scanner"],
+                    "components": {},
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(utils, "REPORT_PATH", report_path)
+    utils._read_report.clear()
+
+    data = utils.load_dashboard_data()
+
+    assert data.security_score is None
+    assert utils.score_status(data.security_score) == ("Insufficient data", "neutral")
+    assert utils.format_score_display(data.security_score) == "N/A"
+    assert "scanner" in utils.format_score_breakdown_caption(data.security_score_breakdown)
+    assert any("missing pipeline stages" in rec for rec in utils.executive_recommendations(data))
+
+
+def test_format_score_breakdown_caption_lists_penalties():
+    caption = utils.format_score_breakdown_caption(
+        {
+            "missing_sources": [],
+            "components": {
+                "critical_exposures": {"penalty": 35.0},
+                "high_risk_file_share": {"penalty": 15.0},
+                "recent_anomaly_rate": {"penalty": 16.3},
+            },
+        }
+    )
+    assert "Critical −35.0" in caption
+    assert "High-risk share −15.0" in caption
+    assert "Recent alerts/day −16.3" in caption

@@ -86,3 +86,27 @@ MIN_SECRET_ENTROPY = 3.8
 # Finding label
 
 HIGH_ENTROPY_SECRET = "HIGH_ENTROPY_SECRET"
+
+
+# =====================================
+# Organizational Security Score
+# =====================================
+# NOTE: These weights, penalty caps, and posture thresholds are the project
+# author's own heuristic choices — not an industry-standard benchmark.
+# The alerts/day saturation limit assumes an organization of roughly this
+# demo dataset's size (~100 employees / ~200 access events per day).
+
+SECURITY_SCORE_BASE = 100
+SECURITY_SCORE_STRONG_THRESHOLD = 80
+SECURITY_SCORE_MODERATE_THRESHOLD = 50
+SECURITY_SCORE_INSUFFICIENT_DATA_LABEL = "Insufficient data"
+
+SECURITY_SCORE_CRITICAL_BASE_PENALTY = 15
+SECURITY_SCORE_CRITICAL_PER_FILE_PENALTY = 10
+SECURITY_SCORE_CRITICAL_MAX_PENALTY = 40
+
+SECURITY_SCORE_HIGH_RISK_MAX_PENALTY = 30
+
+SECURITY_SCORE_ANOMALY_MAX_PENALTY = 30
+SECURITY_SCORE_ANOMALY_WINDOW_DAYS = 7
+SECURITY_SCORE_ANOMALY_FULL_PENALTY_PER_DAY = 5.0

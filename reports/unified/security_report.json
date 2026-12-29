@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "SecureScope",
-  "generated_at": "2026-12-28 22:08:55",
+  "generated_at": "2026-12-29 14:16:33",
   "data_notice": "Scanner findings and anomaly results are local demo analysis outputs; anomaly status is not confirmation of malicious activity. Dashboard scores across all dates are operational indicators, NOT evaluation results.",
   "summary": {
     "files_scanned": 6,
@@ -123,6 +123,7 @@
   "insider_risk": {
     "top_risky_users": [
       {
+        "timestamp": "2026-10-29 05:12:42",
         "employee_id": "EMP012",
         "file_name": "HR/employee_offer.docx",
         "scanner_risk_score": 75,
@@ -162,6 +163,7 @@
         ]
       },
       {
+        "timestamp": "2026-11-18 02:50:43",
         "employee_id": "EMP027",
         "file_name": "HR/employee_offer.docx",
         "scanner_risk_score": 75,
@@ -201,6 +203,7 @@
         ]
       },
       {
+        "timestamp": "2026-11-27 01:19:56",
         "employee_id": "EMP097",
         "file_name": "HR/employee_offer.docx",
         "scanner_risk_score": 75,
@@ -240,6 +243,7 @@
         ]
       },
       {
+        "timestamp": "2026-12-04 02:37:34",
         "employee_id": "EMP061",
         "file_name": "HR/employee_offer.docx",
         "scanner_risk_score": 75,
@@ -279,6 +283,7 @@
         ]
       },
       {
+        "timestamp": "2026-12-15 04:19:44",
         "employee_id": "EMP022",
         "file_name": "HR/employee_offer.docx",
         "scanner_risk_score": 75,
@@ -318,6 +323,7 @@
         ]
       },
       {
+        "timestamp": "2026-12-16 04:04:58",
         "employee_id": "EMP008",
         "file_name": "HR/employee_offer.docx",
         "scanner_risk_score": 75,
@@ -357,6 +363,7 @@
         ]
       },
       {
+        "timestamp": "2026-10-01 05:05:25",
         "employee_id": "EMP087",
         "file_name": "salary.txt",
         "scanner_risk_score": 60,
@@ -392,6 +399,7 @@
         ]
       },
       {
+        "timestamp": "2026-10-26 05:40:47",
         "employee_id": "EMP084",
         "file_name": "salary.txt",
         "scanner_risk_score": 60,
@@ -427,6 +435,7 @@
         ]
       },
       {
+        "timestamp": "2026-11-09 02:22:46",
         "employee_id": "EMP077",
         "file_name": "salary.txt",
         "scanner_risk_score": 60,
@@ -462,6 +471,7 @@
         ]
       },
       {
+        "timestamp": "2026-11-10 01:23:15",
         "employee_id": "EMP039",
         "file_name": "salary.txt",
         "scanner_risk_score": 60,
@@ -562,5 +572,52 @@
       "evaluation_notice": "Dashboard counts across all dates are operational risk indicators, NOT evaluation results. Reported metrics are from the held-out chronological test period only."
     }
   },
-  "security_score": 55
+  "security_score": 34,
+  "security_score_breakdown": {
+    "formula_version": "2.0",
+    "formula": "round(max(0, 100 - critical_exposure_penalty - high_risk_share_penalty - anomaly_rate_penalty))",
+    "heuristic_notice": "Heuristic formula: weights, penalty caps, and posture thresholds are the project author's own judgment (not an industry-standard benchmark). The 5.0 alerts/day saturation limit assumes an organization of roughly this dataset's size (~100 employees / ~200 access events/day).",
+    "base_score": 100,
+    "score": 34,
+    "total_penalty": 66.3,
+    "label": "Weak",
+    "missing_sources": [],
+    "thresholds": {
+      "strong_min": 80,
+      "moderate_min": 50
+    },
+    "components": {
+      "critical_exposures": {
+        "penalty": 35.0,
+        "max_penalty": 40,
+        "critical_files": 2,
+        "password_exposure_files": 2,
+        "finding_types": {
+          "PASSWORD_EXPOSURE": 2
+        },
+        "detail": "2 file(s) with CRITICAL findings (2 plaintext password file(s))"
+      },
+      "high_risk_file_share": {
+        "penalty": 15.0,
+        "max_penalty": 30,
+        "high_risk_files": 3,
+        "files_scanned": 6,
+        "share": 0.5,
+        "share_pct": 50.0,
+        "detail": "3 / 6 scanned files (50.0%)"
+      },
+      "recent_anomaly_rate": {
+        "penalty": 16.3,
+        "max_penalty": 30,
+        "recent_anomalies": 19,
+        "window_days": 7,
+        "window_start": "2026-12-23",
+        "window_end": "2026-12-29",
+        "window_mode": "trailing_days",
+        "alerts_per_day": 2.71,
+        "full_penalty_alerts_per_day": 5.0,
+        "detail": "2.71 alerts/day (19 in last 7 day(s))"
+      }
+    }
+  }
 }
