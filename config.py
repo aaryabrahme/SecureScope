@@ -118,6 +118,21 @@ LOG_FILE = (
 )
 
 
+# =====================================
+# API Database Configuration
+# =====================================
+
+API_DB_DIR = (
+    BASE_DIR /
+    "data"
+)
+
+API_DB_PATH = (
+    API_DB_DIR /
+    "securescope.db"
+)
+
+
 def ensure_runtime_directories() -> None:
     """Create directories required by local pipeline execution."""
     for directory in (

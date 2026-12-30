@@ -198,8 +198,32 @@ pip install -r requirements-dev.txt
 # Run the complete local demo pipeline (scanner -> anomaly -> correlation -> unified report)
 python main.py
 
-# Launch the Streamlit dashboard
+# Launch the Streamlit dashboard (works standalone without the API)
 streamlit run dashboard/0_Home.py
+```
+
+### FastAPI Backend & Docker
+
+A small optional FastAPI backend backed by SQLite (`data/securescope.db`, gitignored) exposes four endpoints:
+
+- `GET /health` — liveness and SQLite connectivity check
+- `GET /security-score` — latest operational Security Score (v2.0) breakdown and data origin
+- `GET /alerts` — masked alerts (optional query params: `severity`, `source`, `limit`)
+- `POST /scans` — scans `sample_data/` only and writes masked results to SQLite (does not modify `reports/`)
+
+No arbitrary file paths, uploads, or authentication are supported. All finding values are redacted (`[REDACTED]`), ground-truth labels (`scenario`, `is_anomaly`) and host paths are never stored or returned, and baseline data is seeded once from `reports/unified/security_report.json` only when the database is empty (marked with `origin: "seeded_report"`, `source_report`, and `source_generated_at`).
+
+Run locally (binds to `127.0.0.1:8000` by default):
+
+```bash
+python -m api.main
+```
+
+Run with Docker (binds `0.0.0.0` only inside the container; publish strictly to localhost on the host):
+
+```bash
+docker build -t securescope-api .
+docker run --rm -p 127.0.0.1:8000:8000 -v securescope_data:/app/data securescope-api
 ```
 
 ### Individual Stage & ML Commands

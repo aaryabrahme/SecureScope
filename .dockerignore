@@ -1,0 +1,36 @@
+# Version control & local environments
+.git/
+.github/
+.devcontainer/
+.venv/
+venv/
+.vscode/
+
+# Python caches & tests
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+tests/
+core/test_*.py
+
+# Local runtime state, secrets DB, logs & model artifacts
+data/
+*.db
+*.db-wal
+*.db-shm
+logs/
+*.log
+models/
+
+# Non-API assets & generated archives
+assets/
+dashboard/
+docs/
+reports/archive/
+reports/scanner/archive/
+reports/*.json
+reports/*.csv
+reports/latest/insider_risk.json
+reports/unified/security_events.json
+*.md
