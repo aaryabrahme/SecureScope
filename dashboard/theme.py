@@ -1,6 +1,6 @@
 from pathlib import Path
 import sys
-
+import base64
 import streamlit as st
 
 
@@ -8,6 +8,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.append(str(ROOT_DIR))
 
+from config import load_local_env
 from dashboard.styles import load_css
 
 
@@ -19,6 +20,7 @@ ICON = ASSETS / "icon.png"
 
 
 def setup_page():
+    load_local_env()
     st.set_page_config(
         page_title=PAGE_TITLE,
         page_icon=PAGE_ICON,
@@ -74,7 +76,11 @@ def sidebar(generated_at: str | None = None, active_page: str = "Overview"):
     with st.sidebar:
         st.markdown('<div class="sidebar-brand">', unsafe_allow_html=True)
         if LOGO.exists():
-            st.image(str(LOGO), width=90)
+            logo_data = base64.b64encode(LOGO.read_bytes()).decode()
+            st.markdown(
+                f'<img src="data:image/png;base64,{logo_data}" width="90" alt="SecureScope logo">',
+                unsafe_allow_html=True,
+            )
         st.markdown("<div class='brand-name'>SecureScope</div>", unsafe_allow_html=True)
         st.markdown("<div class='brand-subtitle'>AI Security Intelligence Platform</div>", unsafe_allow_html=True)
         st.markdown("</div>", unsafe_allow_html=True)

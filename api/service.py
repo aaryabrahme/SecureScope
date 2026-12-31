@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from api.db import (
+    get_alert_row,
     get_latest_security_score_row,
     has_any_scan,
     list_alert_rows,
@@ -16,6 +17,7 @@ from api.db import (
     strip_forbidden_keys,
 )
 from api.schemas import (
+    AlertExplanationResponse,
     AlertResponse,
     AlertsListResponse,
     FindingResponse,
@@ -32,6 +34,7 @@ from config import (
 from constants import SECURITY_SCORE_INSUFFICIENT_DATA_LABEL
 from core.schema import normalize_reasons, normalize_relative_path, scanner_file_name
 from intelligence.aggregator import calculate_security_score_breakdown
+from intelligence.assistant import DEFAULT_GEMINI_TIMEOUT_SECONDS, explain_alert
 from scanner.masking import MASKED_VALUE, mask_finding, mask_report_data
 from scanner.report import scan_file
 from scanner.scanner import FileScanner
@@ -421,3 +424,31 @@ def get_alerts(
         for row in rows
     ]
     return AlertsListResponse(count=len(alerts), alerts=alerts)
+
+
+def explain_alert_by_id(
+    alert_id: int,
+    db_path: Path | str | None = None,
+    *,
+    timeout: float = DEFAULT_GEMINI_TIMEOUT_SECONDS,
+) -> AlertExplanationResponse | None:
+    """Explain a single persisted alert using only allow-listed masked evidence."""
+    row = get_alert_row(alert_id, db_path)
+    if row is None:
+        return None
+    explanation = explain_alert(row, timeout=timeout)
+    return AlertExplanationResponse(
+        alert_id=int(row["id"]),
+        mode=explanation.mode,
+        is_ai_generated=explanation.is_ai_generated,
+        label=explanation.label,
+        provider=explanation.provider,
+        model=explanation.model,
+        fallback_reason=explanation.fallback_reason,
+        summary=explanation.summary,
+        why_flagged=explanation.why_flagged,
+        recommended_next_steps=explanation.recommended_next_steps,
+        disclaimer=explanation.disclaimer,
+        evidence_fields_sent=explanation.evidence_fields_sent,
+        generated_at=explanation.generated_at,
+    )

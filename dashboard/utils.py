@@ -245,3 +245,35 @@ def executive_recommendations(data: DashboardData) -> list[str]:
         recommendations.append("Review anomaly evidence against access policy before closing or escalating each investigation.")
 
     return recommendations
+
+
+_FALLBACK_REASON_MESSAGES: dict[str, str] = {
+    "missing_api_key": "GEMINI_API_KEY is not set; showing deterministic rule-based explanation.",
+    "invalid_model": "GEMINI_MODEL is invalid; showing deterministic rule-based explanation.",
+    "timeout": "Gemini API request timed out; showing deterministic rule-based explanation.",
+    "http_error": "Gemini API returned an error; showing deterministic rule-based explanation.",
+    "network_error": "Gemini API could not be reached; showing deterministic rule-based explanation.",
+    "invalid_response": "Gemini API returned an unusable response; showing deterministic rule-based explanation.",
+}
+
+
+def format_fallback_reason(reason: str | None) -> str:
+    """Map an assistant fallback code to a safe user-facing message."""
+    if not reason:
+        return "Showing deterministic rule-based explanation."
+    return _FALLBACK_REASON_MESSAGES.get(
+        str(reason),
+        "Gemini API unavailable; showing deterministic rule-based explanation.",
+    )
+
+
+def explanation_event_key(event: dict[str, Any], index: Any) -> str:
+    """Build a stable session-cache key identifying a single selected event."""
+    parts = (
+        str(index),
+        str(event.get("timestamp") or ""),
+        str(event.get("file_name") or ""),
+        str(event.get("risk_score") or ""),
+        str(event.get("action") or ""),
+    )
+    return "|".join(parts)

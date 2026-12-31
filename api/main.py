@@ -1,9 +1,10 @@
 """Minimal FastAPI application for SecureScope.
 
-Exposes only four endpoints:
+Exposes only five endpoints:
 - GET /health
 - GET /security-score
 - GET /alerts
+- POST /alerts/{alert_id}/explain (masked single-alert explanation with fallback)
 - POST /scans (scans sample_data/ only; no arbitrary paths, uploads, or auth)
 """
 
@@ -14,12 +15,15 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 import uvicorn
-from fastapi import FastAPI, HTTPException, Query, Request, status
+from fastapi import FastAPI, HTTPException, Path as FastAPIPath, Query, Request, status
 
+from config import load_local_env
 from api.db import check_db_health, init_db
 from api.schemas import (
+    AlertExplanationResponse,
     AlertSource,
     AlertsListResponse,
+    ExplainRequest,
     HealthResponse,
     ScanRequest,
     ScanResponse,
@@ -27,6 +31,7 @@ from api.schemas import (
     Severity,
 )
 from api.service import (
+    explain_alert_by_id,
     get_alerts,
     get_security_score,
     run_sample_data_scan,
@@ -46,6 +51,7 @@ def get_bind_port() -> int:
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    load_local_env()
     init_db()
     seed_from_unified_report_if_empty()
     yield
@@ -58,7 +64,7 @@ def create_app() -> FastAPI:
         version="1.0.0",
         description=(
             "Small local API backed by SQLite for health checks, operational security score, "
-            "masked alerts, and sample_data-only scanning."
+            "masked alerts, single-alert explanations, and sample_data-only scanning."
         ),
         lifespan=lifespan,
     )
@@ -83,6 +89,29 @@ def create_app() -> FastAPI:
         limit: int = Query(default=50, ge=1, le=200),
     ) -> AlertsListResponse:
         return get_alerts(severity=severity, source=source, limit=limit)
+
+    @application.post(
+        "/alerts/{alert_id}/explain",
+        response_model=AlertExplanationResponse,
+    )
+    def explain_single_alert(
+        request: Request,
+        alert_id: int = FastAPIPath(..., ge=1),
+        payload: ExplainRequest | None = None,
+    ) -> AlertExplanationResponse:
+        del payload  # Empty schema enforced via extra="forbid".
+        if request.query_params:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                detail="Query parameters are not allowed; explain accepts only a single alert ID.",
+            )
+        explanation = explain_alert_by_id(alert_id)
+        if explanation is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail=f"Alert {alert_id} not found.",
+            )
+        return explanation
 
     @application.post(
         "/scans",
@@ -111,6 +140,7 @@ app = create_app()
 
 
 if __name__ == "__main__":
+    load_local_env()
     uvicorn.run(
         "api.main:app",
         host=get_bind_host(),
