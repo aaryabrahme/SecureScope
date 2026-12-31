@@ -5,7 +5,8 @@ SUPPORTED_EXTENSIONS = {
     ".txt",
     ".csv",
     ".pdf",
-    ".docx"
+    ".docx",
+    ".xlsx",
 }
 
 

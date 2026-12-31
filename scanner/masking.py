@@ -70,6 +70,13 @@ def redact_text(text: str) -> str:
     for data_type, details in PATTERNS.items():
         if data_type == "PASSWORD_EXPOSURE":
             continue
-        redacted = details["regex"].sub(MASKED_VALUE, redacted)
+        validator = details.get("validator")
+        if validator is None:
+            redacted = details["regex"].sub(MASKED_VALUE, redacted)
+        else:
+            def _replace_validated(match: re.Match[str], _validator=validator) -> str:
+                return MASKED_VALUE if _validator(match.group(0)) else match.group(0)
+
+            redacted = details["regex"].sub(_replace_validated, redacted)
 
     return redacted

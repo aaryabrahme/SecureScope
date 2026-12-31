@@ -79,7 +79,7 @@ def test_detection_and_deduplication_keep_working_while_scan_file_masks(tmp_path
                 "contact alice@example.com",
                 "phone 9876543210",
                 "pan ABCDE1234F",
-                "aadhaar 1234 5678 9012",
+                "aadhaar 2345 6789 0124",
                 "password=supersecret",
                 aws_key,
                 gh_token,
@@ -118,13 +118,30 @@ def test_detection_and_deduplication_keep_working_while_scan_file_masks(tmp_path
         "alice@example.com",
         "9876543210",
         "ABCDE1234F",
-        "1234 5678 9012",
+        "2345 6789 0124",
         "supersecret",
         aws_key,
         gh_token,
         "X9kL2mN8pQ4rT7vW1yZ5aB3cD6",
     ):
         assert raw not in serialized
+
+
+def test_aadhaar_validator_rejects_invalid_and_leading_one_in_detection_and_logs():
+    valid_aadhaar = "2345 6789 0124"
+    bad_checksum = "2345 6789 0123"
+    leading_one_verhoeff = "1234 5678 9010"
+    sample_text = f"valid={valid_aadhaar} bad={bad_checksum} lead1={leading_one_verhoeff}"
+
+    findings = detect_sensitive_data(sample_text)
+    aadhaar_findings = [item for item in findings if item["type"] == "AADHAAR"]
+    assert [item["value"] for item in aadhaar_findings] == [valid_aadhaar]
+
+    redacted = redact_text(sample_text)
+    assert valid_aadhaar not in redacted
+    assert f"valid={MASKED_VALUE}" in redacted
+    assert f"bad={bad_checksum}" in redacted
+    assert f"lead1={leading_one_verhoeff}" in redacted
 
 
 def test_console_print_report_masks_unmasked_values(capsys):

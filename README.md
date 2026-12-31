@@ -23,7 +23,7 @@
 
 SecureScope is a local Python prototype that combines basic Data Security Posture Management (DSPM) concepts with unsupervised anomaly detection on synthetic access logs. It runs an offline batch pipeline across four stages and displays the resulting JSON snapshot in a Streamlit dashboard:
 
-1. **Sensitive-data scanner (`scanner/`)** — scans local `.txt`, `.csv`, `.pdf`, and `.docx` files for PII, credentials, cloud tokens, and high-entropy strings, redacts matched values, and scores each file.
+1. **Sensitive-data scanner (`scanner/`)** — scans local `.txt`, `.csv`, `.pdf`, `.docx` (including tables and nested tables), and `.xlsx` files for PII, credentials, cloud tokens, and high-entropy strings, validates Aadhaar candidates with the Verhoeff checksum, redacts matched values, and scores each file.
 2. **Insider-risk anomaly detector (`anomaly/`)** — generates synthetic access logs, builds strictly past-only causal behavioral features, selects a model on a chronological validation split, and scores events.
 3. **Risk correlation (`core/`)** — joins anomaly events with matching scanner results by relative file path and computes a combined event risk score.
 4. **Unified report & dashboard (`intelligence/`, `dashboard/`)** — builds `reports/unified/security_report.json` with summary metrics, event distributions, model provenance, a heuristic organizational security score, and the top 10 highest-risk events for triage in Streamlit.
@@ -42,7 +42,7 @@ Try the deployed Streamlit dashboard: **https://securescope.streamlit.app**
 
 ### 1. Sensitive Data Scanner (`scanner/`)
 
-- **Supported file types:** `.txt`, `.csv`, `.pdf`, `.docx` (discovered recursively via `FileScanner`; unsupported files such as `sample_data/photo.jpg` are skipped).
+- **Supported file types:** `.txt`, `.csv`, `.pdf`, `.docx` (body paragraphs and tables, including nested tables with merged-cell deduplication), and `.xlsx` (cell values across all worksheets) — discovered recursively via `FileScanner`; unsupported files such as `sample_data/photo.jpg` are skipped.
 - **Regex detectors (`scanner/regex_patterns.py`):**
 
   | Finding Type | Risk | Pattern Scope |
@@ -50,7 +50,7 @@ Try the deployed Streamlit dashboard: **https://securescope.streamlit.app**
   | `EMAIL` | `MEDIUM` | Standard email addresses |
   | `PHONE` | `MEDIUM` | 10-digit Indian mobile numbers (`\b[6-9]\d{9}\b`) |
   | `PAN` | `HIGH` | Indian PAN format (`\b[A-Z]{5}[0-9]{4}[A-Z]\b`) |
-  | `AADHAAR` | `HIGH` | 12-digit grouped number (`\b\d{4}\s?\d{4}\s?\d{4}\b`) |
+  | `AADHAAR` | `HIGH` | 12-digit number starting with `2–9` (spaced, hyphenated, or unspaced), non-uniform digits, validated with Verhoeff checksum |
   | `PASSWORD_EXPOSURE` | `CRITICAL` | `password`, `passwd`, or `pwd` followed by `:` or `=` and a value |
   | `AWS_ACCESS_KEY` | `CRITICAL` | AWS access key IDs (`\bAKIA[0-9A-Z]{16}\b`) |
   | `GITHUB_TOKEN` | `CRITICAL` | Classic GitHub PATs (`\bghp_[A-Za-z0-9]{36}\b`) |
@@ -325,6 +325,7 @@ Please treat SecureScope as a learning prototype, not a production security tool
 - **Weak slow-exfiltration detection:** Even the chosen LOF model misses **12 of 26** `slow_exfiltration` test events (**53.85% recall**) while flagging **6 of 34** benign `month_end_rush` events (**17.65% FPR**).
 - **Heuristic score weights and scale assumption:** Event risk weights, unified correlation weights (`0.4 / 0.6`), and the security score v2.0 penalties, caps, thresholds, and `5.0 alerts/day` saturation limit are heuristic choices tied to a ~100-employee / ~200-event-per-day demo dataset.
 - **Old secrets possibly remaining in Git history:** Earlier commits predating value masking and report untracking may still contain unmasked sample values or old secrets in Git history; history has not been rewritten.
+- **Scanner extraction limitations:** DOCX **headers and footers** are not extracted (body paragraphs, tables, and nested tables are covered). Excel **sheet tab names** are not extracted, and `.xlsx` formula cells without cached values are skipped (`data_only=True`). Verhoeff validation eliminates ~90% of random 12-digit false positives, but non-Aadhaar 12-digit identifiers starting with `2–9` can still pass the checksum by chance.
 - **Prototype-only scope:** Batch execution on local files only. There is no real-time log ingestion, SIEM integration, authentication, RBAC, cloud connector, or Settings page. The `Risk Explorer` page and `Reports` CSV export include only the top 10 highest-risk events from `reports/unified/security_report.json`.
 
 ---
@@ -341,7 +342,7 @@ SecureScope/
 ├── requirements-dev.txt            # Runtime + pytest
 ├── .github/workflows/tests.yml     # CI workflow running pytest on Python 3.13
 ├── .devcontainer/devcontainer.json # Codespaces / Dev Container config
-├── scanner/                        # File discovery, TXT/CSV/PDF/DOCX readers, regex, entropy, masking, risk
+├── scanner/                        # File discovery, TXT/CSV/PDF/DOCX/XLSX readers, regex, validators, entropy, masking, risk
 ├── anomaly/                        # Generator, causal features, evaluation, model manager, pipeline, risk
 ├── core/                           # Schema helpers, report correlation, unified event risk engine
 ├── intelligence/                   # Unified security report aggregator & security score v2.0
@@ -388,7 +389,7 @@ SecureScope/
 
 - **Language:** Python (CI: 3.13; devcontainer: 3.11)
 - **ML & Data:** `scikit-learn`, `pandas`, `joblib`
-- **File Parsing:** `pypdf`, `python-docx`
+- **File Parsing:** `pypdf`, `python-docx`, `openpyxl`
 - **Dashboard & Charts:** `streamlit`, `plotly`
 - **Testing & CI:** `pytest`, GitHub Actions
 
