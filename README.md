@@ -124,7 +124,7 @@ Deterministically generates (seed `42`) a simulated 90-day access-log dataset ma
 - `intelligence/aggregator.py` generates `reports/unified/security_report.json`, which is the single data source read by the Streamlit app. It includes summary totals, high-risk/critical files, severity/status/score-bin distributions across **all** correlated events, model provenance, the security score v2.0 breakdown, and the **top 10** highest-risk events.
 - **Dashboard pages** (sidebar labels in `dashboard/theme.py`):
   - **Overview** (`dashboard/0_Home.py`) — headline metrics, threat highlights, model caption, quick queue
-  - **Security Posture** (`dashboard/pages/1_Overview.py`) — security score gauge, penalty breakdown chart and table, event distributions (note: `risk_trend` is not populated in the current snapshot report and renders an empty state)
+  - **Security Posture** (`dashboard/pages/1_Overview.py`) — security score gauge, penalty breakdown chart and table, event distributions
   - **Risk Explorer** (`dashboard/pages/2_Risk_Explorer.py`) — severity, action, and location filters, rationale view over the top 10 priority events, and an on-demand **Alert explanation assistant** panel (button click, session-cached, with a `View masked evidence sent to assistant` JSON expander)
   - **Intelligence Center** (`dashboard/pages/4_Intelligence.py`) — executive posture interpretation and summary tables
   - **Reports** (`dashboard/pages/3_Reports.py`) — download buttons for the unified JSON report and the top 10 priority events CSV
