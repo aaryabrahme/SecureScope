@@ -34,9 +34,14 @@ def detect_sensitive_data(text: str) -> list[dict[str, Any]]:
             )
             continue
 
+        validator = details.get("validator")
+
         for match in matches:
 
             value = match[-1] if isinstance(match, tuple) else match
+
+            if validator is not None and not validator(value):
+                continue
 
             finding = {
                 "type": data_type,

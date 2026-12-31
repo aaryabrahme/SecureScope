@@ -1,0 +1,136 @@
+{
+  "description": "Strictly made-up labelled scanner test fixtures with valid values and traps.",
+  "files": {
+    "pii_and_secrets_mixed.txt": {
+      "expected_counts": {
+        "EMAIL": 2,
+        "PHONE": 2,
+        "PAN": 1,
+        "AADHAAR": 3,
+        "PASSWORD_EXPOSURE": 2,
+        "AWS_ACCESS_KEY": 1,
+        "GITHUB_TOKEN": 1,
+        "HIGH_ENTROPY_SECRET": 1
+      },
+      "traps": [
+        "incomplete email (not-an-email@), localhost email (admin@localhost), asset string (banner_v1@2x.png)",
+        "phone prefix 5, 9-digit phone, 11-digit phone",
+        "lowercase PAN, PAN ending in digit",
+        "2 invalid-checksum 12-digit numbers, leading-0 Verhoeff-passing, leading-1 Verhoeff-passing, uniform 9999 9999 9999, mixed separator, 16-digit, 11-digit",
+        "2 non-Aadhaar 12-digit IDs starting 2-9 that pass Verhoeff by chance (order_id, tracking_id)",
+        "forgot_password: true (known regex quirk without leading word boundary), password_policy note",
+        "short AWS key, wrong-prefix AWS key",
+        "short GitHub token, gho_ prefix token",
+        "URL, Windows path, long word, camelCase, snake_case, short high-entropy string"
+      ]
+    },
+    "employees_mixed.csv": {
+      "expected_counts": {
+        "EMAIL": 2,
+        "PHONE": 2,
+        "PAN": 2,
+        "AADHAAR": 1,
+        "PASSWORD_EXPOSURE": 0,
+        "AWS_ACCESS_KEY": 0,
+        "GITHUB_TOKEN": 0,
+        "HIGH_ENTROPY_SECRET": 0
+      },
+      "traps": [
+        "incomplete email, prefix-5 phone, lowercase PAN, invalid-checksum Aadhaar, leading-1 failing 123456789012"
+      ]
+    },
+    "hr_tables_and_traps.docx": {
+      "expected_counts": {
+        "EMAIL": 1,
+        "PHONE": 1,
+        "PAN": 1,
+        "AADHAAR": 3,
+        "PASSWORD_EXPOSURE": 1,
+        "AWS_ACCESS_KEY": 0,
+        "GITHUB_TOKEN": 0,
+        "HIGH_ENTROPY_SECRET": 1
+      },
+      "traps": [
+        "invalid-checksum Aadhaar in table cell",
+        "horizontally merged cell must emit each finding only once",
+        "nested table cell Aadhaar and phone must both be detected"
+      ]
+    },
+    "finance_sheets_and_traps.xlsx": {
+      "expected_counts": {
+        "EMAIL": 2,
+        "PHONE": 2,
+        "PAN": 1,
+        "AADHAAR": 3,
+        "PASSWORD_EXPOSURE": 1,
+        "AWS_ACCESS_KEY": 0,
+        "GITHUB_TOKEN": 0,
+        "HIGH_ENTROPY_SECRET": 0
+      },
+      "traps": [
+        "invalid-checksum Aadhaar on Traps sheet",
+        "leading-1 Verhoeff-passing 12-digit number on Traps sheet",
+        "hyphenated non-Aadhaar invoice ID starting 8 that passes Verhoeff by chance",
+        "8-digit phone trap"
+      ]
+    },
+    "summary_and_traps.pdf": {
+      "expected_counts": {
+        "EMAIL": 1,
+        "PHONE": 0,
+        "PAN": 1,
+        "AADHAAR": 1,
+        "PASSWORD_EXPOSURE": 0,
+        "AWS_ACCESS_KEY": 0,
+        "GITHUB_TOKEN": 0,
+        "HIGH_ENTROPY_SECRET": 0
+      },
+      "traps": [
+        "invalid-checksum Aadhaar",
+        "leading-0 Verhoeff-passing 12-digit number"
+      ]
+    }
+  },
+  "raw_values_must_not_leak": [
+    "alice.demo@example.com",
+    "hr-team@fake-corp.example",
+    "one.demo@example.com",
+    "three.demo@example.test",
+    "memo.owner@example.com",
+    "alpha.demo@example.com",
+    "beta.demo@example.com",
+    "pdf.demo@example.com",
+    "9000000001",
+    "6000000004",
+    "8000000002",
+    "7000000003",
+    "9123456789",
+    "9876543210",
+    "8765432109",
+    "ABCDE1234F",
+    "ZYXWV9876A",
+    "LMNOP4321Q",
+    "QWERT5678Y",
+    "ASDFG6789K",
+    "PLKJH2468Z",
+    "2345 6789 0124",
+    "3456-7890-1238",
+    "456789012341",
+    "5678 9012 3458",
+    "6789 0123 4560",
+    "7890-1234-5674",
+    "890123456784",
+    "9012 3456 7892",
+    "246801357917",
+    "357912468022",
+    "2357 1113 1719",
+    "DemoPass!99",
+    "FakeSecret#42",
+    "MockKey@2026",
+    "SheetPass!77",
+    "AKIA0000000000FAKE01",
+    "ghp_0000FakeTokenForUnitTest000000000001",
+    "qW8zK3mP9xR2vT7nL4bY6dH1",
+    "vK9_mQ2-xP7nL4wR8zT1"
+  ]
+}

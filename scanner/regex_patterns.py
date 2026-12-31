@@ -15,6 +15,7 @@ from constants import (
     HIGH_RISK,
     CRITICAL_RISK,
 )
+from scanner.validators import is_valid_aadhaar
 
 PATTERNS: dict[str, dict[str, Any]] = {
 
@@ -45,9 +46,10 @@ PATTERNS: dict[str, dict[str, Any]] = {
 
     "AADHAAR": {
         "regex": re.compile(
-            r"\b\d{4}\s?\d{4}\s?\d{4}\b"
+            r"\b[2-9]\d{3}(?: \d{4} \d{4}|-\d{4}-\d{4}|\d{8})\b"
         ),
         "risk": HIGH_RISK,
+        "validator": is_valid_aadhaar,
     },
 
     # --------------------------------------------------
