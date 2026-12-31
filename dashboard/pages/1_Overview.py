@@ -4,7 +4,6 @@ import streamlit as st
 from charts import (
     anomaly_distribution_chart,
     risk_distribution_chart,
-    risk_trend_chart,
     security_score_breakdown_chart,
     security_score_gauge,
     severity_chart,
@@ -169,11 +168,6 @@ with row_two[0]:
         empty_state("Anomaly distribution unavailable", "Regenerate the unified report to include anomaly counts across all correlated events.")
     else:
         st.plotly_chart(anomaly_distribution_chart(data.risk_status_counts), width="stretch")
-with row_two[1]:
-    if data.risk_trend.empty:
-        empty_state("Risk trend unavailable", "The current unified report is a snapshot. Add a risk_trend field to future reports to enable longitudinal posture analytics.")
-    else:
-        st.plotly_chart(risk_trend_chart(data.risk_trend), width="stretch")
 
 premium_divider()
 section_header("Executive recommendations", "Action-oriented guidance based on the report's current posture and findings.")
