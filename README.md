@@ -381,12 +381,12 @@ Implemented in [`intelligence/aggregator.py`](intelligence/aggregator.py) using 
 
 The sample data is intentionally full of exposed secrets and personal data, so a Weak rating is expected.
 
-$$\text{score} = \text{round}\big(\max(0,\; 100 - P_{\text{crit}} - P_{\text{high\_risk}} - P_{\text{anomaly}})\big)$$
+$$\text{score} = \text{round}\big(\max(0, 100 - P_{\text{crit}} - P_{\text{high-risk}} - P_{\text{anomaly}})\big)$$
 
 | Component | Max Penalty | Formula |
 |---|---:|---|
 | $P_{\text{crit}}$ (critical exposures) | 40 | `0` if `critical_files == 0`, else `min(40, 15 + 10 * critical_files)` (files with any `CRITICAL` finding) |
-| $P_{\text{high\_risk}}$ (high-risk file share) | 30 | `30 * (high_risk_files / files_scanned)` where `risk_level` is `HIGH` or `CRITICAL` |
+| $P_{\text{high-risk}}$ (high-risk file share) | 30 | `30 * (high_risk_files / files_scanned)` where `risk_level` is `HIGH` or `CRITICAL` |
 | $P_{\text{anomaly}}$ (recent anomaly rate) | 30 | `30 * min(recent_alerts_per_day / 5.0, 1.0)` over the trailing 7 calendar days ending on the latest event date (clipped to observed span; 1-day fallback if timestamps are unavailable) |
 
 - **Posture labels:** `Strong` (`>= 80`), `Moderate` (`50–79`), `Weak` (`< 50`). If either scanner or event records are missing/empty, the score is `None` and the label is `Insufficient data`.
@@ -395,7 +395,7 @@ $$\text{score} = \text{round}\big(\max(0,\; 100 - P_{\text{crit}} - P_{\text{hig
   - `6` files scanned, `10` sensitive findings, `3` high-risk files, `2` critical files (`HR/employee_offer.docx`, `salary.txt`)
   - `19,663` events analyzed, `297` operational anomalies across all dates (not an evaluation metric)
   - `19` anomalies in the trailing 7 days (`2026-12-23` – `2026-12-29`) → `2.71 alerts/day`
-  - $P_{\text{crit}} = 35.0$, $P_{\text{high\_risk}} = 15.0$, $P_{\text{anomaly}} = 16.3$ → total penalty `66.3` → **Security Score: `34/100` (`Weak`)**
+  - $P_{\text{crit}} = 35.0$, $P_{\text{high-risk}} = 15.0$, $P_{\text{anomaly}} = 16.3$ → total penalty `66.3` → **Security Score: `34/100` (`Weak`)**
 
 ---
 
