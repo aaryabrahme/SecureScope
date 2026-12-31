@@ -50,7 +50,7 @@ with left:
             "Missing or empty scan or event log data. Run the full pipeline to compute a security score.",
         )
     else:
-        st.plotly_chart(security_score_gauge(data.security_score), use_container_width=True)
+        st.plotly_chart(security_score_gauge(data.security_score), width="stretch")
 with right:
     status_badge(status, tone)
     st.markdown("#### Organizational risk index")
@@ -108,11 +108,11 @@ else:
     with bd_left:
         breakdown_fig = security_score_breakdown_chart(breakdown)
         if breakdown_fig.data:
-            st.plotly_chart(breakdown_fig, use_container_width=True)
+            st.plotly_chart(breakdown_fig, width="stretch")
         else:
             empty_state("Penalties unavailable", "No scored components are available for charting.")
     with bd_right:
-        st.dataframe(pd.DataFrame(breakdown_rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(breakdown_rows), width="stretch", hide_index=True)
 
     heuristic_notice = breakdown.get("heuristic_notice")
     if heuristic_notice:
@@ -155,24 +155,24 @@ with row_one[0]:
     if sum(data.severity_counts.values()) == 0:
         empty_state("Severity distribution unavailable", "Regenerate the unified report to include counts across all correlated events.")
     else:
-        st.plotly_chart(severity_chart(data.severity_counts), use_container_width=True)
+        st.plotly_chart(severity_chart(data.severity_counts), width="stretch")
 with row_one[1]:
     if sum(data.risk_score_bins.values()) == 0:
         empty_state("Risk distribution unavailable", "Regenerate the unified report to include risk score bins across all correlated events.")
     else:
-        st.plotly_chart(risk_distribution_chart(data.risk_score_bins), use_container_width=True)
+        st.plotly_chart(risk_distribution_chart(data.risk_score_bins), width="stretch")
 
 row_two = st.columns(2)
 with row_two[0]:
     if sum(data.risk_status_counts.values()) == 0:
         empty_state("Anomaly distribution unavailable", "Regenerate the unified report to include anomaly counts across all correlated events.")
     else:
-        st.plotly_chart(anomaly_distribution_chart(data.risk_status_counts), use_container_width=True)
+        st.plotly_chart(anomaly_distribution_chart(data.risk_status_counts), width="stretch")
 with row_two[1]:
     if data.risk_trend.empty:
         empty_state("Risk trend unavailable", "The current unified report is a snapshot. Add a risk_trend field to future reports to enable longitudinal posture analytics.")
     else:
-        st.plotly_chart(risk_trend_chart(data.risk_trend), use_container_width=True)
+        st.plotly_chart(risk_trend_chart(data.risk_trend), width="stretch")
 
 premium_divider()
 section_header("Executive recommendations", "Action-oriented guidance based on the report's current posture and findings.")
