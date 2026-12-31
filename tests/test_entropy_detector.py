@@ -79,6 +79,12 @@ def test_detects_secrets_wrapped_in_punctuation_and_masks(text, raw_secret):
         "getUserAuthenticationToken",
         "processSecurityEventsReport",
         "handleRequestValidationError",
+        # Label names ending in ':'
+        "aadhaar_trap_bad_checksum_plain:",
+        "tracking_id_chance_verhoeff_trap:",
+        "customer-satisfaction-survey:",
+        "getUserAuthenticationToken:",
+        "telecommunicationsnetwork:",
         # URLs
         "https://example.com/api/v1/users/profile?id=12345&tab=settings",
         "https://github.com/aaryabrahme/SecureScope",
@@ -99,10 +105,21 @@ def test_detects_secrets_wrapped_in_punctuation_and_masks(text, raw_secret):
         "scanner/secret_detector.py",
         # Shorter than MIN_SECRET_LENGTH
         "aB3k9Lp2Qx7Mz4Rn8Ty",
+        "aB3k9Lp2Qx7Mz4Rn8Ty:",
     ],
 )
 def test_ignores_words_identifiers_urls_paths_and_short_strings(token):
     assert detect_high_entropy_strings(token) == []
+
+
+def test_detects_full_length_secret_followed_by_colon():
+    secret = "aB3k9Lp2Qx7Mz4Rn8Ty1"
+    findings = detect_high_entropy_strings(f"{secret}:")
+
+    assert len(findings) == 1
+    assert findings[0]["type"] == "HIGH_ENTROPY_SECRET"
+    assert findings[0]["value"] == MASKED_VALUE
+    assert secret not in json.dumps(findings)
 
 
 def test_scan_file_labels_and_masks_entropy_findings_without_regex_duplicates(tmp_path):

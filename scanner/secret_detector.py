@@ -11,7 +11,7 @@ from scanner.entropy import calculate_entropy
 from scanner.masking import MASKED_VALUE
 
 _LEADING_TRIM = "\"'(),;[]{}<>"
-_TRAILING_TRIM = "\"'(),;[]{}<>."
+_TRAILING_TRIM = "\"'(),;[]{}<>." + ":"
 
 _URL_RE = re.compile(
     r"^(?:https?|ftp|ftps|ws|wss|file|mailto)://|^(?:www\.)[A-Za-z0-9.-]+\.[A-Za-z]{2,}",

@@ -268,6 +268,7 @@ def test_post_scans_rejects_arbitrary_paths_and_only_minimal_routes_exist(tmp_pa
         "/health",
         "/security-score",
         "/alerts",
+        "/alerts/{alert_id}/explain",
         "/scans",
     }
 
@@ -359,3 +360,146 @@ def test_real_sample_data_scan_does_not_modify_tracked_reports(tmp_path, monkeyp
 
     assert tracked_scanner.read_text(encoding="utf-8") == before_scanner
     assert tracked_unified.read_text(encoding="utf-8") == before_unified
+
+
+def test_explain_alert_endpoint_mocked_gemini_fallback_and_validation(tmp_path, monkeypatch):
+    import urllib.request
+
+    db_path = tmp_path / "explain.db"
+    monkeypatch.setenv("SECURESCOPE_DB_PATH", str(db_path))
+    monkeypatch.setattr(api_main, "seed_from_unified_report_if_empty", lambda: False)
+
+    db.init_db(db_path)
+    db.save_scan_and_alerts(
+        db_path=db_path,
+        origin="seeded_report",
+        source_report="reports/unified/security_report.json",
+        source_generated_at="2026-12-29 14:16:33",
+        files_scanned=2,
+        sensitive_findings=2,
+        high_risk_files=1,
+        critical_files=1,
+        score_breakdown={"score": 40, "label": "Weak", "components": {}},
+        created_at="2026-12-30T00:00:00Z",
+        findings=[],
+        alerts=[
+            {
+                "source": "scanner",
+                "origin": "live_scan",
+                "source_report": None,
+                "source_generated_at": None,
+                "timestamp": "2026-12-30T00:00:00Z",
+                "severity": "HIGH",
+                "risk_score": 60,
+                "file_name": "HR/salary.txt",
+                "reasons": ["PASSWORD_EXPOSURE"],
+                "findings": [
+                    {"type": "PASSWORD_EXPOSURE", "value": MASKED_VALUE, "risk": "CRITICAL"}
+                ],
+            },
+            {
+                "source": "insider_risk",
+                "origin": "seeded_report",
+                "source_report": "reports/unified/security_report.json",
+                "source_generated_at": "2026-12-29 14:16:33",
+                "timestamp": "2026-12-29 03:00:00",
+                "severity": "CRITICAL",
+                "risk_score": 90,
+                "file_name": "HR/employee_offer.docx",
+                "employee_id": "EMP099",
+                "action": "EXPORT",
+                "location": "VPN",
+                "device": "Personal",
+                "risk_status": "ANOMALY",
+                "reasons": ["After-hours login", "Personal device"],
+                "findings": [
+                    {"type": "EMAIL", "value": MASKED_VALUE, "risk": "MEDIUM"}
+                ],
+            },
+        ],
+        replace_scanner_alerts=False,
+    )
+
+    with TestClient(api_main.create_app()) as client:
+        alerts = client.get("/alerts").json()["alerts"]
+        insider_id = next(a["id"] for a in alerts if a["source"] == "insider_risk")
+        scanner_id = next(a["id"] for a in alerts if a["source"] == "scanner")
+
+        assert client.post("/alerts/9999/explain").status_code == 404
+        assert client.post("/alerts/0/explain").status_code == 422
+        assert client.post(f"/alerts/{insider_id}/explain", json={"employee_id": "EMP099"}).status_code == 422
+        assert client.post(f"/alerts/{insider_id}/explain?batch=true").status_code == 422
+
+        # Fallback without GEMINI_API_KEY
+        monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+        fb = client.post(f"/alerts/{scanner_id}/explain")
+        assert fb.status_code == 200
+        fb_json = fb.json()
+        assert fb_json["alert_id"] == scanner_id
+        assert fb_json["mode"] == "rule_based"
+        assert fb_json["is_ai_generated"] is False
+        assert "Rule-based" in fb_json["label"]
+        assert fb_json["fallback_reason"] == "missing_api_key"
+        assert "file_name" not in fb_json["evidence_fields_sent"]
+        assert "salary.txt" not in json.dumps(fb_json)
+
+        # Mocked Gemini happy path
+        captured: dict[str, str] = {}
+
+        class _MockResp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+            def read(self) -> bytes:
+                return json.dumps(
+                    {
+                        "candidates": [
+                            {
+                                "content": {
+                                    "parts": [
+                                        {
+                                            "text": json.dumps(
+                                                {
+                                                    "summary": "Critical after-hours export indicator on a .docx file.",
+                                                    "why_flagged": ["After-hours login via VPN."],
+                                                    "recommended_next_steps": ["Check audit logs."],
+                                                }
+                                            )
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                ).encode("utf-8")
+
+        def fake_urlopen(request, timeout):
+            del timeout
+            captured["body"] = request.data.decode("utf-8")
+            captured["url"] = request.full_url
+            return _MockResp()
+
+        monkeypatch.setenv("GEMINI_API_KEY", "fake-api-key")
+        monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+
+        ai = client.post(f"/alerts/{insider_id}/explain")
+        assert ai.status_code == 200
+        ai_json = ai.json()
+        assert ai_json["alert_id"] == insider_id
+        assert ai_json["mode"] == "ai"
+        assert ai_json["is_ai_generated"] is True
+        assert "AI-generated" in ai_json["label"]
+        assert ai_json["provider"] == "gemini"
+        assert ai_json["model"] == "gemini-3.5-flash-lite"
+        assert "file_name" not in ai_json["evidence_fields_sent"]
+        assert "file_extension" in ai_json["evidence_fields_sent"]
+        assert "EMP099" not in captured["body"]
+        assert "employee_offer.docx" not in captured["body"]
+        assert "file_name" not in captured["body"]
+        assert "scenario" not in captured["body"]
+        assert "is_anomaly" not in captured["body"]
+        assert "fake-api-key" not in captured["url"]
+        assert "fake-api-key" not in json.dumps(ai_json)

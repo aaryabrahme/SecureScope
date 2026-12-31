@@ -150,3 +150,20 @@ def test_format_score_breakdown_caption_lists_penalties():
     assert "Critical −35.0" in caption
     assert "High-risk share −15.0" in caption
     assert "Recent alerts/day −16.3" in caption
+
+
+def test_format_fallback_reason_and_explanation_event_key():
+    assert "GEMINI_API_KEY" in utils.format_fallback_reason("missing_api_key")
+    assert "timed out" in utils.format_fallback_reason("timeout")
+    assert "rule-based" in utils.format_fallback_reason(None)
+    assert "unavailable" in utils.format_fallback_reason("unexpected_code")
+
+    key_a = utils.explanation_event_key(
+        {"timestamp": "2026-12-29 01:00:00", "file_name": "a.txt", "risk_score": 80, "action": "EXPORT"},
+        0,
+    )
+    key_b = utils.explanation_event_key(
+        {"timestamp": "2026-12-29 02:00:00", "file_name": "b.txt", "risk_score": 70, "action": "VIEW"},
+        1,
+    )
+    assert key_a != key_b

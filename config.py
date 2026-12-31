@@ -1,4 +1,7 @@
+import os
 from pathlib import Path
+
+from dotenv import load_dotenv
 
 
 # =====================================
@@ -6,6 +9,26 @@ from pathlib import Path
 # =====================================
 
 BASE_DIR = Path(__file__).resolve().parent
+
+ENV_FILE_PATH = BASE_DIR / ".env"
+
+
+def load_local_env(dotenv_path: Path | str | None = None) -> bool:
+    """Load variables from a local ``.env`` file without overriding real env vars.
+
+    Disabled during pytest runs unless an explicit ``dotenv_path`` is provided so
+    automated tests never read a developer's real ``GEMINI_API_KEY``.
+    """
+    if dotenv_path is None:
+        if os.getenv("PYTEST_CURRENT_TEST"):
+            return False
+        resolved = ENV_FILE_PATH
+    else:
+        resolved = Path(dotenv_path)
+
+    if not resolved.is_file():
+        return False
+    return bool(load_dotenv(dotenv_path=resolved, override=False))
 
 
 

@@ -95,13 +95,11 @@ def test_labelled_fixtures_mask_all_output_and_report_precision_recall():
     # - EMAIL: 1 asset filename trap (banner_v1@2x.png) matches email regex.
     # - AADHAAR: 3 non-Aadhaar 12-digit IDs starting 2-9 that pass Verhoeff by chance.
     # - PASSWORD_EXPOSURE: forgot_password: true matches because regex has no leading \b.
-    # - HIGH_ENTROPY_SECRET: 2 long snake_case label keys ending in ':' (':' not trimmed
-    #   by secret_detector._TRAILING_TRIM, so they bypass _is_word_or_identifier).
     assert metrics["EMAIL"]["fp"] == 1
     assert metrics["AADHAAR"]["fp"] == 3
     assert metrics["PASSWORD_EXPOSURE"]["fp"] == 1
-    assert metrics["HIGH_ENTROPY_SECRET"]["fp"] == 2
+    assert metrics["HIGH_ENTROPY_SECRET"]["fp"] == 0
 
     # Detectors with zero false positives on this fixture set.
-    for detector in ("PHONE", "PAN", "AWS_ACCESS_KEY", "GITHUB_TOKEN"):
+    for detector in ("PHONE", "PAN", "AWS_ACCESS_KEY", "GITHUB_TOKEN", "HIGH_ENTROPY_SECRET"):
         assert metrics[detector]["precision"] == 1.0, f"Unexpected FP for {detector}: {metrics[detector]}"

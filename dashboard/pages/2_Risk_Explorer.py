@@ -2,7 +2,17 @@ import streamlit as st
 
 from components import empty_state, risk_table, status_badge
 from theme import page_header, premium_divider, section_header, setup_page, sidebar
-from utils import available_columns, load_dashboard_data
+from utils import (
+    available_columns,
+    explanation_event_key,
+    format_fallback_reason,
+    load_dashboard_data,
+)
+from intelligence.assistant import (
+    DEFAULT_GEMINI_TIMEOUT_SECONDS,
+    build_safe_alert_evidence,
+    explain_alert,
+)
 
 def format_reasons(reasons) -> list[str]:
     if isinstance(reasons, list):
@@ -141,3 +151,55 @@ for reason in format_reasons(event.get("reasons")):
     st.write(f"• {reason}")
 
 st.info("Recommended workflow: validate the activity against access policy, review supporting audit logs, and record the disposition in your case-management process.")
+
+premium_divider()
+section_header(
+    "Alert explanation assistant",
+    "Generate an explanation for the selected alert only using masked, allow-listed evidence (no file contents, secrets, file name, employee ID, scenario, or is_anomaly).",
+)
+
+event_dict = event.to_dict()
+event_key = explanation_event_key(event_dict, selected_index)
+safe_evidence = build_safe_alert_evidence(event_dict)
+cache = st.session_state.setdefault("alert_explanations", {})
+
+if st.button("Explain selected alert", key=f"explain_{event_key}"):
+    if event_key not in cache:
+        with st.spinner("Generating alert explanation..."):
+            cache[event_key] = explain_alert(
+                event_dict,
+                timeout=DEFAULT_GEMINI_TIMEOUT_SECONDS,
+            )
+
+explanation = cache.get(event_key)
+if explanation is None:
+    st.caption(
+        "Click **Explain selected alert** to generate an advisory explanation. "
+        "Explanations are cached for this session and only requested on click."
+    )
+else:
+    if explanation.is_ai_generated:
+        status_badge(explanation.label, "neutral")
+        st.caption(
+            f"Source: Gemini ({explanation.model}) · Cached for this session · Advisory only."
+        )
+    else:
+        status_badge(explanation.label, "warning")
+        st.caption(
+            f"{format_fallback_reason(explanation.fallback_reason)} · Cached for this session."
+        )
+
+    st.markdown(f"**Summary:** {explanation.summary}")
+
+    st.markdown("**Why it was flagged**")
+    for item in explanation.why_flagged:
+        st.write(f"• {item}")
+
+    st.markdown("**Recommended next steps**")
+    for step in explanation.recommended_next_steps:
+        st.write(f"• {step}")
+
+    st.caption(explanation.disclaimer)
+
+with st.expander("View masked evidence sent to assistant"):
+    st.json(safe_evidence)

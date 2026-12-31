@@ -310,6 +310,46 @@ def get_latest_security_score_row(db_path: Path | str | None = None) -> dict[str
     return result
 
 
+def _hydrate_alert_row(row: sqlite3.Row) -> dict[str, Any]:
+    item = dict(row)
+    item["reasons"] = strip_forbidden_keys(json.loads(item.pop("reasons_json")))
+    item["findings"] = strip_forbidden_keys(mask_report_data(json.loads(item.pop("findings_json"))))
+    return item
+
+
+def get_alert_row(alert_id: int, db_path: Path | str | None = None) -> dict[str, Any] | None:
+    """Fetch a single sanitized alert by primary key."""
+    with connect_db(db_path) as conn:
+        row = conn.execute(
+            """
+            SELECT
+                id,
+                source,
+                origin,
+                source_report,
+                source_generated_at,
+                scan_id,
+                timestamp,
+                severity,
+                risk_score,
+                file_name,
+                employee_id,
+                action,
+                location,
+                device,
+                risk_status,
+                reasons_json,
+                findings_json
+            FROM alerts
+            WHERE id = ?
+            """,
+            (int(alert_id),),
+        ).fetchone()
+    if row is None:
+        return None
+    return _hydrate_alert_row(row)
+
+
 def list_alert_rows(
     db_path: Path | str | None = None,
     *,
@@ -359,10 +399,4 @@ def list_alert_rows(
             params,
         ).fetchall()
 
-    results: list[dict[str, Any]] = []
-    for row in rows:
-        item = dict(row)
-        item["reasons"] = strip_forbidden_keys(json.loads(item.pop("reasons_json")))
-        item["findings"] = strip_forbidden_keys(mask_report_data(json.loads(item.pop("findings_json"))))
-        results.append(item)
-    return results
+    return [_hydrate_alert_row(row) for row in rows]

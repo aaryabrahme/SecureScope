@@ -17,6 +17,12 @@ class ScanRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+class ExplainRequest(BaseModel):
+    """Empty request model for explaining a single alert by ID."""
+
+    model_config = ConfigDict(extra="forbid")
+
+
 class HealthResponse(BaseModel):
     status: Literal["ok", "error"]
     database: Literal["ok", "error"]
@@ -84,3 +90,19 @@ class ScanResponse(BaseModel):
     security_score: int | None = None
     security_score_label: str
     created_at: str
+
+
+class AlertExplanationResponse(BaseModel):
+    alert_id: int
+    mode: Literal["ai", "rule_based"]
+    is_ai_generated: bool
+    label: str
+    provider: str | None = None
+    model: str | None = None
+    fallback_reason: str | None = None
+    summary: str
+    why_flagged: list[str]
+    recommended_next_steps: list[str]
+    disclaimer: str
+    evidence_fields_sent: list[str]
+    generated_at: str
