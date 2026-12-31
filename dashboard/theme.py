@@ -51,7 +51,7 @@ def _navigation_item(label: str, page: str, icon: str | None, active_page: str):
                     page,
                     label=label,
                     icon=icon,
-                    use_container_width=True
+                    width="stretch"
                 )
 
             else:
@@ -59,7 +59,7 @@ def _navigation_item(label: str, page: str, icon: str | None, active_page: str):
                 st.page_link(
                     page,
                     label=label,
-                    use_container_width=True
+                    width="stretch"
                 )
 
         except KeyError:

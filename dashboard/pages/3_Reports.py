@@ -63,7 +63,7 @@ with left:
         json.dumps(data.report, indent=2),
         file_name="securescope_security_report.json",
         mime="application/json",
-        use_container_width=True,
+        width="stretch",
     )
 with right:
     st.download_button(
@@ -71,5 +71,5 @@ with right:
         data.risky_users.to_csv(index=False),
         file_name="securescope_priority_events.csv",
         mime="text/csv",
-        use_container_width=True,
+        width="stretch",
     )
