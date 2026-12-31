@@ -175,7 +175,9 @@ explanation = cache.get(event_key)
 if explanation is None:
     st.caption(
         "Click **Explain selected alert** to generate an advisory explanation. "
-        "Explanations are cached for this session and only requested on click."
+        "If a Gemini key is configured, masked alert evidence, including activity time, "
+        "device and location, is sent to Google's Gemini API. "
+        "Explanations are cached for this session."
     )
 else:
     if explanation.is_ai_generated:

@@ -379,6 +379,8 @@ Note: Under the legacy fixed threshold (`0.0`), `current_isolation_forest` caugh
 
 Implemented in [`intelligence/aggregator.py`](intelligence/aggregator.py) using constants from [`constants.py`](constants.py). Higher scores represent stronger posture; ground-truth columns (`is_anomaly`, `scenario`) are never used.
 
+The sample data is intentionally full of exposed secrets and personal data, so a Weak rating is expected.
+
 $$\text{score} = \text{round}\big(\max(0,\; 100 - P_{\text{crit}} - P_{\text{high\_risk}} - P_{\text{anomaly}})\big)$$
 
 | Component | Max Penalty | Formula |
@@ -436,7 +438,7 @@ SecureScope/
 ├── intelligence/                   # Unified security report aggregator (v2.0) & single-alert assistant (assistant.py)
 ├── dashboard/                      # Streamlit multipage app (5 pages), Plotly charts, theme & utils
 ├── datasets/access_logs.csv        # Generated synthetic access logs (tracked)
-├── docs/                           # Legacy architecture sketch (docs/architecture.md)
+├── docs/                           # Architecture diagram (docs/architecture.md)
 ├── sample_data/                    # Sample files for local scanner demo
 ├── tests/                          # Unit, API, assistant, leakage, masking, scanner accuracy/readers/risk, score & dashboard tests
 │   └── fixtures/scanner/           # 5 labelled synthetic fixtures & labels.json for scanner accuracy checks

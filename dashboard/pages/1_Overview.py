@@ -64,6 +64,7 @@ with right:
         f"Weak < {SECURITY_SCORE_MODERATE_THRESHOLD}."
     )
     st.caption("Risk exposure is displayed as the inverse of the report's security score; it is not a separate backend calculation.")
+st.caption("The sample data is intentionally exposed, so a Weak rating is expected.")
 
 st.markdown("#### Score breakdown")
 breakdown = data.security_score_breakdown
