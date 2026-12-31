@@ -457,7 +457,7 @@ SecureScope/
 
 ## Dashboard Screenshots
 
-*Illustrative UI previews of the Streamlit dashboard (numbers shown in screenshots may predate the latest tracked report).*
+*Illustrative UI previews of the Streamlit dashboard*
 
 ### Overview
 
